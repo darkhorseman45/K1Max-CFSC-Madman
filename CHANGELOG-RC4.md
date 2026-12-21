@@ -5,3 +5,9 @@
 - Existing working customized printers keep calibration, offset, network and guard settings.
 - V6 has exact legacy prerequisites and is not blindly installed on a fresh unsupported native baseline.
 - Long multicolor field validation is pending; power-loss Z recovery remains unqualified.
+
+### Optional English console add-on (December 21, 2026)
+- Adds display-only English translation of known CFS-C diagnostics.
+- Exact original U17 build remains the default; optional checksum-bound UI patch.
+- Includes source, host tests, installation instructions, and rollback.
+- No changes to the native cutter, filament control, motion, or root installation methods.
