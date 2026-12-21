@@ -7,7 +7,9 @@
 Welcome to the RC4 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
-- [Installation modes, root access, backup and rollback](Installation-Modes.md)
+- [Choose your installation mode](Installation-Modes.md)
+- [Passive root installation — Windows SSH launcher](Passive-Root-Installation.md)
+- [Permanent root installation — automatic boot and Windows/WSL builder](Permanent-Root-Installation.md)
 - [Home, files, print status and controls](Home-and-Print.md)
 - [Filament, spools, colors and cutter](Filament.md)
 - [Path Calibration and Tip Forming Lab](Calibration-and-Tip-Lab.md)
@@ -21,4 +23,4 @@ Welcome to the RC4 K1 Max + CFS-C manual. These are U17 interface guides, not st
 Developer references: [technical manual](../TECHNICAL_MANUAL.md), [quick start](../QUICK-START.md), [Cutter V6](../docs/CUTTER-GUARD.md), [field finding](../docs/CUTTER-BLADE-FINDING.md), [validation](../VALIDATION.md).
 
 ## Read this first
-The current release is a testing candidate. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
+Both passive and permanent rooted startup have been confirmed working by the owner. The RC4 application package remains a release candidate; startup method validation is separate from printer-specific CFS-C multicolor validation. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
