@@ -6,18 +6,20 @@
 
 A single, checksum-verified distribution of the Guppy U17 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
 
-**Status:** Release candidate, not vendor firmware. The long multicolor test on the corrected DXC cutter assembly is in progress; a complete fresh installation on every target firmware/extruder combination is not yet qualified. Do not install or update during a print.
+**Status:** Release candidate, not vendor firmware. The owner confirms both passive and permanent rooted startup work on his K1 Max. Long multicolor reliability remains under investigation, and the complete fresh-install matrix is not yet qualified. Do not install or update during a print.
 
 - [Quick start](QUICK-START.md) — installation and initial setup
 - [User wiki](wiki/Home.md) — instructions for each panel, troubleshooting and recovery
-- [Passive vs permanent root startup](wiki/Installation-Modes.md)
+- [Choose your installation mode](wiki/Installation-Modes.md)
+- [Passive root installation](wiki/Passive-Root-Installation.md) — includes the Windows SSH launcher
+- [Permanent root installation](wiki/Permanent-Root-Installation.md) — includes the Windows/WSL boot-hook builder
 - [Updates and release process](wiki/Update-Center.md)
 - [Technical manual](TECHNICAL_MANUAL.md) — implementation, file map, architecture
 - [Cutter V6 and hardware finding](docs/CUTTER-GUARD.md)
 - [Validation status](VALIDATION.md)
 
 ## Installation in brief
-**A working customized printer does not require a factory reset.** Keep your existing V6 guard, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
+**A working customized printer does not require a factory reset.** Keep your existing validated startup configuration, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
 1. Extract the RC4 archive on your PC; transfer the directory to /usr/data.
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
 3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. U17 owners already have the same screen binary. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
