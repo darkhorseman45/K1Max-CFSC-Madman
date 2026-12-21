@@ -1,5 +1,13 @@
 K1 MAX CFS-C PERSISTENT BOOT-HOOK IMAGE BUILDER
-Preparation release — 2026-12-17
+Preparation release — 2026-12-17; documentation updated 2026-12-21
+
+Owner verification
+------------------
+Tony confirms both passive and permanent rooted startup work correctly on
+his K1 Max + CFS-C. This builder covers backup, image preparation and
+staging. The actual verified image deployment remains a separate step.
+See ../../wiki/Permanent-Root-Installation.md for the full installation
+walkthrough and ../../wiki/Passive-Root-Installation.md for the alternative.
 
 Purpose
 -------
@@ -101,11 +109,10 @@ ownership, permissions, links, xattrs and timestamps, verifies the
 modified hook by content, and runs sh -n. No proprietary firmware is
 distributed. The local host tests exercise parser, hook insertion,
 idempotence, root script syntax, manifest integrity and tree comparisons.
-Actual WSL/SquashFS tools and real K1 Max flash/recovery are NOT available
-in the development environment; the tool must be validated on the
-actual original image before a release. The original transcript is the
-basis for the boot-order assumption, not a live verification of every
-firmware version.
+The owner's successful permanent startup provides real-printer evidence
+for the method. The local automated tests cover the preparation tools,
+not raw partition flashing or every firmware layout. The builder still
+requires exact live-image verification before staging.
 
 Run offline tests:
     python3 -m unittest -v test_boot_hook.py
