@@ -44,3 +44,10 @@ This project is independent of Creality. Upstream GuppyScreen license is include
 
 ### Source checkout and reproducible archive
 The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC4 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC4.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; optional dispatch creates a draft prerelease only.
+
+### English CFS-C console (optional U17 add-on)
+
+[English console installation and rollback](addons/english-console/README.md)
+translates known native Chinese diagnostics in Guppy and Fluidd without changing
+the CFS-C driver, cutter behavior, macros, or underlying error codes. Install
+after RC4, while idle. Both root installation modes are supported.
