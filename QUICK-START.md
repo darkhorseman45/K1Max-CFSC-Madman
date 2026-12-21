@@ -17,7 +17,9 @@ idle via sh install.sh upgrade-restore. A mixed activation is a diagnostic
 stop; do not delete its backup or blindly rerun. The existing user's
 Cutter Guard V6 is independent of this action. No firmware restart required.
 
-## Fresh installation (test candidate)
+## Fresh installation (RC4 release candidate)
+
+Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-Root-Installation.md) or [Permanent root](wiki/Permanent-Root-Installation.md). Both include their respective Windows tools. The following abbreviated steps use passive mode; the permanent guide has its own full command sequence.
 
 1. **Back up first.** Copy printer configuration, calibration, offsets, user
    files, slicer profiles and any prior custom hooks to a PC. Factory reset
