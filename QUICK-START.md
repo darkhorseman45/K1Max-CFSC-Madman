@@ -122,3 +122,8 @@ or perform blind firmware writes.
 ## RC4 existing companions and updates
 
 See [Installation Modes](wiki/Installation-Modes.md), [Update Center](wiki/Update-Center.md), and [Cutter V6](docs/CUTTER-GUARD.md). RC4 includes the final header button and on-demand camera as separate, exact-baseline legacy upgrades. On a fresh system the packaged on-demand daemon is provided but native camera ownership is preserved; the installer does not seize /dev/video0.
+
+**Optional English diagnostics:** After RC4 is installed and the printer is idle,
+see [English CFS-C Console](addons/english-console/README.md). This optional
+add-on is identical for passive and permanent root; no firmware changes are
+required.
