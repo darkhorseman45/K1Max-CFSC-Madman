@@ -1,0 +1,51 @@
+{
+  "default_printer": "k1",
+  "log_path": "/usr/data/printer_data/logs/guppy-cfsc-fb1.log",
+  "thumbnail_path": "/usr/data/printer_data/thumbnails",
+  "theme": "blue",
+  "wpa_supplicant": "/var/run/wpa_supplicant",
+  "display_rotate": 0,
+  "display_sleep_sec": -1,
+  "printers": {
+    "k1": {
+      "moonraker_api_key": false,
+      "moonraker_host": "127.0.0.1",
+      "moonraker_port": 7125,
+      "log_level": "info",
+      "fans": [
+        {
+          "id": "fan_generic model_fan",
+          "display_name": "Model Fan"
+        },
+        {
+          "id": "fan_generic side_fan",
+          "display_name": "Side Fan"
+        },
+        {
+          "id": "fan_generic chassis_fan",
+          "display_name": "Chassis Fan"
+        }
+      ],
+      "monitored_sensors": [
+        {
+          "id": "extruder",
+          "display_name": "Extruder",
+          "controllable": true,
+          "color": "red"
+        },
+        {
+          "id": "heater_bed",
+          "display_name": "Bed",
+          "controllable": true,
+          "color": "purple"
+        },
+        {
+          "id": "temperature_sensor chassis",
+          "display_name": "Chassis",
+          "controllable": false,
+          "color": "blue"
+        }
+      ]
+    }
+  }
+}

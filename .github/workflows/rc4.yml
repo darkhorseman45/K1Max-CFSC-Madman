@@ -1,0 +1,52 @@
+name: Build and verify RC4
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft_release:
+        description: 'Create a private draft prerelease (does not publish)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m pip install jinja2==3.1.6
+      - run: python3 tools/assemble-source.py
+      - run: sha256sum -c SHA256SUMS
+      - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=payload/backend python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=payload/backend python3 tests/test_tip_lab.py
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s addons/cutter-v6 -p 'test_*.py'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s windows/permanent-boot-hook -p 'test_*.py'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 addons/camera-on-demand/test-camera.py
+      - run: python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC4.zip
+      - run: cd .. && sha256sum Alliance-K1Max-CFSC-Release-RC4.zip > Alliance-K1Max-CFSC-Release-RC4.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Alliance-K1Max-CFSC-Release-RC4
+          path: |
+            ../Alliance-K1Max-CFSC-Release-RC4.zip
+            ../Alliance-K1Max-CFSC-Release-RC4.zip.sha256
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft_release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Alliance-K1Max-CFSC-Release-RC4
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create RC4 Alliance-K1Max-CFSC-Release-RC4.zip Alliance-K1Max-CFSC-Release-RC4.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "Alliance Electronics Barracuda RC4" --notes "Private field-validation candidate. See VALIDATION.md and wiki/Home.md. Not a stable automatic update."

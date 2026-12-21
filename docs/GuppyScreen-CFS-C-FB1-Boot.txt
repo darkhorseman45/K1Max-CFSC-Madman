@@ -1,0 +1,68 @@
+GuppyScreen K1 Max CFS-C — boot edition
+====================================
+This is the approved Contrast edition plus visible 2-pixel slate-gray
+outlines on the Homing, Extrude, Fans, LED and Print home screen tiles.
+The existing CFS-C color and cutter behavior is unchanged.
+
+INSTALL AND TEST MANUALLY FIRST (printer idle)
+1. Stop the running Contrast version:
+   cd /usr/data/GuppyScreen-CFS-C-FB1-Contrast
+   sh stop-fb1-trial.sh
+2. Wake the stock Creality display, if it was sleeping. Extract the ZIP and
+   copy the complete GuppyScreen-CFS-C-FB1-Boot folder to /usr/data/.
+3. Start the new version:
+   cd /usr/data/GuppyScreen-CFS-C-FB1-Boot
+   sh start-fb1-trial.sh
+4. Verify the main-screen tile outlines, touchscreen, temperature graph and
+   CFS-C panel. Confirm the display stays visible. The printer must be idle.
+   Do not directly cycle the cutter with the filament path obstructed.
+
+ENABLE AUTO START (only after manual test)
+   cd /usr/data/GuppyScreen-CFS-C-FB1-Boot
+   sh enable-autostart.sh
+The installer checks Klipper idle and the binary checksum. It inserts one
+marked, asynchronous hook into the already-supported /usr/data/patch.sh.
+It backs up the existing script, validates shell syntax, preserves all other
+commands and file ownership/mode, and uses atomic replacement. If the patch
+file is absent, it creates a minimal executable script. If the existing
+script is a symbolic link or contains an unexpected Guppy hook, it refuses
+to change it. No native init/service files, firmware, Fluidd or Klipper
+configuration are modified.
+
+Reboot the printer while idle to test. The native screen and native Creality
+services start normally. The Guppy boot worker waits for the native stock
+display (fb1 and event0), idle/ready Klipper, connected CFS-C and no
+preloading. It waits for readiness twice, then reuses the proven start
+script. It refuses takeover if printing or paused and tries only once per
+boot. If readiness takes too long it leaves the stock screen alone.
+Starting while the native GUI is newly awake should avoid the earlier
+sleep-state issue, but the actual display/backlight has not been tested
+on the hardware through a reboot. No undocumented backlight writes.
+
+To view boot messages:
+   tail -n 60 /usr/data/GuppyScreen-CFS-C-FB1-Boot/boot-console.log
+   tail -n 60 /usr/data/GuppyScreen-CFS-C-FB1-Boot/trial-console.log
+
+DISABLE AUTOMATIC START AND RETURN TO STOCK (printer idle)
+   cd /usr/data/GuppyScreen-CFS-C-FB1-Boot
+   sh disable-autostart.sh
+   sh stop-fb1-trial.sh
+The disable script removes the enabling flag immediately and removes only
+the exact marked hook. Later unrelated patch.sh edits are kept. If a hook
+has been manually changed, disable still removes the enabling flag and
+reports why the hook was not removed. If the image stays stale after
+resuming vectorp, reboot when idle. Guppy should no longer start.
+If necessary, the emergency boot-disable command is:
+   rm -f /usr/data/GuppyScreen-CFS-C-FB1-Boot/autostart.enabled
+Then reboot while idle. Do not delete or replace the user's patch.sh.
+
+The package suspends only the vectorp process that owns /dev/fb1; it does
+not stop Klipper, nexusp, solusp or the native CFS driver. The previous
+Contrast package remains available as a manual fallback. The trial wrapper
+attempts to restore vectorp automatically if Guppy exits. A stuck GUI or
+driver may require a reboot when idle. The display is not relied on as the
+only printing safety control.
+
+Validation: static MIPS32 little-endian binary; checksum and shell syntax;
+host CFS model regression; boot readiness guard and marked-hook roundtrip
+tests. Physical screen and reboot confirmation are still required.

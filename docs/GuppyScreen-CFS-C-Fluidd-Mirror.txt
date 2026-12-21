@@ -1,0 +1,56 @@
+Guppy Screen — Fluidd live touchscreen add-on
+=============================================
+This add-on is based on the verified K1 Max CFS-C FB1 Boot edition. It retains
+the dark UI, temperature graph, main tile borders, native spool colors and
+cutter commands. The existing /usr/data/patch.sh hook is not modified.
+
+IMPORTANT: The Fluidd nginx route and index integration must be tailored to
+the currently active Fluidd configuration. The tested local mirror service
+does not expose a network port; it binds 127.0.0.1:7137. Do not expose this
+service publicly or forward it to the internet. The provided Fluidd overlay
+assets and route snippet are ready for installation once the active config,
+master process and static index path have been confirmed. Do not blindly
+overwrite an nginx configuration or Fluidd index.
+
+Manual trial:
+1. Confirm the existing Boot release starts and works after reboot.
+2. At idle, upload this complete folder to /usr/data/.
+3. Run:
+   cd /usr/data/GuppyScreen-CFS-C-Fluidd-Mirror
+   sh install-mirror.sh
+The script verifies the original Boot executable, stops only that Guppy
+trial, backs up its binary and wrapper, and installs the updated Guppy in
+the SAME Boot path. The boot preference is preserved. This starts the
+local-only mirror server only when its own Guppy is running.
+4. Confirm the regular physical screen still works. View logs:
+   tail -n 20 /usr/data/GuppyScreen-CFS-C-FB1-Boot/trial-console.log
+   tail -n 20 /usr/data/GuppyScreen-CFS-C-FB1-Boot/mirror-console.log
+5. Once the specific Fluidd route is installed, use the Guppy Screen
+button inside Fluidd. Enter the access code retrieved privately with:
+   cat /usr/data/GuppyScreen-CFS-C-FB1-Boot/remote-control.key
+Do not post the code in chat. Enable remote touch intentionally; it starts
+in view-only mode. Do not operate the physical screen at the same time.
+The mouse acts on the live Guppy interface, including motion/heater/cutter
+controls. Keep hands and obstructions away from the printer while using it.
+
+The screen is a real framebuffer PNG, not a replica of the UI. Mouse events
+use an opt-in, local, root-owned Unix socket and independent LVGL pointer.
+They do not write to /dev/input/event0 or send G-code directly. An expired
+mouse hold is canceled, and recent physical touch events take priority.
+The web server authenticates image and pointer requests with a per-install
+random access code, refuses cross-site browser requests, and has no CORS
+or direct LAN listener. Use only a trusted local network; HTTP does not
+encrypt the code between the browser and the local Fluidd reverse proxy.
+
+Rollback while idle:
+   cd /usr/data/GuppyScreen-CFS-C-Fluidd-Mirror
+   sh restore-mirror.sh
+That restores the original Boot binary and launcher, removes mirror enable
+flag, and leaves the existing Boot autostart setting unchanged. If Fluidd's
+nginx/index integration has been installed separately, remove only its
+marked additions using the matching integration rollback procedure.
+
+Validation performed: native MIPS cross-build, framebuffer PNG channel
+and checksum tests, in-memory authentication and pointer sequencing tests,
+JavaScript syntax checks, and package integrity. The physical touchscreen,
+mouse interaction, and actual nginx integration still need printer tests.

@@ -1,0 +1,104 @@
+GUPPY CFS-C AUTO CALIBRATOR — initial hardware-validation release
+For rooted Creality K1 Max CFS-C, tested Guppy dual-sensor build, Python 3.8
+and the verified box_control.pyc stage-7 layout. DXC and Creality choices.
+Version: 0.0.21-CFSC-CALIBRATOR
+
+INSTALL (printer idle, no print or preload)
+1. Extract the directory GuppyScreen-CFS-C-Calibrator into /usr/data with
+   WinSCP or SCP. Do not overwrite any existing installation/backup.
+2. From root SSH:
+   cd /usr/data/GuppyScreen-CFS-C-Calibrator
+   sh install-calibrator.sh
+3. The installer checks the previous Guppy checksum and the exact active
+   persistent native driver. It backs up both, installs a loader around
+   YOUR current bytecode, restarts Klipper and checks both APIs before
+   replacing Guppy. It starts no calibration, heat or feed operation.
+   Native CFS-C, cutter, Creality services, mirror, touch alignment, boot
+   configuration and your saved 6 mm patch are otherwise unchanged.
+4. Guppy > Settings > CFS-C Calibration. The same panel works through the
+   existing Fluidd mirror with mouse control. Select extruder type, ALL
+   occupied slots or a specific slot, and a suitable preheat temperature.
+   Start with ONE slot for the first supervised hardware test. Use the
+   correct filament material metadata: native loading still uses its
+   stored nozzle temperature. The selector sets preheat, not its metadata.
+   Empty the cutter/head path before starting. Keep clear of the cutter,
+   feeder, hotend and moving parts. Do not start a print during calibration.
+   Use E-STOP if unsafe motion or grinding occurs. Do not retry blindly.
+5. Repeat for all slots once the first test is verified. ALL runs two
+   reference load/unload cycles per occupied slot and, if supported by the
+   evidence, two changed-setting trials. It may take many minutes.
+   No successful trial is claimed until both physical sensors confirm
+   load and unload and the five-way sensor confirms unload.
+6. On success, the profile takes effect for later native loads immediately.
+   box.cfg is updated with measured load/return paths, cutter-to-head
+   estimate if available, per-slot calibrated feed and a tested native
+   extruder-probe distance. Existing unrelated config lines are preserved.
+   Each update creates a dated box.cfg backup. The same settings survive
+   restart. The per-slot post-feed is applied by the addon, not by an
+   unsupported new Klipper config option.
+
+ALGORITHM
+- CFS measuring-wheel samples at native feed start, cutter edge (when
+  observable), native head-switch confirmation, completed load and unload.
+  The full path includes internal CFS travel and is not the literal loose
+  PTFE tube length; cutter-to-head measurement is an estimate, not a ruler.
+  Late/missing transitions are reported as unavailable rather than guessed.
+- The actual native firmware already feeds to the cutter and head sensors
+  regardless of tube length. Do not force overall path length into a local
+  cutter, retraction, purge, or extruder-distance parameter.
+- Stage-7 uses the separately cloned native post-switch feed byte (slot B's
+  bit constant is untouched). Compare two references with two candidates,
+  keeping a per-slot value. An extra 1 mm is considered only when both
+  reference native probes show a measured shortfall and the wheel tracks
+  the existing pulse. Conservative automatic increase limits are 6 mm
+  DXC, 4 mm Creality; existing larger installed values are never raised.
+  If repeatable stage-7 motion is absent, keep the original byte.
+  In other cases, test a one-mm reduction (Creality minimum optimization
+  target 2 mm). All selected trials must pass before saving any changes.
+- extrude_material_len_for_extruder is a native post-grab test increment,
+  not the tube length. When ALL connected slots are occupied and repeat
+  wheel measurements support it, test a 1 mm reduction in the native
+  increment; otherwise keep that parameter unchanged. Never modify
+  first_extrude_length, extrude_length, Tn_retrude or cutter timing merely
+  based on the long tube length: their separate physical functions must
+  not be confused with tube travel.
+- No change is committed on sensor disagreement, invalid or non-repeatable
+  measurements, native error, unsafe/unavailable state, or failed trial.
+  Native routines retain their own normal error handling. The wizard
+  does not automatically retry a failed test. It turns the nozzle target
+  off when a heat-using calibration ends. Check the path visually before
+  taking any corrective action when a trial fails.
+- A wheel is not a force, torque or gear-grip sensor. A passed trial is
+  evidence of travel and sensor transitions, not proof of perfect grip,
+  nozzle extrusion quality, or absence of grinding. Supervise hardware.
+
+RESTORE
+Settings > CFS-C Calibration > Restore original settings restores the
+installed stage-7 byte and original native probe length (both sensors must
+be clear). To remove the entire addon and return to the proven build:
+  cd /usr/data/GuppyScreen-CFS-C-Calibrator
+  sh restore-calibrator.sh
+This uses the saved native and Guppy backups. The script checks that
+the files have not been replaced by a later firmware update. If a restore
+or install fails, do not delete native-box_control.pyc or native-install.json;
+the native loader requires the original bytecode backup to start.
+The full original box.cfg is in guppy-before/box.cfg.
+The live calibration record is profile.json; backups are box.cfg.before-*.
+Log: /usr/data/printer_data/logs/klippy.log (and Guppy trial-console.log).
+
+COMPATIBILITY
+This is not a general firmware installer. It requires the verified
+GuppyScreen-CFS-C-FB1-Boot Dual-Sensor-Fix binary and the existing
+/usr/data/box_control.pyc bind mount. It refuses incompatible layouts,
+unmodified differently mounted setups, firmware changes and unknown
+Guppy builds instead of guessing. No proprietary native firmware file is
+distributed. A firmware update may require adapting the loader and retesting.
+
+VALIDATION
+Cross-compiled for MIPS32 little-endian, static executable. Python
+simulation tests and actual LVGL pointer/input tests passed on host.
+No physical printer hardware was connected to the development environment;
+initial supervised printer validation remains required. The native driver
+layout was inspected using the supplied firmware bytecode; the installer
+checks it again in the printer's own Python 3.8 before writing.
+Full Guppy source bundle and the addon's Python source included.

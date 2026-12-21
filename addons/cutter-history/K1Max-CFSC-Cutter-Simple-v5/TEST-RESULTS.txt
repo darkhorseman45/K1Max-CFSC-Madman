@@ -1,0 +1,19 @@
+test_installer_rejects_unknown (test_guard.Tests.test_installer_rejects_unknown) ... ok
+test_manual_move_and_latch (test_guard.Tests.test_manual_move_and_latch) ... ok
+test_native_cut_error_no_second_move (test_guard.Tests.test_native_cut_error_no_second_move) ... ERROR:root:ALLIANCE CUTTER V5 HOLD: native cut feed 1A stage=3 status=26
+ok
+test_native_home_only_once (test_guard.Tests.test_native_home_only_once) ... ok
+test_native_sequence_unchanged (test_guard.Tests.test_native_sequence_unchanged) ... ok
+test_no_extra_feed_poll_readback (test_guard.Tests.test_no_extra_feed_poll_readback) ... ok
+test_no_repeat_stage5_failure (test_guard.Tests.test_no_repeat_stage5_failure) ... ERROR:root:ALLIANCE CUTTER V5 HOLD: native load 1A stage=5 status=12; native load failed; no automatic cut/re-feed
+ok
+test_position_mismatch_no_recovery (test_guard.Tests.test_position_mismatch_no_recovery) ... ERROR:root:ALLIANCE CUTTER V5 HOLD: before first native feed: expected 1, read 3
+ok
+test_reject_wrong_fingerprint (test_guard.Tests.test_reject_wrong_fingerprint) ... ok
+test_return_mismatch_blocks_rewind (test_guard.Tests.test_return_mismatch_blocks_rewind) ... ERROR:root:ALLIANCE CUTTER V5 HOLD: after native cutter stage=2: expected 1, read 2
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK

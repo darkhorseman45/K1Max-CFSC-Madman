@@ -1,0 +1,43 @@
+K1 Max CFS-C RC1 — host verification, 2026-12-17
+No printer hardware, actual firmware activation, actual Windows PowerShell,
+WSL SquashFS image build on a real printer, motion or heater was used in
+this release assembly. Historical U2 binary build information in source/
+records the original cross-compile and headless LVGL render, not a rebuild.
+
+PASS: 11 original calibrator mock tests (including rollback, conflicting
+config, sensor failure, missing stage, wheel consistency, +1 trial and reset).
+PASS: Tip Lab mock tests, live apply/backup/save/reload/undo, stale/invalid
+requests, print/sensor/slot interlocks, native test success/failure. Stock
+fingerprint extension is not physically tested.
+PASS: 5 new release tests for Fluidd archive metadata, unsafe path rejection,
+wrong version, absence of vendor file, wrong native fingerprint.
+PASS: macro organizer mock self-test, 99/99 categories, preserve other
+settings, stale-write protection, reproducibility, exact rollback.
+PASS: CAN Flight Recorder mock formatting/filter and bounded rotation.
+PASS: 12 permanent hook builder host unit tests (not a real device flash).
+PASS: release Python compileall and shell sh -n, macro package file checksums,
+Guppy executable SHA-256, source archive hash and MIPS ELF inspection.
+PASS: all 51 reference tip JSON material profiles validate against editor schema.
+PASS: 99 visible macro templates; paper calibration, save/apply/abort, no-print and CFS interlocks, bounds, and native command construction
+PASS: audited K1 Max / DXC / prtouch, native commands, CFS and Tip Lab
+PASS: native save_variables and screws_tilt_adjust modules exist
+PASS: 99 visible macros, no active section collisions or native overrides
+PASS: one include only; no native firmware, Guppy, Fluidd, CFS or tip JSON edits
+PASS: machine idle; install allowed
+Backup: /tmp/tmp4ecaw7yl/backups/install-1797534372426655844
+PASS: Macro Pack installed on disk. Restart Klipper once while idle.
+No API writes or automatic service restart performed.
+PASS: only pack include removed; all other printer.cfg bytes retained
+Backup: /tmp/tmp4ecaw7yl/backups/rollback-1797534372443608905
+Macro files and saved offset retained safely but inactive after restart.
+Remove KMAX_Z_OFFSET_APPLY from slicer start G-code before printing.
+Restart Klipper while idle. No auto restart performed.
+PASS: backup, atomic include edit, refusal to overwrite, surgical rollback preserving later changes
+No real API calls, heater commands, or hardware movements performed.
+OPEN: unified fresh install on both declared firmware versions, native
+stock SHA/firmware pairing, actual GUI+remote long idle, physical load and
+unload/calibration all slots, camera, print tool changes, startup and revert,
+new release nginx configuration on actual device, macro motion and flags,
+official Fluidd archive not downloaded in this environment, Windows launcher
+and persistent offline recovery procedure. Must test before public GA.
+Do not treat mock passes as verified hardware compatibility.

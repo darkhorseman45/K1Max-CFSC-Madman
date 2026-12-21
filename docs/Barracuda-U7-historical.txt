@@ -1,0 +1,95 @@
+MADMAN INDUSTRIES — BARRACUDA U7
+Wi-Fi IPv4 configuration | K1 Max CFS-C
+
+This is a standalone update for the EXACT working Barracuda U6 printer
+with permanent boot hook. It does not reinstall RC2 or alter Klipper,
+CFS-C, paper offset, WPS/wpa_supplicant credentials, Wi-Fi association,
+camera, mirror CSS or print settings. Default stays native DHCP until
+you deliberately test and keep Static IPv4.
+
+INSTALL (printer idle, connected to Wi-Fi)
+1. Extract the ZIP on your PC and upload its entire folder
+   K1Max-Guppy-Barracuda-U7 to /usr/data/ via WinSCP.
+2. SSH:
+   cd /usr/data/K1Max-Guppy-Barracuda-U7
+   sh install-wifi-u7.sh check
+   sh install-wifi-u7.sh
+3. Guppy > Settings > WIFI > IP configuration.
+   Physical screen and existing Fluidd mirror share the same panel.
+4. Select Static IPv4. Use current settings reads the actual WLAN IP,
+   subnet mask, gateway and up to two tagged DNS servers. Edit IP and
+   other fields by tapping their values. DNS blank fields retain the
+   corresponding current DNS value if available.
+5. Choose an UNUSED address outside the router's automatic DHCP pool,
+   or reserve that address for your printer in your router. A duplicate
+   address probe detects responding devices, not every sleeping host or
+   future DHCP assignment. Do not assume another arbitrary IP is free.
+6. Press Test new settings and confirm. The printer tries the new
+   address temporarily, checks address, route, DNS and gateway ARP
+   readback, and waits for a Keep or Revert. From Fluidd, open the new
+   URL http://NEW-IP:4408/ (or use the physical screen). Your browser's
+   remembered key is specific to the previous origin; at the new IP,
+   enter the same existing key once if prompted:
+   cat /usr/data/GuppyScreen-CFS-C-FB1-Boot/remote-control.key
+7. Keep & save permanently within 120 seconds. Otherwise the manager
+   restores the prior configuration automatically. With DHCP the router
+   may issue a different lease. Test while physically near the printer.
+   Never start a print during an address test.
+8. Reboot when idle to verify persistence; this requires the existing
+   working persistent /usr/data/patch.sh boot hook. If the router's
+   subnet/gateway changes, saved static config may fall back to DHCP.
+
+Tony's observed current network before this update:
+ IP 192.168.68.58 (DHCP lease; not automatically reserved)
+ Subnet mask 255.255.252.0 (/22), gateway 192.168.68.1
+ DNS 209.18.47.62, 209.18.47.63 (plus another DNS from the native router).
+ These values are merely diagnostic evidence and are NOT hard-coded.
+
+HOW IT WORKS
+Local root-only /tmp/guppy-ip-config status/request files. The LVGL
+panel edits an in-memory draft; the separate supervised Python manager
+validates all requests and does not expose a new network port. Existing
+mirror pointer authority remains unchanged. The manager stops only an
+exact native 'udhcpc -i wlan0' invocation when switching to static,
+never eth0 or wpa_supplicant. It uses standard ip address/route commands
+and native arping. It preserves unrelated tagged/untagged DNS records
+in the native /usr/data/resolv.conf and keeps the /etc symlink intact.
+Wi-Fi default route uses metric 600 so existing Ethernet routing is
+not replaced. A saved profile applies only on that exact Wi-Fi SSID.
+Native DHCP is restarted on fallback, new SSID or deliberate DHCP test.
+If native DHCP continually reclaims the WLAN, the profile is retained
+but the manager returns control to DHCP rather than endlessly fighting.
+The 120-second test and interrupted-test journal are independent of
+the display or browser. Only Keep commits the persistent profile.
+The startup installer adds a marked block to the existing user-data
+patch.sh, without changing its other contents or writing firmware.
+Original binary, checksum and boot hook copy are stored in
+/usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u7-backup.
+
+STATUS / RESTORE
+   cd /usr/data/K1Max-Guppy-Barracuda-U7
+   sh install-wifi-u7.sh status
+To restore U6: FIRST select Automatic (DHCP), Test, confirm Keep on
+physical panel. DHCP router may assign a new IP. Reconnect then:
+   sh install-wifi-u7.sh restore
+This removes only the U7 marked boot hook, restores U6, retains DHCP
+and keeps backup. If the static IP is unreachable, don't power-cycle
+during a pending test: wait 120 seconds for rollback. If a confirmed
+static address is later inaccessible, use the physical panel to switch
+to DHCP, or connect by Ethernet to disable the manager and reboot
+when idle:
+   touch /usr/data/GuppyScreen-CFS-C-FB1-Boot/wifi-network.disabled
+   reboot
+This stops reapplying the stored static profile on boot; native DHCP
+starts normally. It does NOT delete your Wi-Fi configuration. Remove
+the disabled marker only after restoring a usable configuration.
+If using a router DHCP reservation instead, leave Guppy on DHCP.
+
+VALIDATION
+Actual static Ingenic MIPS32r2 U7 binary, same ABI as U6. 11 network
+manager mock tests, real 800x480 LVGL form/keyboard/touch/confirmation
+render tests, boot-hook insertion/removal tests, shell installer mock
+with real U6/U7 binaries, failure rollback, syntax and SHA checks.
+No live printer networking was modified in development; physical
+wlan0/udhcpc and actual reboot tests still required. This is not yet
+integrated into the community RC2 installer; validate U7 first.

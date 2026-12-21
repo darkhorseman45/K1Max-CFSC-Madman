@@ -1,0 +1,91 @@
+ALLIANCE ELECTRONICS | CFS-C CUTTER GUARD V4-R1
+OFFLINE REPLAY — December 20, 2026
+
+Input:
+ ChristmasTreeDragonAndEgg_Multicolor_crealityours_PLA_5h6m.gcode
+ OrcaSlicer 2.5.4, 5h 5m 38s slicer estimate.
+ Uses logical T0 (green), T1 (yellow), T2 (purple).
+
+STATIC G-CODE FINDINGS
+  83 standalone T commands, including two T0 startup selections.
+  81 actual logical changes, 1 initial selection, 1 redundant T0.
+  33 T0->T2, 33 T2->T0, 8 T0->T1, 7 T1->T0.
+  First 66 color changes alternate T0 and T2.
+  Change 1: layer 72, Z11.56, line 262692.
+  Change 81: layer 193, Z30.92, line 575254.
+  Tool changes use native T commands; no direct cutter or CFS motor
+  commands in the slicer toolchange blocks.
+  60 mm positive extrusion in the absolute prime line; then M83
+  switches to relative extrusion. For the 81 marked toolchange
+  blocks, positive extrusion after each T command is 21.9276 to
+  104.3722 mm (includes prime-tower moves), and largest single
+  negative extrusion is 0.8 mm. No long slicer-driven pre-cut
+  retract was found inside these blocks; the native controller
+  owns the actual CFS-C cut/pullback/rewind.
+  END_PRINT present; its real macro implementation is printer-side.
+  This is not a full motion, collision or print-quality simulation.
+
+REPLAY METHOD
+The actual V3 and V4-R1 guard Python wrappers were imported into an
+offline mock controller. Actual G-code T events were replayed in
+order, and the mock followed the relevant native sequence from
+the supplied printer logs: BUFFER polls, return to cutter (stage 1),
+LEFT, stage 3 feed, RIGHT, MATERIAL retract, second LEFT/RIGHT,
+then new filament feed stages 0,4,5,5,5,6,7. Initial duplicate T0
+is modeled as a no-op and END_PRINT as native unload. Six BUFFER
+polls per mock unload approximate a supplied successful sequence;
+this is not a measured per-swap poll count. Wheel quantities in
+the mock are arbitrary, not real printer distances.
+Logical-to-physical mapping was modeled as T0=A, T1=B, T2=D to
+illustrate the observed D->A case; the actual mapping cannot be
+established from the uploaded G-code alone. Change 28 was selected
+as an example, not asserted to be the physical occurrence.
+
+RESULTS
+                       V3               V4-R1
+Normal color changes   81/81            81/81
+Mock end unload        completed        completed
+Native RIGHT returns   164              164
+Proactive RIGHT homes  0                82
+Injected stage-5 0x0c at example change #28:
+   V3: enters cutting retry, stage 3 returns 0x1a; LEFT, cutter
+       occupied, head clear; latched.
+   V4-R1: intercepts initial 0x0c before native cutting retry;
+       RIGHT, cutter occupied, head clear; latched.
+For all 40 transitions back to T0, an independent rerun injected
+the same modeled failure. V3 stopped LEFT in 40/40; V4-R1 stopped
+RIGHT in 40/40. No claim is made that V4 auto-resumes an occupied
+path or cures the original physical feed failure.
+
+MODELED MECHANICAL SETTLING SENSITIVITY
+Hypothetical blade clearance time after native RIGHT acknowledgment:
+ Lag seconds     V3 complete       V4-R1 complete
+  0.00              81                 81
+  0.10              81                 81
+  0.20              81                 81
+  0.25               0                 81
+  0.35               0                 81
+  0.50               0                 81
+  0.70               0                 81
+  0.75               0                  0
+  1.00               0                  0
+The mock reports RIGHT immediately and stops a rewind attempted
+before a hypothetical blade-clear deadline. The V3 mock has about
+0.20 seconds of scheduled verification spacing, V4-R1 about
+0.70 seconds; real CAN/firmware timing is different. This result
+illustrates why the additional 0.50 second settling interval may
+help; it does not measure the real blade delay or establish a cause.
+
+R1 IMPROVEMENT FOUND DURING REPLAY
+Original V4 measured the wheel on each intermediate BUFFER poll.
+Under the chosen mock poll count, 1312 additional wheel queries
+would be issued over a whole run. R1 samples only return-to-cutter
+and final MATERIAL retract: 328 additional queries, a 75% reduction
+avoided relative to original V4's added queries (984 fewer).
+No extra wheel query during the repeating BUFFER-poll loop.
+V4-R1 passes 46 host unit tests and the replay described above.
+
+Remaining verification: physical blade clearance, confirmed wheel
+distances, actual slot mapping, paused file position if available,
+and a supervised real multicolor print. No g-code has been sent to a
+printer by this replay. Keep this as a hardware trial, not a release.

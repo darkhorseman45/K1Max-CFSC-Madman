@@ -1,0 +1,52 @@
+MADMAN INDUSTRIES — BARRACUDA U5
+Version 0.0.21-CFSC-MADMAN-BARRACUDA-U5
+Visual-only update for the exact working Madman U4 Guppy on the rooted K1 Max CFS-C.
+
+Upload this complete extracted folder to /usr/data/ using WinSCP.
+With the printer and CFS-C idle:
+  cd /usr/data/K1Max-Guppy-Barracuda-U5
+  sh install-barracuda-u5.sh
+Then Ctrl+F5 Fluidd and reopen its Guppy Screen window.
+The installer applies both the physical home-screen mascot and the two Fluidd
+locations (floating Guppy Screen button and mirror heading).
+It uses streaming copies and checksums, based on the working U4 lite installer.
+No firmware restart is needed. Only the existing display process is restarted.
+The U4 executable and its checksum are retained in:
+  /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u5-backup
+
+Status:
+  sh install-barracuda-u5.sh status
+Revert to U4 and remove the Fluidd mascot:
+  sh install-barracuda-u5.sh restore
+Reapply only Fluidd CSS:
+  python3 install-barracuda.py install
+Remove only Fluidd CSS:
+  python3 install-barracuda.py remove
+
+The physical home screen includes an embedded 148 x 59 BGRA artwork, a
+Guppy Screen label and unchanged Engineering By Madman Industries credit.
+Print moves from the centered lower row into the left lower tile, retaining
+its original control and callback. The right lower tile contains the
+noninteractive mascot. All other screen functionality and styles are unchanged.
+The web mascot is a transparent PNG embedded in two clearly marked CSS blocks;
+the existing HTML, JavaScript, pointer geometry, key, server and nginx are
+unchanged. The removal command strips only the added CSS blocks.
+
+The native CFS-C firmware, G-code, filament configuration, box.cfg, sensor
+logic, cutter controls, Z-offset, printer calibration, boot scripts, mirror
+backend and printer parameters are not edited.
+
+Source overlay includes the working U4 source changes and the new home panel
+and embedded image. Build from the RC1 GuppyScreen-source.tar.gz using the
+matching Ingenic MIPS toolchain as described in build-screen.sh. GPL license
+included. Generated artwork: original cartoon silver-blue barracuda with
+oversized wild eyes and sharp teeth, using built-in image generation.
+All 30 LVGL panel render/regression tests passed including the new mascot
+heading and clearances, and physical screenshot is in previews/. Fluidd
+CSS install, repeat and removal were tested on copies of the actual known CSS.
+Live hardware and live browser verification require installing on the printer.
+
+Expected U4 SHA-256:
+d8970e133f1153de26c187ae8de7c981014621a69c3e07077f86a60d111bf9ea
+Expected U5 SHA-256:
+a34342b41fd529544160f4b9c8c7c14795ceb8a43f4b9cc63f9fbebd6486b217

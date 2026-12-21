@@ -1,0 +1,48 @@
+K1 Max CFS-C Tip Forming Lab v1 - Unload Control Update (U1)
+
+Existing Tip Lab v1 required. Guppy-only update; no changes to the installed
+Tip Lab backend, silk handoff guard, form_tip.json, native driver, calibration,
+Fluidd, boot, touchscreen or mirror configuration. No Klipper restart.
+
+INSTALL (printer SSH, idle, no filament operation in progress)
+Upload the ZIP to /usr/data and extract into /usr/data/K1Max-TipLab-Unload-U1.
+Run:
+ cd /usr/data/K1Max-TipLab-Unload-U1
+ PY=/usr/share/klippy-env/bin/python
+ $PY install_unload_update.py check
+ $PY install_unload_update.py install
+ $PY install_unload_update.py status
+
+The installer checks the exact previously installed Tip Lab v1 executable
+and matching checksum, MIPS ABI, and current idle status. It saves the
+version 1 executable and checksum under:
+ /usr/data/GuppyScreen-CFS-C-FB1-Boot/tip-lab-v1-unload-screen-backup
+Then it uses the existing wrappers to restart Guppy only.
+An attempted failed start triggers rollback when the printer is idle.
+
+USE
+Open Settings > Tip Forming Lab. The controls at the bottom are:
+ Test load / unload - the existing complete native manual test.
+ Unload current - native BOX_RETRUDE_MATERIAL with confirmation.
+The latter uses the actually loaded filament and its active native profile,
+not the test-slot dropdown. It never applies a draft, writes the JSON,
+adds movement, bypasses sensors, or repeats a command. The native routine
+handles its own tip-forming temperatures. If the active profile does not
+heat before its first movement, preheat the nozzle to its material
+temperature via the existing controls first. Attend the operation and
+keep hands clear. A cold extrusion rejected by Klipper is not a reason
+to force feed. Check the actual spool return, especially in a partially
+loaded path; the readback confirms cutter/DXC sensors, not all upstream
+filament travel. If a request stalls, check console before sending another.
+The existing manual test is unchanged.
+ 
+ROLLBACK (idle, no filament operations)
+ $PY install_unload_update.py restore
+This restores the exact previous Tip Lab v1 screen, not the earlier
+calibration-only screen. Backend remains active.
+
+VALIDATION
+GCC 7.2 Ingenic MIPS32r2 static build using original Guppy sources and
+existing v1 overlays; same target ABI 0x70001405.
+Command/idle/sensor mock tests passed; mock install and rollback passed.
+No on-printer UI/hardware verification was possible in build environment.

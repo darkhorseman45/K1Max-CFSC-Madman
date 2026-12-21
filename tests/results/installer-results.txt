@@ -1,0 +1,15 @@
+PASS: read-only check
+PASS: running U14 installation and restore
+PASS: stopped Guppy installation and restore
+PASS: failed start auto restores verified U14
+PASS: unexpected baseline rejected before change
+PASS: read-only check
+PASS: running U15 installation and restore
+PASS: stopped Guppy installation and restore
+PASS: failed start auto restores verified U15
+PASS: unexpected baseline rejected before change
+PASS: read-only check
+PASS: running U16 installation and restore
+PASS: stopped Guppy installation and restore
+PASS: failed start auto restores verified U16
+PASS: unexpected baseline rejected before change

@@ -1,0 +1,174 @@
+MADMAN INDUSTRIES — BARRACUDA U9
+Update Center | manic brain mascot | K1 Max CFS-C
+Incremental candidate for exact tested U8. Do not factory-reset for this update.
+This candidate must be verified on physical printer before RC3 distribution.
+
+INSTALL
+1. Finish any print. Test U8, including physical wipe/purge and existing
+   CFS-C controls. Leave native firmware, root method and network intact.
+2. Extract this ZIP on your PC. Upload its entire
+   K1Max-Guppy-Barracuda-U9 directory to /usr/data/ with WinSCP.
+3. PuTTY:
+   cd /usr/data/K1Max-Guppy-Barracuda-U9
+   sh install-update-center-u9.sh check
+   sh install-update-center-u9.sh
+4. Open Guppy > Settings > Update Center (manic brain).
+   It appears on both physical touchscreen and existing Fluidd mirror.
+   Replaces the old "Update Guppy" tile; all other tools remain.
+Installation only swaps the exact U8 Guppy binary and adds the local
+Update Center worker. No internet download, Klipper restart, firmware
+change, or Fluidd update happens during installation.
+
+USAGE
+Check updates: read installed versions and fetch official GitHub release
+metadata from fluidd-core/fluidd, Arksine/moonraker and the project repo.
+Latest stable releases only; no automatic updates or background polling.
+A "Check failed" / "No public release" message is not an available update.
+
+Update Fluidd: if a newer official stable release with a SHA-256 asset
+digest is available, tap Update Fluidd while idle. Confirm. It downloads
+the release over validated TLS, verifies length and SHA-256, audits the
+installed baseline, backs up files that will change, stages the new
+static files and republishes the index last with the Guppy mirror block.
+Reopen or hard-refresh Fluidd (Ctrl+F5) after success. Existing cached
+browser tabs may continue using the previous version until refreshed.
+
+Repair Fluidd patches: reapply the known HTML integration block and
+restore missing original project Guppy CSS/JS from this package.
+Existing nonempty custom CSS/JS are retained, including any user edits.
+Unrecognized index edits or empty/custom collisions are not silently
+overwritten. This does not reconstruct a deleted camera service,
+nginx configuration, or Klipper configuration.
+
+Rollback Fluidd: restore the most recent staged/installed web transaction
+using its verified backup. Refuses to erase unrelated or later
+manual edits. Previous older transaction directories are retained for
+manual recovery. No printer configuration rollback is performed.
+
+WHAT FLUIDD UPDATES PRESERVE
+- Existing Guppy Screen mirror CSS, JS and access key; missing known
+  Guppy link assets are supplied from the RC2 integration bundle.
+- Existing webcam_bridge.py, camera-server-v2.py, webcam settings,
+  persistent startup scripts, nginx and API/websocket proxy routes.
+- Active custom config.json bytes, if they differ from the official
+  baseline; no automatic schema migration. New stock config is used
+  when existing config exactly matches the baseline.
+- Native Klipper, CFS-C box.cfg, tip forming, path calibration, Wi-Fi,
+  Z offset, wipe/purge profiles, macro categories and other database
+  preferences, printer data and G-code. These are not update targets.
+- Old hashed web assets are kept until rollback/maintenance; this helps
+  browsers using cached pages. No unknown custom files are overwritten.
+
+Baseline verification tries /usr/data/fluidd/fluidd.zip, the active
+version's /usr/data/fluidd-v1.x.y.zip, or a cached verified archive.
+If absent, it downloads the official matching baseline for comparison
+only (not installed). Stock files must match the baseline; the known
+Guppy HTML patch and local config exceptions are handled explicitly.
+A same-named non-stock file that differs from the new release aborts
+the update. If your Fluidd differs from the known baseline, send the
+diagnostic error for review instead of deleting files.
+
+The worker verifies new release_info.json and patched index via the
+running local nginx on port 4408. If the mirror route or camera JPEG
+snapshot was reachable just before updating, it checks that route
+again afterwards. If verification fails, the affected web files roll
+back. It cannot prove full browser API/UI compatibility or physical
+printer behavior. Test camera, mirror and controls after an upgrade,
+and use Rollback if a newer Fluidd release does not work with native API.
+
+MOONRAKER — IMPORTANT FOR ROOTED CREALITY K1 MAX CFS-C
+The native Creality nexusp process on API port 7125 is not an ordinary
+upstream Moonraker installation. The compatible API, camera proxy on
+7126 and native solusp/Klipper are part of our existing architecture.
+The Moonraker tile reports the official upstream release, distinguishes
+the actual installed API process, and DISABLES updating native NEXUSP.
+It would be unsafe to replace it with generic Linux Moonraker, modify
+its Python environment, run pip/apt, or let upstream update Klipper.
+Native API changes belong to firmware or a separately validated Madman
+compatibility update.
+
+For a genuinely standalone Moonraker process that is positively
+identified, reports its official update_manager component, and
+advertises an unmodified valid Arksine repository with a newer version,
+the panel can request the Moonraker-only update using its own official
+API. It still requires our K1 idle preflight. Not enabled on native
+NEXUSP or unknown services. No full update, OS/firmware/Klipper update,
+or generic Moonraker install. A lost response is not marked successful.
+This optional branch has not been tested against actual standalone
+Moonraker on the K1; it is not the intended path for Tony's native setup.
+
+MADMAN GITHUB RELEASES
+Project repository: https://github.com/darkhorseman45/K1Max-CFSC-Madman
+Configured, but it does not exist or have a public release at packaging
+time. A public repository is needed for key-free updater access; do not
+embed a GitHub personal token in the printer. No repo creation, release
+publication or code upload was performed by this package.
+
+After creating the repository and hardware-testing the release:
+1. Tag each compatible incremental package with U-number (e.g. U10);
+   the release title can include RC numbering. Publish as a normal
+   release, not a draft or GitHub prerelease, for /releases/latest.
+2. Package must be K1Max-Guppy-Barracuda-U10.zip for U10. Include its
+   exact-base installer and docs. Set base to the previous update it
+   actually supports, e.g. U9.
+3. Generate the manifest on a PC:
+     python3 make-release-manifest.py U9 U10 K1Max-Guppy-Barracuda-U10.zip
+4. Attach BOTH the ZIP and generated madman-update.json to the release.
+   The API must supply SHA-256 digests for both, and the manifest's
+   package checksum must match the GitHub asset digest.
+5. Check updates in Guppy. The panel only offers a compatible newer
+   U-number release with the correct predecessor. Full factory RC
+   archives are not accepted as incremental packages.
+6. Download update retrieves the verified ZIP into:
+     /usr/data/GuppyScreen-CFS-C-FB1-Boot/update-center-tool/update-center/
+   It does not execute remote installer scripts or automatically
+   replace the active Guppy binary. Install using that release's guide
+   and exact-version checks. This is intentional for firmware-sensitive
+   changes and recovery. No credentials required for public releases.
+
+NETWORK AND BACKUPS
+The local worker starts on demand, exits after each operation, and
+publishes status via root-only local files. No new exposed network
+port, daemon, boot hook, or remote shell. Download requires working DNS,
+current clock and trusted CA certificates on the K1. No TLS certificate
+bypass. Unknown releases/checksum absence stop the update. Disk check
+requires at least 160 MiB plus space as indicated for backups. The
+worker uses streaming file copies to reduce memory pressure.
+Status and transaction data:
+  /tmp/guppy-update-center/status.json
+  /usr/data/GuppyScreen-CFS-C-FB1-Boot/update-center-tool/update-center/
+A failed or interrupted upgrade retains journal and backup. If the
+screen or web client closes mid-update, inspect the worker state before
+starting a new operation. Use Rollback for an incomplete transaction
+when printer idle. Do not remove transaction data while recovering.
+
+CLI (SSH, idle for modifications):
+  cd /usr/data/GuppyScreen-CFS-C-FB1-Boot/update-center-tool
+  python3 -B update-center.py inspect
+  python3 -B update-center.py check
+  python3 -B update-center.py repair
+  python3 -B update-center.py rollback
+  python3 -B update-center.py fluidd vX.Y.Z
+  python3 -B update-center.py madman U10
+Replace example tags with versions shown by Check updates. Direct CLI
+calls enforce the same guards and checksum requirements as the panel.
+
+RESTORE U8 DISPLAY
+  cd /usr/data/K1Max-Guppy-Barracuda-U9
+  sh install-update-center-u9.sh restore
+Restores the exact U8 binary, not any previously updated Fluidd files.
+Use Rollback Fluidd before restoring U8 if you want to undo the latest
+web update too. Download cache and web backup journals deliberately
+remain on disk; no automatic deletion of data.
+
+VALIDATION
+Compiled MIPS32r2 little-endian static executable. Tested host LVGL
+render and pointer interaction, actual worker process spawn/reap with
+mock responses, real ZIP transaction update/rollback, failure
+injection, preserved custom data, digest verification, invalid path
+rejection, native Moonraker gating, and actual binary installer copies
+with simulated printer services. Preview version numbers are simulated
+test data, not statements about currently available upstream releases.
+No direct access to printer or actual external update was performed.
+Do a supervised idle check on physical printer, confirm all existing
+features, then test a real Fluidd release only if newer and available.

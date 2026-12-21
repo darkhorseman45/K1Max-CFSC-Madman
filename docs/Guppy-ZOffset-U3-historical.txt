@@ -1,0 +1,96 @@
+K1 MAX CFS-C | GUPPY Z OFFSET U3
+Version 0.0.21-CFSC-ZOFFSET-U3 — 2026-12-17
+
+This is a display-only update for the existing rooted K1 Max CFS-C
+Guppy Tip Lab U1/U2 and the RC1 release's U2 screen. It requires
+the installed and active K1 Max Macro Calibration Pack v1. It does
+not install that pack, replace firmware, change box.cfg, alter
+native CFS code, modify boot hooks, or change Fluidd/camera/mirror.
+The new screen appears on the physical touchscreen and the existing
+Fluidd mirror (no browser update required).
+
+INSTALL
+1. Finish/cancel all print and calibration jobs. Leave printer idle.
+2. Extract the ZIP on your PC, copy its K1Max-Guppy-ZOffset-U3 folder
+   to /usr/data on the printer using WinSCP/SFTP.
+3. In PuTTY (root):
+   cd /usr/data/K1Max-Guppy-ZOffset-U3
+   sh install-zoffset.sh check
+   sh install-zoffset.sh
+4. Verify Home > Printer Tuning (fourth sidebar icon) > Z Offset.
+   The Z Offset tile is in the first row; all existing tools remain.
+   NO firmware or Klipper restart is required for this update.
+   Only the known Guppy binary and its checksum are replaced.
+   If a different build is detected, stop and paste the check output.
+   Backups: /usr/data/GuppyScreen-CFS-C-FB1-Boot/zoffset-u3-backup
+5. To check or restore:
+   sh install-zoffset.sh status
+   sh install-zoffset.sh restore
+   Restore the old display only. Your saved Z offset remains saved.
+
+PAPER TEST
+Unload filament and clean cooled nozzle/plate before starting. Confirm
+both CFS-C cutter and extruder filament sensors are clear. Keep the
+gauge out of the printer during homing/mesh, and supervise all movement.
+On the Z Offset panel:
+ - Choose measured gauge thickness (default 0.100 mm), nozzle and bed
+   temperatures suited to the installed plate and test, and native
+   mesh or home-only. The defaults are 58 C bed, 140 C nozzle.
+ - Start paper test. Wait for homing/mesh and bed-center positioning.
+ - Insert gauge, keeping hands clear of nozzle and moving parts.
+ - Step defaults to 0.005 mm. Bed UP = closer to nozzle (negative Z)
+   and Bed DOWN = farther from nozzle (positive Z).
+ - When the gauge has a slight drag, stop adjusting; select Save paper
+   offset and confirm. Verify Saved Offset on the panel. The macro
+   retreats, saves the candidate, restores previous live Z offset,
+   and turns off heaters. Remove the gauge. Do not confuse the
+   displayed saved value with the currently active offset.
+ - Abort test / cool cancels the test without storing a new value.
+   E-STOP is available if motion is unsafe; recover after inspection.
+ - Fine Tune remains separate for live first-layer adjustments.
+   Save live offset records verified live Z while idle. If you tune
+   during a print, save once idle while that live offset still exists.
+   Do not save an unverified/reset value.
+ - Apply saved now moves the bed to apply saved absolute offset,
+   only when homed, idle, and at safe Z (2..279 mm).
+
+PERSISTENCE / ORCA — IMPORTANT
+The existing macro pack writes k1_paper_offset with SAVE_VARIABLE.
+File: /usr/data/printer_data/config/k1_macro_pack/offset.vars.
+A saved value persists across restart/power cycle. It is not a
+modification of Creality's probe calibration or printer.cfg. Native
+START_PRINT/mesh may reset the live offset. To actually use the saved
+value automatically on subsequent prints, replace your hard-coded
+SET_GCODE_OFFSET Z=... MOVE=1 in Orca machine start G-code with:
+
+KMAX_Z_OFFSET_APPLY
+
+Use AFTER native START_PRINT/adaptive mesh and initial tool selection,
+at safe Z >=2 mm and <=279 mm, before descending for the prime line.
+Keep all other G-code the same. If already configured, change nothing.
+Verify a valid saved value exists using the panel or KMAX_Z_OFFSET_SHOW.
+If the apply macro reports unsafe Z, stop and inspect rather than
+bypassing the check. Re-slice future prints. If rolling back the macro
+pack itself, restore the previous verified hard-coded offset.
+
+VALIDATION
+Cross-compiled with the actual Ingenic MIPS GCC 7.2.0 toolchain used
+for this printer. ELF32 little-endian, MIPS32r2/o32/nan2008, static.
+ABI flags match RC1 U2 (0x70001405). Host-side model tests and actual
+LVGL 800x480 simulated touch test passed. The tests use fake RPC
+responses, not physical printer motions. Installer tested with real
+old and new executables and simulated process lifecycle. Physical
+printer installation, CFS sensor behavior, real movement, saved
+readback after live restart and browser click handling require Tony's
+on-printer verification. No changes have been sent to the printer.
+
+SOURCE
+GPL license retained. source-overlay/src contains the full U2 overlay
+and U3 panel/model/tuning changes. The existing release RC1 provides
+source/GuppyScreen-source.tar.gz (SHA-256
+0b6a8b42034d94e2a2a4cde813b5d84b9cd2e3de6f812f5543de5028444476af),
+including base Guppy source and dependencies. Build on Linux with the
+original mips-gcc720-glibc229 toolchain:
+  sh build-screen.sh /path/GuppyScreen-source.tar.gz /path/toolchain/bin
+This emits guppyscreen-built (does not replace the installed binary).
+Tests and 800x480 simulated render samples are in tests/.

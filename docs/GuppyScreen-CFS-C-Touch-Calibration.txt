@@ -1,0 +1,50 @@
+GUPPYSCREEN K1 MAX CFS-C - TOUCH & MOUSE CALIBRATION
+Version: 0.0.21-CFSC-ALIGN
+
+Requires the previously installed EarlyBoot Mirror edition and working
+mouse-control fix (installed in /usr/data/GuppyScreen-CFS-C-FB1-Boot).
+
+INSTALL WHILE IDLE:
+1. Extract this ZIP and upload the GuppyScreen-CFS-C-Touch-Calibration
+   folder to /usr/data/ on the printer.
+2. In PuTTY run:
+   cd /usr/data/GuppyScreen-CFS-C-Touch-Calibration
+   sh install-calibration.sh
+3. On the printer or inside the existing Fluidd Guppy Screen window, open
+   the gear/Settings tab, then Touch & Mouse Calibration.
+   No new browser access code or Fluidd reconfiguration is required.
+
+TESTING AND CALIBRATION:
+The left column tests/calibrates the physical touchscreen. Use your finger
+for those targets, even if you opened the panel from Fluidd. The right
+column tests/calibrates the Fluidd mouse. Click the crosshair centers with
+the mouse. The wrong device is ignored during a target sequence. Test mode
+never changes settings. Calibration mode calculates a small independent
+affine correction; review the results, then Save calibration or Back.
+An inconsistent set of samples is rejected. The test checks maximum error
+against 15 pixels for touchscreen and 8 pixels for the mouse. Those are
+chosen diagnostic tolerances, not Creality factory specifications.
+The free-touch test shows a colored marker and raw/aligned pixel coordinates;
+mouse is blue and physical touchscreen is green. The browser bridge sends
+drag gestures as a series of points; it does not stream mouse hover.
+Reset touch alignment and Reset mouse alignment independently restore the
+original identity transform. The calibration data lives in
+/usr/data/GuppyScreen-CFS-C-FB1-Boot/touch-alignment.dat, separate from the
+existing Guppy and printer configurations. For recovery while idle, stop
+Guppy using its existing stop-fb1-trial.sh, rename that file, then restart
+using start-fb1-trial.sh.
+
+The installer replaces only the Guppy executable/checksum. The old binary
+is backed up, as shown by the installation log. Native Klipper, nexusp,
+solusp, CFS-C, nginx, the mirror Python/JS/CSS/HTML, access key and autostart
+hook are unchanged. Restore the old binary using restore-calibration.sh
+with the exact printed backup folder as its argument if necessary.
+
+VERIFIED IN DEVELOPMENT:
+- Same static little-endian MIPS32r2 build toolchain as prior working build.
+- Native LVGL host-input simulation exercised both 9-point sequences,
+  independent correction and persistence, wrong-input handling, free-touch
+  coordinates, reset and exit. Actual rendered previews included.
+- Calibration math and native CFS model regression tests passed.
+- Live physical printer test still needed. Do not assume the test has
+  already been run on your K1 Max.

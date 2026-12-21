@@ -1,0 +1,26 @@
+Only AFTER paper test or verified Z_OFFSET_SET and successful KMAX_Z_OFFSET_SHOW,
+edit OrcaSlicer's existing machine start G-code.
+
+BEFORE (original lines):
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+T[initial_no_support_extruder]
+M109 S[nozzle_temperature_initial_layer]
+SET_GCODE_OFFSET Z=-0.065 MOVE=1
+M204 S2000
+
+AFTER:
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+T[initial_no_support_extruder]
+M109 S[nozzle_temperature_initial_layer]
+KMAX_Z_OFFSET_APPLY
+M204 S2000
+
+Keep the rest of your current start G-code exactly as it is, including
+the front-left four-pass prime line. No modifications to START_PRINT itself.
+The saved offset is applied AFTER the native adaptive mesh and initial
+filament selection. This replaces, not supplements, the hardcoded offset.
+Verify KMAX_Z_OFFSET_SHOW first. Re-slice new jobs. If the apply macro reports
+unsafe Z, stop and inspect rather than bypassing the check.
+
+To uninstall, restore the formerly verified SET_GCODE_OFFSET value and remove
+KMAX_Z_OFFSET_APPLY from your slicer start G-code.

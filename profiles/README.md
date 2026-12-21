@@ -1,0 +1,5 @@
+# Orca start G-code with saved Guppy offset
+
+This is Tony's supplied four-pass prime sequence with the saved-Z macro inserted. Copy it only into a compatible Orca K1 Max CFS-C profile with the same native START_PRINT and absolute extrusion mode (M82); if using relative extrusion, retain your existing validated prime sequence instead. Ensure the coordinates, 60 mm extrusion total, prime line clearance and temperature suit the bed, material and nozzle before printing. The new complete sequence has not been independently printed during RC2 assembly.
+
+The only changed line relative to Tony's supplied sequence is KMAX_Z_OFFSET_APPLY, after G1 Z3.00, before the Z0.28 descent. Existing native START_PRINT, mesh and initial tool selection remain unchanged. Install and activate the macro pack, save a valid paper offset, and verify the saved value using KMAX_Z_OFFSET_SHOW. Do not stack a manual numeric SET_GCODE_OFFSET on top. If the macro pack is removed, remove the call before slicing again. No slicer configuration is automatically overwritten.

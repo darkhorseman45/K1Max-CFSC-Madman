@@ -1,0 +1,17 @@
+test_disagree (test_boot_hook.Tests.test_disagree) ... ok
+test_duplicate_probe (test_boot_hook.Tests.test_duplicate_probe) ... ok
+test_inventory_preserves_files (test_boot_hook.Tests.test_inventory_preserves_files) ... ok
+test_manifest_rejects_tampered_image (test_boot_hook.Tests.test_manifest_rejects_tampered_image) ... ok
+test_no_duplicate_hook (test_boot_hook.Tests.test_no_duplicate_hook) ... ok
+test_patch_syntax_and_content (test_boot_hook.Tests.test_patch_syntax_and_content) ... ok
+test_slot_a (test_boot_hook.Tests.test_slot_a) ... ok
+test_slot_b (test_boot_hook.Tests.test_slot_b) ... ok
+test_unexpected_model (test_boot_hook.Tests.test_unexpected_model) ... ok
+test_unexpected_mount (test_boot_hook.Tests.test_unexpected_mount) ... ok
+test_unexpected_size (test_boot_hook.Tests.test_unexpected_size) ... ok
+test_wrong_script (test_boot_hook.Tests.test_wrong_script) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.003s
+
+OK

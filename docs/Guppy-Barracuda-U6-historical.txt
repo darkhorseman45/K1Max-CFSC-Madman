@@ -1,0 +1,60 @@
+MADMAN INDUSTRIES — BARRACUDA U6 (Calibration Wake Fix)
+Version: 0.0.21-CFSC-MADMAN-BARRACUDA-U6
+For the exact working Barracuda U5 build on the K1 Max CFS-C.
+
+INSTALL
+Finish or abort any paper test or CFS-C operation first. Printer must be idle.
+Extract and upload the folder to /usr/data/ using WinSCP.
+  cd /usr/data/K1Max-Guppy-Barracuda-U6
+  sh install-wake-u6.sh
+Only Guppy is restarted. Firmware, Klipper, CFS-C, mirror CSS and the printer
+configuration are untouched. The previous verified U5 executable is backed up
+under /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u6-backup.
+The low-memory installer streams files and uses a separate read-only
+printer-state check rather than reading entire executables into Python.
+
+Check:
+  sh install-wake-u6.sh status
+Restore U5:
+  sh install-wake-u6.sh restore
+
+CHANGES
+1. Fix the sleep-time unit bug: Never (-1 second) is recognized explicitly
+   before converting positive seconds to unsigned milliseconds. Invalid or
+   out-of-range settings are treated as Never. The original map used an
+   unsigned seconds type for Never; it now uses signed seconds.
+2. Display Sleep changes from Settings > System apply immediately without a
+   Guppy restart. Setting is still saved through the original configuration
+   mechanism; the installer does not change the user's current setting.
+3. Keep the screen awake for the entire time any Z Offset, CFS-C Path
+   Calibration or Tip Forming Lab panel is open. Also subscribe to the native
+   _KMAX_Z_STATE active field and honor the existing calibration and Tip Lab
+   running statuses. If CFS calibration is left while moving or pending, its
+   existing readback continues until completion, preserving the wake guard.
+   When protection ends, the normal inactivity timer starts fresh.
+4. Sleep overlay covers the LVGL display without changing fb1 mode/ownership.
+   Wake gestures are consumed until pointer release, avoiding a hidden action
+   on the printer. Both physical and remote input remain the original drivers.
+5. Barracuda artwork, panel appearance and printer control callbacks are
+   unchanged. No motion, heater or filament G-code is added or altered.
+
+TESTING
+- Actual static Ingenic MIPS32r2 build, same ABI as U5.
+- Timing model: Never, finite timers, immediate changes, overflow behavior,
+  wake, protection overlap, fresh post-calibration timeout.
+- Actual LVGL host tests with mock printer data: 30 panels, both active and
+  inactive calibration guards, live picker change, CFS hidden readback,
+  home mascot and tuning navigation. No physical printer actions.
+- The checks are simulated; verify actual touchscreen and Fluidd wake behavior
+  on the printer. Do not intentionally begin motion/heating only to test sleep.
+- For a straightforward verification, set Display Sleep to Never in Settings
+  > System and let the screen sit. In normal future paper tests the screen
+  stays awake even if you choose a finite sleep setting.
+- U5 source overlay is retained; new files and changes included under
+  source-overlay/. Use the RC1 source archive and the Ingenic toolchain with
+  build-screen.sh on a build computer; no build needed for installation.
+
+U5 SHA-256:
+a34342b41fd529544160f4b9c8c7c14795ceb8a43f4b9cc63f9fbebd6486b217
+U6 SHA-256:
+2287c2cb5e30da3d2b1c018f7c183c1f3cc477da776d0bf2514ade9ef2575779

@@ -1,0 +1,121 @@
+MADMAN INDUSTRIES — BARRACUDA U10
+DB-07 CFS-C Dryer Monitor | K1 Max CFS-C
+Incremental release candidate for the exact U9 release.
+No factory reset, firmware flash, Klipper restart or CFS calibration required.
+
+QUICK START
+1. Finish printing and unload/finish any CFS or calibration operation.
+   U9, its Update Center helper, and the U8 persistent macro pack must
+   already be installed and working.
+2. Extract this ZIP on the PC. Upload the entire
+   K1Max-Guppy-Barracuda-U10 directory to /usr/data/ using WinSCP.
+3. In PuTTY as root:
+   cd /usr/data/K1Max-Guppy-Barracuda-U10
+   sh install-dryer-monitor-u10.sh check
+   sh install-dryer-monitor-u10.sh
+   A failed check means stop; do not bypass it.
+4. On Guppy, open Printer Tuning (wrench/tuning sidebar tab) and select
+   Dryer Monitor. The same panel is available through the existing Fluidd
+   Guppy Screen mirror, with its existing key, mouse calibration and controls.
+5. Allow up to 15 seconds for the first read. Compare the displayed
+   temperature/humidity with your CFS-C display or native API.
+6. Tap - or + to change the humidity advisory threshold by 5 percentage
+   points, from 10% to 90%. Default 40% is a user-adjustable advisory,
+   NOT a Creality-recommended moisture target for every material.
+   The threshold saves automatically on each successful adjustment.
+   At/above threshold, the panel shows a visible amber HIGH HUMIDITY alert.
+   Below threshold it reports that the reading is below your threshold.
+   No audible alarm, background notification, heater action or automatic
+   drying cycle is triggered.
+7. Graphs build as data arrives, with a rolling preceding hour of samples.
+   Once first opened, Guppy continues sampling even when you return to
+   other panels. The graph history is RAM-only and clears on Guppy restart
+   or reboot. Alert threshold survives restarts. Graphs use 0-100 C and
+   0-100% RH axes; missing or invalid data is shown as gaps, not zero.
+8. Exit with Back. Screen wake protection is active only while this
+   panel is open; existing sleep policy remains unchanged elsewhere.
+
+IMPORTANT: MONITORING ONLY
+The CFS box's native environment sensor represents the air inside the
+CFS box, NOT the DB-07 heater/NTC temperature or actual dryness of a spool.
+The software does not claim to know the heater on/off state, lid state,
+timer readback, target level, selected material or fault state. Use the
+dryer's physical controls to select presets, start/stop and adjust time.
+All lid and thermal protection remains with the factory dryer controller.
+The on-screen level reference is transcribed from the supplied DB-07 manual:
+ Level 1 PLA
+ Level 2 TPU / PETG / PETG-CF
+ Level 3 PP / ABS / PET / PC / ASA / PA / PA-CF
+ Timer 1-48 hours; rated 110 W. No heating target degrees are invented.
+The user's observed material menu labels may differ from the printed
+groups. The panel does not select or synchronize material presets.
+The monitor also works as a CFS box temperature/humidity view when no
+DB-07 is installed; it does not perform automatic dryer presence detection.
+Local K1 Max CFS-C T1 only, even if another printer is selected in Guppy.
+
+HOW IT WORKS
+A single worker thread, started on first visit, issues only this bounded
+read-only HTTP GET on the local printer:
+ http://127.0.0.1:7125/printer/objects/query?box&webhooks
+Every 15 seconds it extracts status.box.T1.temperature and
+status.box.T1.dry_and_humidity from the native API. It requires Klipper
+webhooks ready, T1 state "connect", and finite 0-100 readings. Connection
+timeout 2s, request timeout 3s, redirects disabled; the independent client
+does not run in the UI thread. A sensor error or unavailable native service
+blanks the two live values. The last successful response time is an API
+read age, not a guarantee of sensor hardware freshness; the native API
+does not provide a per-sensor acquisition timestamp. A result older than
+35 seconds is not displayed as live. Data stays in a bounded 240-sample
+ring (~60 minutes at 15s intervals) and is rendered with gaps.
+The only new persistent settings file is:
+ /usr/data/GuppyScreen-CFS-C-FB1-Boot/dryer-alert.txt
+It is atomically replaced on threshold edits; a failed write is reported.
+No configuration files, box.cfg, motion state, voltage, heater, timer, CAN
+frames, serial data or firmware are written by this panel.
+
+REVERSE ENGINEERING FINDINGS
+The physical DB-07 preset cycle was recorded passively using candump and
+synchronized native sensor API readings. 810 frames, 11 CAN IDs, and 80
+sensor samples were compared. Only ID 0A1 varied. In the captured packet
+shape F7 01 05 00 AA VV F0 CC, VV was alternating temperature (e.g. 0x27
+=39 C, 0x26=38 C) and humidity (bit 7 set; 0x97 & 0x7F=23%, 0x96=22%,
+0x95=21%). Latest preceding CAN values agreed with all 80 API samples.
+Other ten IDs stayed unchanged. No material, timer, on/off or query/write
+protocol was established. This is evidence for native telemetry, not
+proof that no remote control exists. The DB-07 connects to the replacement
+CAN board through a ribbon cable, but its local control protocol remains
+unverified. U10 deliberately uses the official native API telemetry and
+never opens or writes the CAN bus. Future controller research is separate.
+
+PRESERVATION / ROLLBACK
+The installer does a streaming SHA-256 check, native idle preflight and
+exact U9 executable and Update Center worker matching before it swaps the
+display. It uses the existing Guppy start/stop wrappers. The U9 helper
+is changed only to report U10 and require U10 as the release base for a
+future valid incremental release. No new Fluidd assets or actual web/API
+updates are installed. All U9 functionality is preserved in the overlay,
+including the U8 wipe/purge and prior features. Existing boot hook,
+network configuration, mirror key/calibration, camera bridge, Fluidd
+patch assets, macros, sensors, post-feed, box.cfg and Klipper are untouched.
+A launch failure attempts rollback while the printer is idle.
+Check status:
+ sh install-dryer-monitor-u10.sh status
+Rollback while idle:
+ sh install-dryer-monitor-u10.sh restore
+The exact U9 executable, checksum and U9 Update Center helper are backed
+up in /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u10-backup.
+A power loss mid-swap could require restoring these backed-up components
+manually; do not bypass checks or blindly rerun after an interrupted install.
+
+VALIDATION
+Desktop LVGL 800x480 panel test used injected sensor values, actual
+pointer clicks and a temporary threshold file. Preview graphs are
+SIMULATED DEMONSTRATION DATA, not a claim about your actual dryer.
+Verified static MIPS little-endian Linux executable, U10 version, hashes,
+source comparison with U9; 11 Update Center regression tests; mocked
+installer idle refusal, successful installation and restore, forced failed
+startup rollback, unchanged mirror key, patch and Wi-Fi files.
+Actual K1 Max runtime and physical controls remain to be verified on
+Tony's machine before including U10 in the full release candidate.
+The package includes the cumulative source overlay, build script and
+tests for reproducibility against the matching Guppy CFS-C base.

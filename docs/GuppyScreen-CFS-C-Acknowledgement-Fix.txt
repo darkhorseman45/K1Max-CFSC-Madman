@@ -1,0 +1,26 @@
+GUPPYSCREEN K1 MAX CFS-C – ACKNOWLEDGEMENT FIX
+0.0.21-CFSC-ACK-FIX
+
+Install only over the working Borders-Final version. Extract the folder
+GuppyScreen-CFS-C-Acknowledgement-Fix under /usr/data and, when idle, run:
+  cd /usr/data/GuppyScreen-CFS-C-Acknowledgement-Fix
+  sh install-ack.sh
+
+This replaces only the Guppy binary/checksum, backing up the old version.
+It does NOT change any CFS-C firmware, box_control.pyc, box.cfg, PTFE or
+DXC sensor settings, saved calibration, Fluidd, key or boot behavior.
+
+When a native load/unload is dispatched, the panel independently queries
+CFS state. If the command reply is missing, two fresh readbacks must show
+the expected sensor outcome plus idle state, with a known change from
+before the command. This recovers the interface after a real completed
+operation, without claiming success for unverified state. A late reply
+from an old operation is ignored. No automatic retry of motion occurs.
+
+The host LVGL test simulates missing command replies for both load and
+unload, busy-to-idle transitions, late replies, normal commands and
+continued use of controls. Hardware validation must be done on printer.
+
+Source update: overlay supplied src files on prior Borders-Final
+corresponding source. Rebuild with the same MIPS GCC 7.2 toolchain and
+GUPPYSCREEN_VERSION=0.0.21-CFSC-ACK-FIX.

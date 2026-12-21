@@ -1,0 +1,27 @@
+ALLIANCE ELECTRONICS RC4 / U17 — OFFLINE VALIDATION
+Host checks, no actual printer commands or physical movement.
+
+- 42 Python unittest cases PASS (includes 5 new UI update transaction cases,
+  11 calibrator, Wi-Fi, packaging, staging, wipe/purge and profile checks).
+- Tip Lab standalone regression PASS: live apply, backup/save/reload/undo,
+  invalid/stale rejection, physical-state mocks, material ID/RFID, paused
+  same-slot replacement and restoration of previous heater target.
+- Cutter Simple V6: 20 unit tests PASS (mock native calls).
+- Windows/WSL boot-hook builder: 12 unit tests PASS (mocked image tests).
+- On-demand camera mock: four scenarios PASS: no idle process, snapshot,
+  shared simultaneous streams, restart/shutdown child cleanup.
+- GUI binary is exact U17 (same verified host-rendered prior build).
+  Existing U17 screenshots retained; no new screen functionality was
+  compiled or claimed in this integration.
+- Earlier subsystem test notes remain in their individual folders.
+- RC4 contains all source overlays and the original upstream source archive.
+  GitHub checkout stores that archive in parts; reconstruction verifies
+  the original SHA-256. Distribution ZIP contains complete archive.
+
+Hardware validation outstanding:
+  * fresh installations with every firmware/extruder combination;
+  * long multicolor print on corrected mechanical cutter (in progress);
+  * naturally occurring paused load recovery and reliable Z after restart;
+  * newly built permanent image activation via independently validated
+    offline/recovery write path, not part of the automatic builder.
+See VALIDATION.md for release gates. Stable publication is deferred.

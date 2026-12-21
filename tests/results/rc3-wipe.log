@@ -1,0 +1,10 @@
+test_fail_before_move (__main__.Tests.test_fail_before_move) ... ok
+test_offset_and_live_axis_limits (__main__.Tests.test_offset_and_live_axis_limits) ... ok
+test_preview (__main__.Tests.test_preview) ... ok
+test_saved_profiles (__main__.Tests.test_saved_profiles) ... ok
+test_state_fail (__main__.Tests.test_state_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

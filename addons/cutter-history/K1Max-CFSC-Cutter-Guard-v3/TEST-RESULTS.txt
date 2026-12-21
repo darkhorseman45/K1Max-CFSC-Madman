@@ -1,0 +1,80 @@
+test_ack_error (test_guard.Tests.test_ack_error) ... ERROR:root:MADMAN CUTTER GUARD HOLD: native cutter stage 1 status=26
+ok
+test_both_switches_block (test_guard.Tests.test_both_switches_block) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: both endpoint switches asserted
+ok
+test_budget_shared_between_unload_and_load (test_guard.Tests.test_budget_shared_between_unload_and_load) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native unload; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: automatic recovery budget already used
+ok
+test_failed_recovery_latches (test_guard.Tests.test_failed_recovery_latches) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native load; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: expected 1; stable readback=0
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: expected 1; stable readback=0
+ok
+test_interrupted_empty_recovers_and_preserves_error (test_guard.Tests.test_interrupted_empty_recovers_and_preserves_error) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1C stage=3 status=0x1a
+WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: native cut feed 1C stage=3 status=0x1a interrupted cut return RIGHT; observed=2; both filament sensors clear
+WARNING:root:MADMAN CUTTER GUARD INTERRUPTED HOME VERIFIED: native cut feed 1C stage=3 status=0x1a; preserving native failure for normal retry
+ok
+test_interrupted_head_occupied_no_recovery (test_guard.Tests.test_interrupted_head_occupied_no_recovery) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1C stage=3 status=0x1a
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1C stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=0 head=True)
+ok
+test_interrupted_occupied_exact_case_latches_no_motion (test_guard.Tests.test_interrupted_occupied_exact_case_latches_no_motion) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1C stage=3 status=0x1a
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1C stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=1 head=False)
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1C stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=1 head=False)
+ok
+test_interrupted_unknown_status_no_recovery (test_guard.Tests.test_interrupted_unknown_status_no_recovery) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1C stage=3 status=0x0c
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1C stage=3 status=0x0c; unqualified failure; no recovery movement
+ok
+test_invalid_or_oscillating_no_recovery (test_guard.Tests.test_invalid_or_oscillating_no_recovery) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: both endpoint switches asserted
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: endpoint not stable: expected 1; readings=[0, 2, 0, 2, 0]
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: CAN lost
+ok
+test_loaded_filament_blocks_recovery (test_guard.Tests.test_loaded_filament_blocks_recovery) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: cutter/head path not confirmed clear (cutter=1 head=False)
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: cutter/head path not confirmed clear (cutter=0 head=True)
+ok
+test_move_idle_only_and_empty_only (test_guard.Tests.test_move_idle_only_and_empty_only) ... ok
+test_native_stage3_empty_retry_starts_at_right (test_guard.Tests.test_native_stage3_empty_retry_starts_at_right) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1A stage=3 status=0x1a
+WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: native cut feed 1A stage=3 status=0x1a interrupted cut return RIGHT; observed=2; both filament sensors clear
+WARNING:root:MADMAN CUTTER GUARD INTERRUPTED HOME VERIFIED: native cut feed 1A stage=3 status=0x1a; preserving native failure for normal retry
+ok
+test_native_stage3_occupied_blocks_native_retry (test_guard.Tests.test_native_stage3_occupied_blocks_native_retry) ... WARNING:root:MADMAN CUTTER GUARD INTERRUPTED: native cut feed 1A stage=3 status=0x1a
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1A stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=1 head=False)
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1A stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=1 head=False)
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cut feed 1A stage=3 status=0x1a; no further feed: cutter/head path not confirmed clear (cutter=1 head=False)
+ok
+test_no_recovery_when_preloading (test_guard.Tests.test_no_recovery_when_preloading) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: CFS-C not connected or preloading
+ok
+test_normal (test_guard.Tests.test_normal) ... ok
+test_one_attempt_per_toolchange (test_guard.Tests.test_one_attempt_per_toolchange) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native unload; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=2: automatic recovery budget already used
+ok
+test_preserves_existing_addon (test_guard.Tests.test_preserves_existing_addon) ... ok
+test_read_failure (test_guard.Tests.test_read_failure) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native unload: CAN disconnected
+ok
+test_recover_left_after_ack (test_guard.Tests.test_recover_left_after_ack) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting LEFT: after native cut stage=1; observed=1; both filament sensors clear
+ok
+test_recover_right_before_feed (test_guard.Tests.test_recover_right_before_feed) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native load; observed=0; both filament sensors clear
+ok
+test_recovery_ack_failure (test_guard.Tests.test_recovery_ack_failure) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native load; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: recovery native RIGHT status=26
+ok
+test_repeat_poll_both_switches_fail (test_guard.Tests.test_repeat_poll_both_switches_fail) ... ERROR:root:MADMAN CUTTER GUARD HOLD: stage 5: both endpoint switches asserted
+ok
+test_repeat_poll_still_reads_twice_without_extra_pause (test_guard.Tests.test_repeat_poll_still_reads_twice_without_extra_pause) ... ok
+test_repeat_poll_wrong_position_occupied (test_guard.Tests.test_repeat_poll_wrong_position_occupied) ... ERROR:root:MADMAN CUTTER GUARD HOLD: stage 5 repeat poll mismatch: cutter/head path not confirmed clear (cutter=1 head=False)
+ok
+test_repeat_stage5_wrapper_keeps_fresh_checks (test_guard.Tests.test_repeat_stage5_wrapper_keeps_fresh_checks) ... ok
+test_sensor_changes_after_recovery (test_guard.Tests.test_sensor_changes_after_recovery) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native load; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: cutter/head path not confirmed clear (cutter=1 head=False)
+ok
+test_sensor_changes_during_qualification (test_guard.Tests.test_sensor_changes_during_qualification) ... ERROR:root:MADMAN CUTTER GUARD HOLD: before native load: cutter/head path not confirmed clear (cutter=1 head=False)
+ok
+test_sticky_ack (test_guard.Tests.test_sticky_ack) ... WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting LEFT: after native cut stage=1; observed=1; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=1: expected 2; stable readback=1
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=1: expected 2; stable readback=1
+ok
+test_two_samples (test_guard.Tests.test_two_samples) ... ok
+test_verify_no_motion (test_guard.Tests.test_verify_no_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.026s
+
+OK

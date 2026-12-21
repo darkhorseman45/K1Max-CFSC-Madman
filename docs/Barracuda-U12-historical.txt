@@ -1,0 +1,80 @@
+MADMAN INDUSTRIES — BARRACUDA U12: MADMAN MANIACS
+December 18, 2026
+K1 Max CFS-C / rooted native firmware / 800x480 FB1 display
+
+PURPOSE
+A cumulative visual update to the exact working U11 edition, with 41 original
+illustrated mascots, plus the existing barracuda, wipe/purge poop and Update
+Center brain. Major navigation tiles, key control tiles and sensor cards use
+the themed characters. The dark surfaces, bright borders, temperature colors,
+actual filament color swatches and status/disabled colors are preserved.
+Compact buttons retain their original touch bounds and labels; artwork does
+not intercept pointer events. Numeric/precision controls, direction arrows,
+emergency-stop symbol and other small or safety-critical controls retain
+their conventional symbols. This is an integrated theme, not a theme selector.
+
+REQUIREMENTS
+Already running the exact Barracuda U11 display AND the U11 update helper.
+No firmware changes, factory reset, network changes, macro changes, or
+Klipper restart are needed for this incremental update. Finish any print,
+preload, filament change or software update first; check that the printer is
+idle. Use root SSH. Transfer and extract the archive under /usr/data, keeping
+the K1Max-Guppy-Barracuda-U12 folder name.
+
+INSTALL
+  cd /usr/data/K1Max-Guppy-Barracuda-U12
+  sh install-maniacs-u12.sh
+
+Expected result:
+  U12 installed. Madman Maniacs theme active. No printer settings changed.
+
+The installer checks exact previous binary/helper hashes and native readiness,
+checks the update worker lock, backs up the previous display and helper, stages
+the new files, and restarts just the existing Guppy display wrapper. Existing
+mirror, calibration, CFS-C, cutter, dryer monitor (read-only), Z offset,
+wipe/purge, fluidd patches, static IP, network settings and other printer
+configuration are not edited. Fluidd's Guppy mirror displays the same UI.
+The helper version changes to U12 so that the Update Center reports it
+correctly; the helper logic otherwise matches U11.
+
+VERIFY OR ROLLBACK (when idle)
+  sh install-maniacs-u12.sh status
+  sh install-maniacs-u12.sh restore
+
+Backup:
+  /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u12-backup
+If a verification fails, stop and inspect the console. If activation fails,
+the installer attempts to restore U11 when it is safe; do not retry if
+rollback did not finish. The backup is retained. No firmware restart is needed.
+
+TESTING
+Cross-compiled static MIPS32r2 little-endian Linux 3.10.14 target executable.
+Actual LVGL host harness rendered 30 representative panels/widgets using
+mock printer data; inspected representative navigation and compact designs.
+Passed simulated pointer selection on button artwork, load picker, CFS color
+panel, Home All (mock G28), Z offset navigation, disabled and emergency icon
+checks, brand clearance and compact settings label clearance.
+Simulated installer with exact U11 payload: busy rejection, install, restore,
+failed-launch rollback, preservation of existing mirror key, patches, Wi-Fi
+and humidity preference. 11 updater regression tests passed.
+Physical U12 framebuffer, touch/mouse and memory verification remain pending
+on the real K1 Max. After installing, navigate through Home, Extrude, Tuning
+and Settings from both the printer and Fluidd. Inspect dryer monitor too.
+These tests did not send physical printer motion/heater/dryer commands.
+
+SOURCE AND ART
+source-overlay/ contains cumulative C++ and LVGL modifications and the
+generated native mascot descriptors. build-screen.sh takes the original
+GuppyScreen-source.tar.gz and matching MIPS toolchain from the release build
+materials. art/sprites/ has all individual PNG icons; the two full-resolution
+source sprite sheets are separately available with the original artwork in
+the ChatGPT Library (Madman Industries 5x5 3D Printer Mascots.png and
+Crazy-eyed printer control mascot sprite sheet.png). They are not required
+to install or compile the theme. art/make-icons.py is the sprite extraction
+and descriptor generation script (requires the two source sheets renamed
+maniacs-primary.png and maniacs-actions.png in art/). previews/ contains actual
+host renders, not screenshots of the physical printer. tests/ contains test
+sources and test receipts; the renderer harness depends on the full host
+Guppy/LVGL development tree and mocked printer transport. SHA256SUMS checks
+the release files; payload.sha256 checks the installer inputs. GPL license
+included. This update is to be folded into the next RC after hardware testing.

@@ -1,0 +1,11 @@
+PASS: boot and status do not start FFmpeg
+Camera capture started: ffmpeg PID 20
+Camera capture stopped; memory released
+PASS: snapshot and legacy snapshot share capture; idle stops FFmpeg
+Camera capture started: ffmpeg PID 36
+Camera capture stopped; memory released
+PASS: simultaneous stream viewers use one FFmpeg; last disconnect releases capture
+Camera capture started: ffmpeg PID 57
+Camera capture stopped; memory released
+PASS: capture wakes again and server shutdown reaps child
+PASS: camera checksum, original-command structural preflight and rejection of changed original parameters; Python syntax.

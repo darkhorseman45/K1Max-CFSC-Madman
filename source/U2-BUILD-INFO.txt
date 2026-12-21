@@ -1,0 +1,10 @@
+Version: 0.0.21-CFSC-TIPLAB-U2
+Compiler: original Ingenic GCC 7.2.0 MIPS toolchain
+Source archive SHA-256: 0b6a8b42034d94e2a2a4cde813b5d84b9cd2e3de6f812f5543de5028444476af
+Old U1 binary SHA-256: 7040db3c55e03bdc379c2aa81f941f73f9a1eeb1876b6d17bf6c9939eb7db600
+New U2 binary SHA-256: 70ac84a7ab4648f986ad1f6cc619b908da6c6ec4c0f3607dad679d04e8e7dc34
+ELF32 LSB MIPS32r2 static flags 0x70001405, unchanged.
+Actual headless LVGL render + simulated pointer input PASS.
+Mirror layout source confirmed by user's current outer CSS/JS and previous
+mouse update. Mirror geometry tests PASS; actual browser test unavailable.
+Installer mock tests PASS. No physical hardware accessed.

@@ -1,0 +1,130 @@
+K1 MAX MACRO PACK V1 - FLUIDD CATEGORY GUIDE
+Create these categories in Fluidd Settings > Macros and assign each item.
+The installer does not change Fluidd UI files or its database.
+
+MOTION / PARKING (10)
+------------------------------------------------------------
+KMAX_MOVE_HOME_ALL - Home XYZ using native Creality homing
+KMAX_MOVE_HOME_X - Native home X
+KMAX_MOVE_HOME_Y - Native home Y
+KMAX_MOVE_HOME_Z - Native home Z
+KMAX_MOVE_CENTER - Move to bed center with clearance
+KMAX_MOVE_PARK - Park toward front left, inside safe area
+KMAX_MOVE_BED_UP - Raise bed toward nozzle by DISTANCE mm
+KMAX_MOVE_BED_DOWN - Lower bed away from nozzle by DISTANCE mm
+KMAX_MOVE_MAINTENANCE - Lower bed to a safe 280 mm machine position
+KMAX_MOVE_MOTORS_OFF - Disable steppers only after confirming
+
+CALIBRATION / BED SCREWS / PID / SHAPER (18)
+------------------------------------------------------------
+KMAX_CAL_FULL_MESH - Native full-bed mesh; confirm unloaded and clean nozzle
+KMAX_CAL_MESH_REPORT - Display currently loaded mesh
+KMAX_CAL_MESH_CLEAR - Clear current live mesh (no config save)
+KMAX_CAL_MESH_LOAD_DEFAULT - Load stored default mesh (no config save)
+KMAX_CAL_PROBE_ACCURACY - Native probe repeatability test at center
+KMAX_CAL_SCREW_PREVIEW - Move above four screw positions at a safe height
+KMAX_CAL_SCREW_TEST - Native four-screw tilt test (M4, verified locations)
+KMAX_CAL_SCREW_MANUAL_INFO - Show screw coordinates and directions guidance
+KMAX_CAL_RESONANCE_X - Native resonance sweep for X; no config save
+KMAX_CAL_RESONANCE_Y - Native resonance sweep for Y; no config save
+KMAX_CAL_BELT_A - CoreXY diagonal belt resonance measurement; raw data
+KMAX_CAL_BELT_B - CoreXY diagonal belt resonance measurement; raw data
+KMAX_CAL_INPUT_SHAPER - Calibrate native input shaper; review result before saving
+KMAX_CAL_ACCEL_NOISE - Measure accelerometer noise without movement
+KMAX_CAL_ACCEL_QUERY - Read native accelerometer
+KMAX_CAL_PID_HOTEND - PID tune hotend; no automatic SAVE_CONFIG
+KMAX_CAL_PID_BED - PID tune bed; no automatic SAVE_CONFIG
+KMAX_CAL_CONFIG_SAVE - Save pending Klipper tuning changes; native restart
+
+PAPER Z-OFFSET / SAVED OFFSET (14)
+------------------------------------------------------------
+KMAX_Z_PAPER_START - Paper test at bed center; confirm clear bed, unloaded clean nozzle
+KMAX_Z_BED_UP_005 - Raise bed 0.005 mm during paper test
+KMAX_Z_BED_UP_010 - Raise bed 0.010 mm during paper test
+KMAX_Z_BED_UP_025 - Raise bed 0.025 mm during paper test
+KMAX_Z_BED_UP_050 - Raise bed 0.050 mm during paper test
+KMAX_Z_BED_DOWN_005 - Lower bed 0.005 mm during paper test
+KMAX_Z_BED_DOWN_010 - Lower bed 0.010 mm during paper test
+KMAX_Z_BED_DOWN_025 - Lower bed 0.025 mm during paper test
+KMAX_Z_BED_DOWN_050 - Lower bed 0.050 mm during paper test
+KMAX_Z_PAPER_ACCEPT - Accept and persist candidate; retreat and cool down
+KMAX_Z_PAPER_ABORT - Cancel paper test without saving offset
+KMAX_Z_OFFSET_SHOW - Show saved paper offset and current active G-code offset
+KMAX_Z_OFFSET_SET - Save a previously verified offset without movement
+KMAX_Z_OFFSET_APPLY - Apply saved absolute offset AFTER native start/mesh at safe Z
+
+CFS-C / DXC / TIP LAB (28)
+------------------------------------------------------------
+KMAX_CFS_LOAD_A - Load CFS-C slot A using native DXC handoff
+KMAX_CFS_LOAD_B - Load CFS-C slot B using native DXC handoff
+KMAX_CFS_LOAD_C - Load CFS-C slot C using native DXC handoff
+KMAX_CFS_LOAD_D - Load CFS-C slot D using native DXC handoff
+KMAX_CFS_UNLOAD - Native CFS pullback with existing tip forming routine
+KMAX_CFS_STATUS - Native CFS buffer, five-way, material, cutter and DXC sensors
+KMAX_CFS_BUFFER - Query native buffer state box 1
+KMAX_CFS_DXC_SENSOR - Read rear DXC head sensor
+KMAX_CFS_CUTTER_SENSOR - Read cutter sensor and motor position
+KMAX_CFS_HARDWARE - Native CFS box state and hardware status
+KMAX_CFS_FIRMWARE - Native CFS firmware version and serial number
+KMAX_CFS_WHEEL - Read measuring wheel without resetting it
+KMAX_CFS_REMAINING - Query native remaining filament for all slots
+KMAX_CFS_RFID - Refresh native RFID material information with path unloaded
+KMAX_CFS_AUTO_REFILL - Enable or disable native same-material auto refill explicitly
+KMAX_CFS_REFILL_IGNORE_COLOR - Allow native refill to ignore color; explicit enable or disable
+KMAX_CFS_SLOT_STATUS - Show material occupancy and slot information
+KMAX_CFS_CUTTER_OPEN - Move cutter with unloaded clear path only
+KMAX_CFS_CUTTER_CLOSE - Move cutter with unloaded clear path only
+KMAX_CFS_COLOR - Set slot color with six-digit RGB hex
+KMAX_CFS_PATH_CALIBRATE - Run existing DXC path calibrator, not a new driver
+KMAX_CFS_CAL_STATUS - Read existing calibration profile
+KMAX_CFS_TIP_SAVE - Existing Tip Lab save action, no restart
+KMAX_CFS_TIP_UNDO - Existing Tip Lab undo action, no restart
+KMAX_CFS_TIP_RELOAD - Existing Tip Lab reload action, no restart
+KMAX_CFS_TIP_TEST_SILK - Existing Tip Lab native load/unload test; match slot material
+KMAX_CFS_TIP_TEST_PLA - Existing Tip Lab native load/unload test; match slot material
+KMAX_CFS_TIP_STATUS - Report live Tip Lab status
+
+PREHEAT AND COOLDOWN (6)
+------------------------------------------------------------
+KMAX_HEAT_PLA - Preheat PLA (adjust temperatures for material)
+KMAX_HEAT_SILK - Preheat SILK (adjust temperatures for material)
+KMAX_HEAT_PETG - Preheat PETG (adjust temperatures for material)
+KMAX_HEAT_ABS - Preheat ABS (adjust temperatures for material)
+KMAX_HEAT_ASA - Preheat ASA (adjust temperatures for material)
+KMAX_HEAT_COOLDOWN - Turn off nozzle and bed heaters while idle
+
+MANUAL FILAMENT (3)
+------------------------------------------------------------
+KMAX_FILAMENT_EXTRUDE - Manual extrude; CFS retract interlocked
+KMAX_FILAMENT_RETRACT - Manual retract; CFS retract interlocked
+KMAX_FILAMENT_NOZZLE_CLEAN - Run native nozzle cleaning routine (unloaded)
+
+FANS AND LED (5)
+------------------------------------------------------------
+KMAX_FAN_MODEL - Set model fan, 0..100 percent
+KMAX_FAN_SIDE - Set side fan, 0..100 percent
+KMAX_FAN_CHASSIS - Set chassis fan, 0..100 percent
+KMAX_FAN_ALL_OFF - Stop all controllable fans when idle; hotend fan stays automatic
+KMAX_LED - Set LED brightness, 0..100 percent
+
+LIVE TUNING (5)
+------------------------------------------------------------
+KMAX_TUNE_FLOW - Change live extrusion multiplier percentage
+KMAX_TUNE_SPEED - Change live speed multiplier percentage
+KMAX_TUNE_PRESSURE_ADVANCE - Set live pressure advance, no automatic config save
+KMAX_TUNE_ACCELERATION - Set live acceleration limit; no config save
+KMAX_TUNE_RESET_SPEED_FLOW - Return speed and flow to 100 percent
+
+DIAGNOSTICS AND SERVICE (10)
+------------------------------------------------------------
+KMAX_DIAG_POSITION - Report native machine and G-code positions
+KMAX_DIAG_ENDSTOPS - Query native endstops
+KMAX_DIAG_PROBE - Read native pressure probe status
+KMAX_DIAG_TMC_X - Read X motor driver registers
+KMAX_DIAG_TMC_Y - Read Y motor driver registers
+KMAX_DIAG_TMC_Z - Read Z motor driver registers
+KMAX_DIAG_TMC_E - Read extruder driver registers
+KMAX_DIAG_PRINTER - Report machine status and motion limits
+KMAX_DIAG_RESTART - Restart Klipper while idle, confirm first
+KMAX_DIAG_FIRMWARE_RESTART - Firmware restart while idle, confirm first
+

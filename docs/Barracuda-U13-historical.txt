@@ -1,0 +1,124 @@
+MADMAN INDUSTRIES — BARRACUDA U13: TIP FORMING LAB
+December 19, 2026 | Rooted K1 Max CFS-C | 800 x 480 touchscreen + Fluidd mirror
+
+WHAT CHANGED
+1. The original Tip Lab immediately unloaded after the native loading
+   operation. U13 inserts a test-only hotend purge after a native load
+   has confirmed both the CFS-C cutter sensor and head/DXC sensor.
+   The starting value is an ADDITIONAL 60 mm of filament, at 120 mm/min.
+   Touch the Purge tile to adjust the length from 20 to 100 mm (whole mm).
+   This preference lasts until Guppy restarts; it is not a box.cfg value.
+   After the hotend reaches the native material temperature, extrusion
+   proceeds in 10 mm or smaller increments with motion completion,
+   sensor and hotend checks. Extrusion and speed multipliers are temporarily
+   normalized, then the previous G-code state is restored. No XYZ motion is
+   added by the extra purge; position the nozzle with room for discharged
+   filament before starting. The native load and unload still perform
+   their normal operations. Check the produced tip visually; the software
+   cannot inspect its shape.
+2. The test always commands nozzle target 0 on success or failure and
+   verifies the target readback. Both Save All + Cool and Save Profile also
+   turn off nozzle heat (including when the profile is already saved).
+   Cool Nozzle is available separately when idle; it does not alter the
+   bed temperature or any profile. A zero target means heating is turned
+   off, NOT that the hotend is instantly safe to touch. If the firmware
+   refuses cooldown or communication is lost, check Fluidd and the printer
+   directly; use the existing emergency stop if needed.
+3. Save Profile is enabled only after a completed test for the selected
+   material and the same live profile revision. It persists that material
+   alone into the existing native form_tip.json; other unsaved profile
+   edits are not written. Save All + Cool persists all live profiles.
+   Both retain the original file owner/mode and create a dated backup
+   before replacing changed JSON. Existing apply/reload/undo remain.
+4. The U12 Madman Maniacs theme is unchanged, other than the long-requested
+   slogan below the barracuda: Serious Engineering. Questionable Mascots.
+   The physical panel and Fluidd mirror show the same UI. The Update Center
+   reports U13; no web files, network configuration or updater behavior
+   changed.
+
+INSTALL
+This is an incremental update for the exact U12 screen and U12 Update
+Center helper, plus either supported original Tip Lab backend. It requires
+root, working native CFS-C and a ready idle printer. No firmware flash,
+factory reset, native box_control.pyc patch or box.cfg changes are needed.
+Save/reload any unsaved live tips (restart would discard them), unload
+filament from cutter/head/five-way, turn nozzle and bed targets to 0,
+and let all native startup/preload operations finish first.
+Transfer/extract the ZIP into /usr/data, then connect with root SSH:
+
+  cd /usr/data/K1Max-Guppy-Barracuda-U13
+  sh install-tip-lab-u13.sh check
+  sh install-tip-lab-u13.sh
+
+Check mode is read-only. Install checks package/source checksums, stages
+three replacement components, preserves permissions, backs up U12, stops
+Guppy, and verifies idle state again. It replaces only the Guppy executable,
+binary checksum, Update Center helper and cfsc_tip_lab.py. It restarts the
+Klipper HOST service once to load the Python module; the stock screen may
+appear during native service initialization. It polls for readiness for up
+to 60 attempts spaced 10 s apart and verifies the new Lab interface before
+starting Guppy. Allow extra time for HTTP call timeouts.
+Once installed, no additional firmware restart should be needed.
+
+STATUS / RECOVERY / ROLLBACK (idle only)
+  sh install-tip-lab-u13.sh status
+If package files are staged but native initialization took too long, wait
+for the stock printer to be ready, then:
+  sh install-tip-lab-u13.sh finish
+If the new backend is loaded and you want to return to U12:
+  sh install-tip-lab-u13.sh restore
+This restores the exact backed-up display, updater and original backend,
+then restarts Klipper. Saved tip profiles are intentionally NOT reverted.
+Backup: /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u13-backup
+If any component reports a mixed version, or Klipper cannot become ready,
+do not retry blindly; the verified U12 backup is retained. Get the output
+of status and the Klipper log before doing recovery. The installer does not
+blindly restart a busy/halted printer or overwrite unrecognized code.
+
+FIRST TEST
+Open the existing Tip Forming Lab on the printer or via Fluidd's Guppy
+mirror. Select the profile matching the occupied test slot. Apply any
+draft changes, leave the nozzle clear with sufficient room for extruded
+filament, and press Run Tip Test. Start with the 60 mm setting if appropriate
+for the material; observe the purge and native unload throughout.
+At Complete, check both sensor readbacks are clear and check the actual
+tip. Verify in Fluidd that the nozzle target is zero. If the tip looks
+correct, press Save Profile. It is a direct save of the tested material
+(with revision checking), not a repeat test or another filament movement.
+If an error occurs, do not repeat a load blindly. Inspect filament and
+clear it using the existing native unload when appropriate. Cool nozzle
+and inspect printer state before retrying.
+
+WHAT IS NOT CHANGED
+Existing native filament handoff logic, post-switch 6 mm/feed calibration
+profiles, box.cfg, cutter commands, spool retraction settings, adaptive bed
+mesh, Z offset, wipe/purge macros, static IP, camera bridge, dryer monitor,
+Fluidd theme and touch/mouse calibration are not changed. The lab's extra
+purge is an independent test feature rather than an adjustment to normal
+load length, tool changes or spool motor behavior. User's existing native
+tip JSON is not overwritten by installation.
+
+VALIDATION
+Static MIPS32r2 little-endian target compiled with the existing Guppy toolchain.
+Offline backend tests exercised exact backup/write, single-profile save,
+save of already-persisted profile cooling, 60 and 20 mm purge, thermal
+target readback, out-of-range rejection, loss of either sensor, no automatic
+retry, cooldown failure, and print/operation interlocks using mock objects.
+The actual LVGL host UI rendered 30 panels including the Tip Lab with mock
+successful results, stale/old-backend control disabling and home credit/
+slogan clearance. Simulator used actual U12/U13 bytes: exact install,
+timeout/finish, rollback, permission preservation and untouched native
+file / tip JSON / mirror key. No real heaters, axes, CFS or printer were
+operated during tests. The first real test remains supervised hardware
+validation on your K1 Max; confirm sufficient extrusion and the nozzle
+target off before approving the update for RC.
+
+SOURCE / REFERENCES
+source-overlay contains the cumulative GUI sources and LVGL/assets.
+cfsc_tip_lab.py is the updated independent backend. tests/ contains mock test
+sources and receipts. previews/ contains actual host LVGL renders. build-
+screen.sh uses the original Guppy source archive and exact compiler. See
+Klipper G-Codes documentation (SAVE_GCODE_STATE, M83, M104, M400):
+https://www.klipper3d.org/G-Codes.html
+Heater status fields and targets:
+https://www.klipper3d.org/Status_Reference.html#heater

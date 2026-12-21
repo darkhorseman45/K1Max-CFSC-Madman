@@ -1,0 +1,102 @@
+GUPPY SCREEN — MADMAN INDUSTRIES U4
+Version: 0.0.21-CFSC-MADMAN-U4
+Target: rooted Creality K1 Max with CFS-C and the existing U3 Guppy installation.
+This is a display-only update, not a firmware or configuration installer.
+
+INSTALL (on the printer, while completely idle)
+1. Extract this ZIP on the computer.
+2. Copy the complete K1Max-Guppy-Madman-U4 directory to /usr/data/ with WinSCP.
+3. In PuTTY, logged in as root:
+
+   cd /usr/data/K1Max-Guppy-Madman-U4
+   sh install-madman.sh check
+   sh install-madman.sh
+
+   The installer verifies the exact U3 executable, new binary, matching MIPS ABI,
+   existing persistent Z-offset macro pack, and CFS/print/calibration idle states.
+   It backs up only guppyscreen and binary.sha256, stops the existing display
+   using the working wrapper, installs U4, and starts it using that same wrapper.
+   There is no need for a firmware restart or reboot. Do not run during printing,
+   loading, unloading, a paper test, or CFS calibration.
+
+STATUS
+   sh install-madman.sh status
+
+Expected: U4 installed: True; Checksum valid: True; Running PIDs: [a PID].
+The working display path remains /usr/data/GuppyScreen-CFS-C-FB1-Boot.
+Fluidd mirror automatically shows the updated physical screen at the existing
+mirror address because the renderer, frame buffer and remote input stay in place.
+
+ROLLBACK
+   cd /usr/data/K1Max-Guppy-Madman-U4
+   sh install-madman.sh restore
+
+The original U3 files are in
+/usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-u4-backup/
+A failed start attempts to restore the verified backup. The installer refuses to
+overwrite a different build or unknown files. If an operation is busy, wait for
+it to complete before installing or restoring. Keep the backup. Reinstall after
+a restore requires preserving/renaming that backup first.
+
+DESIGN CHANGES
+- The home screen has a true near-black background #08090B, graphite cards
+  #151B22, bright text #F1F4F7, steel-gray outlines #82919E, and a distinct
+  gridded graph surface #101418. Original nozzle, bed and chamber colors stay.
+- Icons and captions are surrounded by complete outlines, not just icon edges.
+  All actions use the same family of rounded cards. Blue #205B7C identifies
+  primary navigation/actions, green #205B43 identifies save/resume, amber
+  #665020 identifies caution/reset, and red #802D35 identifies stop/cancel.
+  Pressed, selected and disabled appearances remain distinguishable.
+- The full interface is styled: home/navigation, heating, homing, filament,
+  CFS-C colors/cutter, fans, LEDs, tuning, Z offset, bed mesh, fine tune, input
+  shaper, belts, limits, TMC, power, settings, system, network/printers, macros,
+  console, file selection, print stats, popups, spoolman and touch calibration.
+  Shared theme styles reach controls created dynamically for actual printer data.
+  Existing custom CFS-C, alignment, calibration, Tip Lab and Z-offset layouts
+  retain their own established design and functionality.
+- Print status, preview/prompt, graph/card/selection fields, sliders, numeric
+  controls, dialogs and navigation have visible separation.
+- Home credit: Engineering By Madman Industries, centered in the open area
+  directly beneath Print. It is a display label, not an interactive control.
+  Print tile moved slightly up within its existing row to provide label space.
+
+WHAT IS NOT CHANGED
+- CFS commands, sensor confirmation, firmware, cutter open/close, 6 mm
+  post-switch feed patch, filament loading/unloading, material ID/color data,
+  tube calibration, native tip forming, macros, persistent Z offset and mesh.
+- The framebuffer/touch and mouse calibration logic, physical screen driver,
+  remote input socket, boot guard behavior, sleep setting, mirror service,
+  NGINX, startup scripts, Moonraker and Creality services.
+- Existing printer configuration, box.cfg, Python/bytecode, profiles, offsets,
+  paths and G-code. The installer changes only two existing display files
+  and creates the backup directory.
+
+SOURCE / BUILD
+source-overlay/src/ combines the preceding U3 source overlay and U4 changes;
+source-overlay/lvgl/ contains the modified default LVGL theme.
+The original source archive is GuppyScreen-source.tar.gz from the RC1 package,
+SHA-256 0b6a8b42034d94e2a2a4cde813b5d84b9cd2e3de6f812f5543de5028444476af.
+Use the build-screen.sh script on a Linux build PC with the matching Ingenic
+MIPS compiler (not the printer):
+  sh build-screen.sh /path/GuppyScreen-source.tar.gz /path/to/toolchain/bin
+The shipped executable is already compiled. No compiler is required to install.
+GPL license included.
+
+VERIFICATION
+- Compiled/stripped MIPS32r2 little endian, static ELF (same ABI as U3).
+- Exact U3 source vs U4 audit: no changed command dispatch, event registration,
+  existing state toggles or timers in changed files.
+- Rendered 30 real LVGL panel/widget layouts at 800x480 on a host using simulated
+  printer data and pointer input. Confirmed home credit clearance, tuning
+  controls, mock homing dispatch and Z-offset panel navigation.
+- Re-ran original Z-offset model checks. Installer simulation exercised real
+  binary checks, backup, replacement, restore, failure rollback and rejection
+  of unexpected executable changes.
+- See tests/ for results and the host render harness, previews/ for sample
+  screenshots. Screenshots are simulated data; not live printer telemetry.
+- Physical K1 Max operation and the live Fluidd mirror cannot be verified off
+  the printer. Confirm touchscreen, mouse, a few normal menus and the home
+  screen after installation. No printer motion was commanded during testing.
+
+U4 SHA-256:
+d8970e133f1153de26c187ae8de7c981014621a69c3e07077f86a60d111bf9ea

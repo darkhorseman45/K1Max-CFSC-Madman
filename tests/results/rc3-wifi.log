@@ -1,0 +1,16 @@
+test_arp_conflict_no_change (__main__.Test.test_arp_conflict_no_change) ... ok
+test_boot_and_change_network (__main__.Test.test_boot_and_change_network) ... ok
+test_gateway_failure_rolls_back (__main__.Test.test_gateway_failure_rolls_back) ... ok
+test_idle_and_ssid_rejection (__main__.Test.test_idle_and_ssid_rejection) ... ok
+test_keep_invalid_readback (__main__.Test.test_keep_invalid_readback) ... ok
+test_native_apply_and_restore (__main__.Test.test_native_apply_and_restore) ... ok
+test_native_respawn (__main__.Test.test_native_respawn) ... ok
+test_network_validation (__main__.Test.test_network_validation) ... ok
+test_switch_to_dhcp (__main__.Test.test_switch_to_dhcp) ... ok
+test_test_keep (__main__.Test.test_test_keep) ... ok
+test_timeout (__main__.Test.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK

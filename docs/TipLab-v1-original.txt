@@ -1,0 +1,141 @@
+K1 MAX CFS-C TIP FORMING LAB v1 — COMPILED BACKEND + GUPPYSCREEN UPDATE
+======================================================================
+
+Scope: exact native controller fingerprint and the user's installed v1
+DXC silk handoff guard. The native driver, calibration values, profile.json,
+box.cfg, firmware, Fluidd, and existing form_tip.json are not modified by
+installation. The only change in the existing calibration addon is an
+isolated initialization hook; the exact original is backed up.
+
+WHAT WORKS
+- 51 supplied material profiles; native 4-value flat arrays are preserved.
+- Move in mm, feed in mm/min, dwell in seconds, nozzle temperature offset
+  relative to the native material temperature (not cumulative).
+- Edit any existing profile, add/delete/reorder rows in a local draft.
+- Apply changes to the native in-memory dictionary; Save all applied
+  profiles atomically to its existing form_tip.json with a timestamped backup.
+- Reload saved JSON without a restart; undo the last live change.
+- Stale revisions and external disk edits are rejected rather than overwritten.
+- Native manual load/unload test using existing BOX_EXTRUDE_MATERIAL and
+  BOX_RETRUDE_MATERIAL. Displays TOTAL path travel and final sensor checks,
+  not a separate measurement of the native 20 mm handoff verification.
+  The manual test is not equivalent to a color change during printing.
+- No added feed pulses, modified temperature limits, cutter motion or
+  automated recovery. The native driver owns motion and recovery behavior.
+
+Editor limits intentionally cover the supplied material profiles:
+distance -20..20 mm, feed 60..15000 mm/min, dwell 0..25 seconds,
+temperature offset -50..0 C, up to 16 rows, total absolute travel <=200 mm,
+total dwell <=60 seconds, net retraction required. These are conservative
+software limits based on the current profiles, NOT a guarantee that any
+combination is physically appropriate. Empty original entries may be viewed
+but not applied/tested until populated. Use suitable material/nozzle temp.
+All changes/tests require printer idle, calibration idle, CFS connected,
+both physical filament sensors clear, and connected five-way sensors clear.
+
+BACKEND INSTALL (printer SSH, while idle/unloaded)
+---------------------------------------------------
+Extract this ZIP (keep install_tip_lab.py and cfsc_tip_lab.py together)
+into a NEW directory such as /usr/data/K1Max-TipLab-v1.
+
+PY=/usr/share/klippy-env/bin/python
+D=/usr/data/K1Max-TipLab-v1
+$PY "$D/test_tip_lab.py"
+$PY "$D/install_tip_lab.py" check
+$PY "$D/install_tip_lab.py" install
+
+Read every PASS/STOP. Do not bypass a failed fingerprint check.
+Once the installation succeeds, restart Klipper once while idle from
+Fluidd. This activates the new commands. Thereafter editing/reloading
+tip profiles requires no further restart.
+
+$PY "$D/install_tip_lab.py" status
+grep 'CFS_TIP_LAB' /usr/data/printer_data/logs/klippy.log | tail -n 10
+curl 'http://127.0.0.1:7125/printer/objects/query?cfs_tip_lab'
+
+No native test is started by the installer. Don't perform a test unless
+attending the printer. If the tested profile/slot material doesn't match,
+or the nozzle temperature metadata is outside 180..260 C, the test refuses.
+If recovery is pending, do not send another load or unload blindly.
+
+SAVE PERMISSIONS
+The runtime runs as the printer's creality user. Saving uses atomic replace
+and preserves the original file owner/group/mode. If the source was uploaded
+as root and ownership cannot be preserved, Save refuses rather than change
+ownership silently. Check the exact active path and ownership first; only
+then deliberately correct that one file's ownership if needed. The installer
+does not modify permission bits or ownership of the user's tip JSON.
+
+BACKEND ROLLBACK
+$PY "$D/install_tip_lab.py" restore
+Restart Klipper from Fluidd while idle. This restores the exact prior guarded
+addon; the tip JSON and all backups remain untouched. The backup is retained
+at /usr/data/GuppyScreen-CFS-C-Calibrator/cfsc_calibration.py.before-tip-lab-v1.
+After restoration do not rerun install over an existing backup transaction
+without inspecting the retained files. Tip profile backups:
+ /usr/data/GuppyScreen-CFS-C-Calibrator/tip-lab-backups/form_tip.before-*.json
+
+COMPILED SCREEN INSTALL (printer SSH, after backend restart and status PASS)
+------------------------------------------------------------------------
+The supplied guppyscreen-tiplab is the compiled and stripped MIPS32r2
+little-endian static executable from your source and Ingenic GCC 7.2 toolchain.
+It does not change the stock firmware. Installer refuses a different old
+binary/ABI, missing wrappers, printing, paused state, or inactive backend.
+The existing FB1 launch wrappers restart Guppy only, retaining boot scripts,
+mirror service, touchscreen calibration, and access code.
+
+From the same extracted directory, while idle:
+ $PY "$D/install_screen.py" check
+ $PY "$D/install_screen.py" install
+ $PY "$D/install_screen.py" status
+
+Before changing any profile or running a test, confirm the new Guppy
+version in trial-console.log and open Settings > Tip Forming Lab.
+Verify normal controls, touchscreen and Fluidd mirror. Confirm the correct
+native profile appears. Only then make one draft adjustment and verify
+Apply and Undo without starting a test. Test with an attended, unloaded
+printer and matching CFS slot. The manual test does not replace a print test.
+
+Screen rollback (while idle):
+ $PY "$D/install_screen.py" restore
+Uses the retained original binary and checksum under
+ /usr/data/GuppyScreen-CFS-C-FB1-Boot/tip-lab-v1-screen-backup
+If also removing the backend, restore the screen FIRST, then run backend
+restore and restart Klipper once. Profile JSON changes remain intentional.
+
+GUPPYSCREEN REBUILD (Linux build computer, e.g. WSL; NOT on the K1 Max)
+------------------------------------------------------------------
+The original uploaded GuppyScreen-source.tar.gz is intentionally not
+duplicated in this small package. build-screen.sh requires that exact ZIP
+source tarball and the original MIPS toolchain. It checks source SHA-256
+before overlaying only four files. The original source archive is untouched.
+
+The compiler is the one documented in the supplied BUILD-CFSC.md:
+https://github.com/ballaswag/k1-discovery/releases/download/1.0.0/mips-gcc720-glibc229.tar.gz
+
+Extract the toolchain on the build computer, locate its bin directory
+containing mips-linux-gnu-g++, then run:
+ sh build-screen.sh /path/GuppyScreen-source.tar.gz /path/toolchain/bin
+
+The build script stages the resulting executable next to it. It does NOT
+replace the existing Guppy executable or change autostart. A rebuilt binary
+requires a newly verified installer checksum before deploying. The source adds Tip Forming Lab beside
+Path calibration under Settings; touch/mouse calibration stays available.
+The remote mirror uses the same framebuffer, so no Fluidd changes required.
+
+VALIDATION AS DELIVERED
+-----------------------
+PASS: backend offline mock tests (apply, undo, persistent backup, reload,
+external changes, stale revision, invalid bounds, idle/sensor checks,
+native success and failure stopping/cooling behavior).
+PASS: both supplied material JSON documents parse and meet initial bounds.
+PASS: new screen and changed settings panel pass GCC C++17 syntax checks
+against the actual LVGL/libhv/spdlog source headers.
+PASS: exact original calibration addon recovered by removing just the hook.
+PASS: native MIPS GCC 7.2 compilation and static linking; ELF type, target
+endianness, MIPS32r2/cpic/nan2008/o32 flags, version and command markers verified.
+PASS: mock executable/checksum install, start-failure auto-rollback,
+restore, and unchanged mirror file.
+NOT YET DONE: on-printer launch, real touchscreen layout/display test,
+hardware load/unload validation. This is a compiled trial build, not
+physically tested. The screen wrapper must pass its own idle preflight.

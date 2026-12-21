@@ -1,0 +1,55 @@
+K1 Max CFS-C Tip Forming Lab U2 - keypad and Fluidd mirror sizing
+
+Requires the exact installed U1 (Unload current) screen.
+The existing backend, silk guard, native CFS-C, calibration, tip JSON,
+Fluidd version, mirror access code, mouse logic, camera bridge and boot
+configuration are untouched. Only five files change: the Guppy executable,
+its checksum, mirror.html, mirror.css and Fluidd guppy-screen-link.css.
+
+INSTALL (SSH, idle printer, no filament operations in progress)
+Upload the ZIP to /usr/data, unzip, and run:
+ cd /usr/data/K1Max-TipLab-Display-U2
+ PY=/usr/share/klippy-env/bin/python
+ $PY install_display_update.py check
+ $PY install_display_update.py install
+ $PY install_display_update.py status
+
+The installer checks exact original U1 binary and original mirror layout
+and JS, and backs up the five files before using the existing start/stop
+wrappers. A mismatched file stops the update before writing.
+Backup: /usr/data/GuppyScreen-CFS-C-FB1-Boot/tip-lab-u2-display-backup
+Close the Fluidd popup, press Ctrl+F5 in Fluidd, then reopen Guppy Screen.
+No Klipper, Moonraker, nginx or printer restart is required.
+
+VERIFY
+1. Settings > Tip Forming Lab > tap a numeric value. All four keypad rows,
+   including 0, sign and decimal, are visible. Clear, Cancel and Apply value
+   are separate buttons. Apply value updates the draft; Apply live remains
+   the existing separate operation. Undo and Save are unchanged.
+2. Resize the Fluidd browser window. The 800x480 image fits the available
+   popup viewport with aspect ratio maintained. The existing mouse mapping
+   and authentication logic are unchanged. The modern browser needs CSS
+   container query length units (supported by current Chrome/Chromium).
+3. Unload current remains available.
+
+ROLLBACK (SSH, idle, no filament operations)
+ $PY install_display_update.py restore
+Restores exact U1 binary/checksum and the original three layout files;
+other features and saved tip settings remain untouched.
+
+BUILD AND OFFLINE TESTS
+New keypad uses a top-left-aligned, compact LVGL editor and isolated
+USER_2 numeric map. Actual LVGL 800x480 headless render and pointer
+test passed all 15 keys' geometry plus Clear, 0, negative decimal,
+backspace, Apply and Cancel. test_keypad_ui.sh takes the original Guppy
+source directory and compiles a native headless LVGL test.
+MIPS GCC 7.2 static ELF matched original ABI. Installer mocks passed
+exact-original checks, installation, rollback and startup-failure recovery.
+Mirror geometry and unchanged mouse coordinate mapping verified at seven
+viewport sizes via test_mirror_geometry.js. A live Chromium DOM test was
+not possible because the executable was missing; no claim of live Fluidd
+or physical printer validation. Check the popup after installation.
+The optional test_mirror_layout.py is a local mock-browser test requiring
+Playwright, Chromium and the host-test-build/keypad.png from the LVGL test.
+
+No new motion commands are introduced by this update.

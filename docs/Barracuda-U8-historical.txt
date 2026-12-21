@@ -1,0 +1,164 @@
+MADMAN INDUSTRIES — BARRACUDA U8
+Manic Poop | Start-of-print nozzle wipe and prime / purge
+Target: rooted K1 Max CFS-C; exact Barracuda U7 installed, K1 Macro Pack v1.
+This is a hardware-test candidate, not yet a validated RC3.
+
+INSTALL — no factory reset for this incremental update
+1. Finish prints, let CFS-C settle, confirm U7 Wi-Fi works and printer is
+   idle. Leave the currently working native firmware, root and boot hook.
+2. Extract this ZIP on your PC. Upload the entire
+   K1Max-Guppy-Barracuda-U8 folder to /usr/data/ using WinSCP.
+3. PuTTY:
+   cd /usr/data/K1Max-Guppy-Barracuda-U8
+   sh install-wipe-purge-u8.sh check
+   sh install-wipe-purge-u8.sh
+4. Allow the one necessary Klipper service restart and native CFS-C
+   checks to finish. Do not start a print while installing. The display
+   is returned to native Creality during the service restart. The script
+   can wait up to ten minutes for a ready, idle native printer.
+5. Guppy > Printer Tuning > Wipe & Purge (crazy poop icon).
+   The physical touchscreen and the Fluidd mirror show the same panel.
+
+SET UP YOUR OWN PRINTER
+No universal wiper location is assumed. All position values are actual
+G-code coordinates, millimeters, in the frame used by your print start.
+Set coordinates for your rubber wiper and its installed height. Confirm
+that the wiper is securely mounted and never in the print's occupied area.
+Verify bed clips, hardware, cables and frame are clear. Check current
+coordinates using the existing Move/Homing panel or GET_POSITION.
+The active saved Z offset must match for testing and for start macros.
+Home all axes and apply your saved Z offset from the existing Z Offset
+panel at a safe clearance (not with the nozzle touching anything).
+
+NOZZLE WIPE tab:
+  Left X / Right X: endpoints of the rubber, left X must be smaller.
+  Wipe Y: fixed Y for all strokes.
+  Contact Z: working height for YOUR installed rubber. Positive Z only
+     in this release. Determine physically; never guess contact height.
+  R-to-L wipes: number of right-to-left passes, not counting return
+     strokes. Between wipes the nozzle travels left-to-right. The last
+     wipe finishes on the left and lifts.
+  Speed: mm/s, not mm/min. A 45 mm/s wipe uses F2700.
+  Clearance Z: approach/exit height, at least 2 mm over contact.
+     Must actually clear the rubber and other objects on the plate.
+
+PRIME / PURGE tab:
+  Start X, End X, Start Y and Line Z: prime-line geometry.
+     Prime is a bed line, not a stationary extrusion or a CFS color swap.
+  Passes: one or more alternating left-to-right / right-to-left lines.
+  Y step: signed spacing between adjacent passes.
+  Total E: total millimeters of FILAMENT to extrude, not XY distance,
+     divided evenly across passes. This is not cubic millimeters.
+  Speed: printhead speed along the line in mm/s.
+  Retract E: optional filament retraction after the last pass.
+  Exit Z: safe height after purging (at least 1 mm above line).
+
+Enter fields using the numeric keypad. Save profile writes the active
+tab only; it does not move any motors or change the other tab. Check
+that the screen says SAVED PROFILE and 'Saved and verified'. Reload
+discards unsaved edits on the selected tab and reads the persistent
+values again. Returning to the menu preserves local unsaved drafts
+during the current Guppy process, not across restarts.
+
+FIRST TEST (both profiles):
+- Preview path while idle and homed; this travels at clearance with no
+  extrusion or wiper contact. It checks the path only, not physical
+  fixture clearance. Keep close to the printer; stop if unsafe.
+- For wiping, establish the real contact Z and initially use a slow speed
+  and 1 wipe. Test at the configured speed after visual verification.
+- For purging, load filament normally via the proven CFS panel and heat
+  the nozzle to the selected material print temperature. Preview can be
+  cold; actual extrusion requires Klipper can_extrude. The U8 panel
+  never turns on heaters on its own.
+- Run test executes the active draft, does not save it. Inspect results
+  and adjust. Save when satisfied. Confirm readback after reboot.
+- E-STOP requests native printer emergency stop. Physical supervision
+  remains necessary. A network reply cannot establish fixture contact
+  or guarantee successful material flow.
+- If the result is uncertain, inspect the machine and Fluidd console
+  before Reload and retrying.
+
+Your old 85 mm four-pass line is a worked EXAMPLE for a clear front-left
+bed, not an automatic factory profile:
+  Start X=15, End X=100, Start Y=5, Line Z=0.28, Passes=4,
+  Y step=0.40, Total E=60, Speed=10 mm/s, Retract E=0.60, Exit Z=2.
+  This gives 4 passes of 85 mm and 15 mm filament per pass.
+Start X/Y / End X are initially blank, no coordinates saved on install.
+Review the example on your particular bed before use.
+
+ORCASLICER START G-CODE — one-time change
+After your working native START_PRINT, initial tool selection, final
+temperature, and existing KMAX_Z_OFFSET_APPLY at safe Z, replace ONLY
+the old hard-coded custom wipe / prime line with:
+  KMAX_START_WIPE
+  KMAX_START_PURGE
+  G92 E0
+Use only the macro(s) you actually configured and verified. If your
+nozzle should be wiped AFTER extrusion, you can instead place the
+wipe call after the purge call, provided the path is clear. Preserve
+the native START_PRINT, homing, leveling and CFS-C tool selection.
+Full example in START-GCODE.txt. Do not run both old and new prime
+sequences. Future settings changes in Guppy require no slicer coordinate
+edits or re-slicing for jobs already containing the macro calls.
+
+HOW IT WORKS
+Guppy sends numeric, fixed-name commands through the existing Moonraker
+RPC connection. It checks fresh idle state, homing, live limits, offsets
+and extruder temperature as appropriate. Klipper independently validates
+the profile and gates native movement. Coordinates are validated in the
+active G-code frame including offsets; wipe and purge have bounded
+stroke counts, speeds and duration. Both macros use SAVE_GCODE_STATE
+and RESTORE_GCODE_STATE MOVE=0, not a return move. Motion commands
+remain subject to Klipper machine travel/velocity/extrusion limits.
+
+SAVE_VARIABLE writes the profile to the existing save_variables file:
+  /usr/data/printer_data/config/k1_macro_pack/offset.vars
+  kmax_start_wipe = [leftX,rightX,Y,Z,count,speed,clearance]
+  kmax_start_purge = [startX,endX,Y,Z,passes,Ystep,totalE,speed,retract,exitZ]
+Existing k1_paper_offset and other variables are not replaced.
+The next print reads current saved values at macro execution; a missing
+profile causes an explanatory G-code error, not motion to a guessed
+location. There is no background process and no profile setting is
+applied to CFS-C color changes. Native box.cfg, tip forming, calibration,
+filament load/unload, cutter, firmware, mesh, Wi-Fi, screen wake, mirror,
+and saved remote-control key remain untouched.
+
+Limits: wipe X stroke 1..150 mm, 1..20 wipes, speed 1..200 mm/s,
+contact Z 0.05..30 mm, clearance >= Z+2 and <=60 mm. Purge line
+span 5..300 mm, 1..10 passes, Z 0.05..5 mm, step -3..3 mm (0.1 mm
+minimum magnitude for multi-pass), total E 1..200 mm, speed 1..60 mm/s,
+retract 0..2 mm, exit Z <=60. Main stroke time limited to 300 seconds;
+cross-section must not exceed configured extruder limit, and theoretical
+flow is capped at 20 mm^3/s. Actual material/hotend limit may be lower.
+Hard-coded outer coordinate envelope is only an additional K1 Max
+constraint; live axis limits can be narrower. No physical obstacle map
+is inferred from coordinates.
+
+RECOVERY
+  sh install-wipe-purge-u8.sh status
+If native startup is slow or interrupted after the macro file is staged,
+wait until ready; run:
+  sh install-wipe-purge-u8.sh finish
+If a new macro config error halts Klipper, the exact original U7 binary
+is retained. Back up/remove ONLY the added
+/usr/data/printer_data/config/k1_macro_pack/70_wipe_purge.cfg
+then restart the native Klipper service when idle/halted. Never modify
+the rest of the macro pack. Re-launch Guppy with the existing wrapper
+when its preflight passes. Inspect Fluidd error logs first.
+
+To restore U7 display (preserves new macros + stored values, so existing
+slicer files using the macros still work):
+  sh install-wipe-purge-u8.sh restore
+To disable the new macros after restoring U7, remove both start calls
+from Orca and all queued G-code FIRST, then:
+  sh install-wipe-purge-u8.sh disable-macros CONFIRM
+This stages the exact added configuration into the backup and restarts
+Klipper. It does not erase stored values or the saved Z offset.
+
+BUILD / TEST
+MIPS32 little-endian static executable; derived from exact U7 sources.
+Source overlay, build recipe, macro source, UI/installer simulation
+tests and actual host-rendered UI previews included. This is not a
+printer hardware test. Do not distribute as a final RC until verified
+on the physical printer, including boot, both inputs, both profiles,
+native CFS slot cycles, actual wipe contact, and purge.

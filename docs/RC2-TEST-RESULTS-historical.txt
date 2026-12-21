@@ -1,0 +1,43 @@
+MADMAN INDUSTRIES — K1 MAX CFS-C RC2
+2026-12-17 | Release assembly verification
+
+Preserved exact U6 executable, SHA-256
+2287c2cb5e30da3d2b1c018f7c183c1f3cc477da776d0bf2514ade9ef2575779
+ELF32 little-endian MIPS32r2, static; flags 0x70001405 (same ABI).
+No recompile, firmware flash or fresh physical install performed for RC2.
+
+RE-RUN AT RC2 ASSEMBLY:
+PASS 9 release tests: metadata, traversal, symlink rejection, wrong version,
+     no proprietary native file, native fingerprint rejection, streaming
+     16 MiB ZIP verification/extraction/hash under 3 MiB traced Python
+     allocation peak, exact U6 binary/hash/CSS and Never configuration,
+     exactly one saved offset call after START_PRINT/tool selection/safe Z.
+PASS 11 calibrator mock tests, including failure paths and rollback.
+PASS Tip Lab mock tests, stale/invalid edits and sensor/operation interlocks.
+PASS macro organizer self-test: 99/99, preservation, idempotence, rollback.
+PASS Macro Pack self-test using system Python with Jinja2: 99 templates,
+     paper-test save/apply/abort, native command construction, geometry
+     and sensor gating, no active section collision, backup and rollback.
+PASS CAN recorder self-test.
+PASS 12 boot hook builder tests (not real device flash).
+PASS U6 C++ sleep policy test freshly compiled from included overlay.
+PASS Python 3.8 syntax parse, sh -n, macro file checksums, MIPS ELF inspection.
+PASS archive manifests, ZIP integrity and independent installation-core check.
+
+PREVIOUS U6 BUILD EVIDENCE (included in source/barracuda-u6/tests):
+30 actual LVGL panel renders with mock data, target interactions, sleep
+picker and calibration guard, and mock U5-to-U6 streaming installation with
+rollback. Not repeated as a full GUI build in this assembly.
+Development owner Tony confirmed the updated styling, mascot, screen wake
+fix, Z-offset paper test and saved offset on his physical K1 Max.
+Older hardware confirmations include native cutter, CFS manual load/unload
+all slots twice, and Fluidd mouse control. These are not evidence that a
+new RC2 fresh installation is verified on every hardware/firmware pairing.
+
+OPEN: fresh factory-reset setup and installation of RC2 on each separate
+1.0.0.26 / 1.0.0.27 host label, official Fluidd package on physical unit,
+peak on-printer installer RAM, stock/DXC calibration, native print tool
+changes, saved-Z first-layer result after a cold reboot, boot/revert,
+permanent offline recovery and Windows workflows. Both host versions
+are intended targets, not individually certified. Keep RC status until
+the hardware test matrix is complete. See TECHNICAL_MANUAL.md.

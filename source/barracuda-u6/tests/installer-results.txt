@@ -1,0 +1,19 @@
+PASS: requested physical screen installed and running.
+PASS: display awake policy updated; existing Fluidd mirror untouched.
+guppyscreen: OK
+Mock printer ready
+PASS: working executable, target and U5 backup verified.
+Mock printer ready
+PASS: requested physical screen installed and running.
+PASS: display awake policy updated; existing Fluidd mirror untouched.
+guppyscreen: OK
+Mock printer ready
+PASS: working executable, target and U5 backup verified.
+Mock printer ready
+Display start failed; checking whether previous build can be safely restored.
+Mock printer ready
+Mock printer ready
+Previous display restored.
+guppyscreen: OK
+PASS: actual U5/U6 files, streaming install, restore, failed-start rollback and backup reuse.
+

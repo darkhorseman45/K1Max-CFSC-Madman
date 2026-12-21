@@ -1,0 +1,16 @@
+PASS: 105 visible macro templates; paper calibration, save/apply/abort, no-print and CFS interlocks, bounds, and native command construction
+PASS: audited K1 Max / DXC / prtouch, native commands, CFS and Tip Lab
+PASS: native save_variables and screws_tilt_adjust modules exist
+PASS: 105 visible macros, no active section collisions or native overrides
+PASS: one include only; no native firmware, Guppy, Fluidd, CFS or tip JSON edits
+PASS: machine idle; install allowed
+Backup: /tmp/tmptxm8sb96/backups/install-1797785080735719419
+PASS: Macro Pack installed on disk. Restart Klipper once while idle.
+No API writes or automatic service restart performed.
+PASS: only pack include removed; all other printer.cfg bytes retained
+Backup: /tmp/tmptxm8sb96/backups/rollback-1797785080747567704
+Macro files and saved offset retained safely but inactive after restart.
+Remove KMAX_Z_OFFSET_APPLY from slicer start G-code before printing.
+Restart Klipper while idle. No auto restart performed.
+PASS: backup, atomic include edit, refusal to overwrite, surgical rollback preserving later changes
+No real API calls, heater commands, or hardware movements performed.

@@ -1,0 +1,31 @@
+ERROR:root:MADMAN CUTTER GUARD HOLD: native cutter stage 1 status=26
+.ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: both endpoint switches asserted
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native unload; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: automatic recovery budget already used
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before filament feed 1A stage=0; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: expected 1; stable readback=0
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: expected 1; stable readback=0
+.ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: both endpoint switches asserted
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: endpoint not stable: expected 1; readings=[2, 0, 2, 0, 2]
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: CAN lost
+.ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: cutter/head path not confirmed clear (cutter=1 head=False)
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: cutter/head path not confirmed clear (cutter=0 head=True)
+..ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: CFS-C not connected or preloading
+..WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before native unload; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=2: automatic recovery budget already used
+..ERROR:root:MADMAN CUTTER GUARD HOLD: before native unload: CAN disconnected
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting LEFT: after native cut stage=1; observed=1; both filament sensors clear
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before filament feed 1A stage=0; observed=0; both filament sensors clear
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before filament feed 1A stage=0; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: recovery native RIGHT status=26
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting RIGHT: before filament feed 1A stage=0; observed=0; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: cutter/head path not confirmed clear (cutter=1 head=False)
+.ERROR:root:MADMAN CUTTER GUARD HOLD: before filament feed 1A stage=0: cutter/head path not confirmed clear (cutter=1 head=False)
+.WARNING:root:MADMAN CUTTER GUARD RECOVERY: attempting LEFT: after native cut stage=1; observed=1; both filament sensors clear
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=1: expected 2; stable readback=1
+ERROR:root:MADMAN CUTTER GUARD HOLD: after native cut stage=1: expected 2; stable readback=1
+...
+----------------------------------------------------------------------
+Ran 20 tests in 0.012s
+
+OK

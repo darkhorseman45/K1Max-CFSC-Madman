@@ -1,0 +1,21 @@
+Guppy remote-touch browser correction
+=====================================
+Browser focus changes and temporary image refresh failures no longer disarm
+remote touch. The button remains green when the user has enabled control,
+while a stale or unavailable image blocks input. A fixed transparent touch
+surface is independent of image refreshes. Focus changes cancel any active
+contact without dropping the chosen mode. A lost/slow request cancels touch
+rather than replaying stale clicks. The existing server-side and Guppy
+input guards remain unchanged. There is no native binary or nginx change.
+
+Copy this folder to /usr/data/ and run:
+  cd /usr/data/GuppyScreen-Mirror-TouchFix
+  sh install.sh
+Close the Guppy window in Fluidd, press Ctrl+F5, reopen, and enable touch.
+Test a normal non-motion navigation button while the printer is idle.
+Do not use the physical screen and web mouse at the same time.
+
+The installer records a timestamped backup in the Boot directory.
+To revert, restore its mirror.js and mirror.css files and reload Fluidd.
+Host-tested browser mode logic and syntax. Physical mouse delivery still
+requires testing with the live printer.

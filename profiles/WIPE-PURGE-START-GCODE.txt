@@ -1,0 +1,17 @@
+# Example OrcaSlicer start sequence for your existing K1 Max CFS-C.
+# Use this ONLY after both custom profiles and your Z offset are saved.
+# Keep other parts of your own tested start sequence where applicable.
+# Remove the old fixed wipe/prime commands so they do not duplicate.
+
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+T[initial_no_support_extruder]
+M109 S[nozzle_temperature_initial_layer]
+M204 S2000
+G90
+M82
+G92 E0
+G1 Z3.00 F3000
+KMAX_Z_OFFSET_APPLY
+KMAX_START_WIPE
+KMAX_START_PURGE
+G92 E0

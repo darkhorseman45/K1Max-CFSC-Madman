@@ -1,0 +1,122 @@
+# Alliance Electronics RC4 — QUICK START
+
+## Already running U14, U15 or U16? Upgrade only.
+Finish the print and any CFS checks, save/discard tip edits and finish the Z test.
+Do not factory reset a known working custom installation. Transfer the release
+directory to /usr/data (or just install.sh plus upgrade/ for an existing unit).
+Run:
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    sh install.sh upgrade-check
+    sh install.sh upgrade
+    sh install.sh upgrade-status
+
+U17 restarts the GUI/mirror only. It verifies exact old binary/helper pairs
+and Tip Lab v3; no cutter guard or config edits. Refresh Fluidd. Restore while
+idle via sh install.sh upgrade-restore. A mixed activation is a diagnostic
+stop; do not delete its backup or blindly rerun. The existing user's
+Cutter Guard V6 is independent of this action. No firmware restart required.
+
+## Fresh installation (test candidate)
+
+1. **Back up first.** Copy printer configuration, calibration, offsets, user
+   files, slicer profiles and any prior custom hooks to a PC. Factory reset
+   can erase saved settings. For a *new* install, factory-reset from the stock
+   UI, complete native first-use calibration and reconnect Wi-Fi. The clean
+   baseline avoids conflicting bytecode, old feed values, duplicate services,
+   hooks and macros. A factory reset does not necessarily remove modified
+   SquashFS or root-owned files. The audit must not show conflicting installs.
+   If it does, stop and use the validated native recovery procedure for that unit.
+2. Verify native CFS-C on the stock display with known filament, all four slots,
+   and ordinary load/unload. Finish idle, cool and fully unloaded. Confirm the
+   K1 Max model, actual extruder (DXC or Creality stock), and About-screen host
+   firmware: target 1.0.0.26 or 1.0.0.27. CFS accessory version is separate.
+3. Enable root via the supported firmware option and note its actual IP.
+   On the trusted LAN use WinSCP and PuTTY/SSH (port 22, root). Use the root credentials displayed by or documented for your particular firmware;
+   do not assume a universal password. Do not share passwords or expose SSH or Fluidd
+   publicly; confirm SSH host identity before accepting a host key.
+4. Download the official Fluidd v1.38.2 fluidd.zip from
+   https://github.com/fluidd-core/fluidd/releases/tag/v1.38.2
+   or use windows/Get-Fluidd.ps1. Rename to fluidd-v1.38.2.zip and upload
+   to /usr/data. Fluidd is not bundled in this distribution.
+5. Extract this release and upload its folder to /usr/data.
+   At least 220 MiB free *after upload* is required by the fresh preflight.
+   From SSH (substitute the actual host firmware label):
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    sh install.sh audit
+    sh install.sh check --firmware 1.0.0.27 --mode passive --remote
+
+   If STOP, do not bypass. Check native fingerprint, CFS idle/preload,
+   filament sensors, root, storage and the previous installation.
+6. Once PASS:
+
+    sh install.sh install --firmware 1.0.0.27 --mode passive --remote
+    sh install.sh activate
+
+   This stages the U17 display, native loader, calibration and Tip Lab v3,
+   helper files and official Fluidd integration; then starts them. The native
+   Klipper service may restart once to bind our reviewed loader. No heater,
+   axis, cutter or filament move is initiated by installation. Passive mode
+   is recommended; repeat sh /usr/data/K1Max-CFSC-Release/start-passive.sh
+   after reboot, or use windows/Start-K1Max.cmd. For --mode permanent, see
+   the permanent hook builder's README; it prepares/stages an image only.
+7. Open http://PRINTER-IP:4408/. Select Guppy Screen, and enter the local key:
+
+    cat /usr/data/GuppyScreen-CFS-C-FB1-Boot/remote-control.key
+
+   The browser remembers it. Keep it private. --remote is explicit consent
+   to enable the authenticated control mirror. Verify both display inputs,
+   contrast, six mascot tabs and color metadata. Supervise all motions.
+8. After successful native load/unload tests and fully idle, enable extras:
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    sh install.sh extras --confirm-tested
+
+   The macro pack checks actual active native commands and audited geometry.
+   It adds the one include, all 105 visible macros including wipe/purge, and
+   restarts Klipper once. It verifies the wipe/purge schema and then arranges
+   Fluidd macro categories. If Fluidd macro settings have not initialized,
+   open Fluidd and allow it to initialize, then check/apply the organizer
+   separately. Do not repeat the config install or erase saved settings.
+9. Optional static Wi-Fi management after Wi-Fi is associated and idle:
+
+    sh install.sh wifi-enable
+
+   The initial DHCP lease is unchanged. Use System > Wi-Fi > IP configuration,
+   test a LAN-appropriate reserved address, gateway, netmask and DNS, verify
+   connection, then save. Keep the physical panel available: applying a new
+   IP may disconnect your current browser/SSH. No guessed subnet or address.
+   Only one recognized native WLAN DHCP client is allowed; do not kill
+   processes indiscriminately. Ethernet is not reconfigured.
+10. Configure your actual extruder and run supervised path calibration
+    (Filament > Path Calibration), using the measurement wheel and both
+    sensors. Review candidate results and confirm native load/unload on every
+    slot. Do not reuse another printer's 6 mm feed, 37 mm length or profile.
+    See guard document: V6 is not enabled on a fresh stock install yet.
+11. Tune > Z Offset: run the supervised paper test, save offset and use
+    KMAX_Z_OFFSET_APPLY after native START_PRINT, tool selection and safe Z
+    lift, before prime line. Filament > Wipe & Purge: save and preview your
+    own geometry, wipe count/speed and purge length. Add start-G-code macro
+    calls ONLY after verification with the installed wiper. Never assume
+    somebody else's coordinates represent your rubber or safe travel.
+12. Start with a supervised first-layer test and short multicolor test.
+    Stop on grinding, sensor disagreement, or a cutter error. Verify
+    persistence after restart. No unattended jam or fault testing.
+
+## Recovery
+Existing U14–U16: sh install.sh upgrade-restore (idle). Fresh:
+return Wi-Fi to DHCP and confirm the address first; unload and remain idle.
+
+    sh /usr/data/K1Max-CFSC-Release/disable-and-restore.sh
+
+This disables owned startup markers, restores the native mount and display,
+and retains calibration and macro files. Macros need their own rollback;
+remove the corresponding calls from slicer G-code before disabling.
+In a halted state consult the technical manual and restore only the owned
+hooks/backup; do not intentionally move hardware, bypass sensor faults
+or perform blind firmware writes.
+
+## RC4 existing companions and updates
+
+See [Installation Modes](wiki/Installation-Modes.md), [Update Center](wiki/Update-Center.md), and [Cutter V6](docs/CUTTER-GUARD.md). RC4 includes the final header button and on-demand camera as separate, exact-baseline legacy upgrades. On a fresh system the packaged on-demand daemon is provided but native camera ownership is preserved; the installer does not seize /dev/video0.

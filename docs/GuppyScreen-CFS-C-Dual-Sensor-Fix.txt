@@ -1,0 +1,33 @@
+GUPPYSCREEN K1 MAX CFS-C — DUAL SENSOR VERIFICATION
+0.0.21-CFSC-DUAL-SENSOR
+
+Install over the Acknowledgement Fix build. Extract this folder under
+/usr/data, and while idle run:
+  cd /usr/data/GuppyScreen-CFS-C-Dual-Sensor-Fix
+  sh install-sensors.sh
+
+Only Guppy executable/checksum are replaced. The 6 mm bytecode patch,
+cutter timing, box.cfg, printer firmware, boot scripts, Fluidd mirror,
+remote key, calibration, dark backgrounds and borders remain unchanged.
+
+This release queries the physical CFS-C cutter filament sensor
+(box.cutter_filament_sensor) and the DXC extruder switch status
+(filament_switch_sensor filament_sensor / filament_detected).
+Both 0: unloaded. Both 1: loaded. Mixed: partly in path.
+Missing/invalid sensor readings: unknown. Neither an obsolete
+box.filament flag nor null last_tnn prevents loading once both physical
+sensors are clear. Display shows both sensor states on filament page.
+The requested slot is shown in load completion message; mismatched
+non-null native slot information is reported instead of hidden.
+Native idle checks and missing command reply recovery remain unchanged
+in intent. No automatic repeats of native motion.
+
+Host tests reproduce the exact stale aggregate box.filament=1 case,
+null last_tnn, disagreement between physical sensors, successful
+loads/unloads, no reply, late reply, busy state and slot-picker recovery.
+The actual DXC sensor object name is based on the established printer
+configuration; hardware confirmation is still necessary.
+
+Source: overlay src on earlier Acknowledgement Fix corresponding source.
+Build with the same MIPS cross toolchain and
+GUPPYSCREEN_VERSION=0.0.21-CFSC-DUAL-SENSOR.

@@ -1,0 +1,127 @@
+ALLIANCE ELECTRONICS — BARRACUDA U16: BRANDING & WORKFLOW
+December 20, 2026 | Rooted K1 Max CFS-C | 800 x 480 + Fluidd touchscreen mirror
+
+QUICK START
+This is the cumulative U15 navigation update, with Alliance Electronics
+branding, for the exact U14 or U15 Barracuda display and matching Update
+Center with the Tip Lab v3 backend already installed.
+If you are on U12 or U13, install the existing U14 package first, following
+its documented prerequisites; do not use U16 to bypass that backend update.
+No reset, firmware flash, Klipper restart, or network reconfiguration is needed
+when upgrading from recognized U14 or U15. Wait until the print has finished,
+CFS-C has finished moving filament, and any Tip Lab changes have been saved.
+Do not install during a print, paused print, or calibration.
+
+1. Extract this ZIP into /usr/data on the printer using your normal transfer.
+2. In PuTTY/SSH:
+   cd /usr/data/K1Max-Guppy-Barracuda-U16
+   sh install-alliance-u16.sh check
+   sh install-alliance-u16.sh
+3. Guppy will stop briefly and start again; both the physical display and the
+   Fluidd mirror should show the new sidebar. Refresh Fluidd if necessary.
+4. Status:
+   sh install-alliance-u16.sh status
+5. Restore the verified previous U14 or U15 display and updater while idle, if necessary:
+   sh install-alliance-u16.sh restore
+   No Klipper service restart is performed for this restore either.
+
+NAVIGATION MAP
+Home: temperatures, graph, direct homing, Filament shortcut, fans, LED,
+print files, original live print status, barracuda and Alliance Electronics credit.
+Filament:
+    Filament handling      Spools             Calibration
+    Change Filament        Spool Setup        Path Calibration
+    Manual Extrude         Dryer Monitor      Tip Forming Lab
+    Colors / Cutter        Spoolman           Wipe & Purge
+Tune:
+    First layer            Motion             Motors & limits
+    Bed Mesh               Homing             Limits
+    Z Offset               Input Shaper       TMC Autotune
+    Fine Tune              Belts/Shake        TMC Metrics
+Macros and Console remain one-touch separate sidebar tabs.
+System:
+    Connection & input     Maintenance        Restart
+    Wi-Fi                  System Info        Restart Klipper
+    Printers               Update Center      Restart Firmware
+    Touch & Mouse          Power Devices      Restart Guppy
+
+WHY THESE CHANGES
+- Labeled six-section sidebar: the main function groups are immediately
+  recognizable on both the physical 800x480 panel and the existing mirror.
+- Filament work no longer requires visiting Settings and Tune: the nine
+  commonly related operations live on one screen with one-touch direct access.
+- Spool type, color selection, cutter buttons, native load/unload, path
+  measurements, tip-forming and drying remain existing functions and handlers.
+- Manual extrusion keeps the direct change/unload/cooldown actions, and now has
+  side-by-side Spool Setup and Colors / Cutter shortcuts.
+- Native paused-print change is still accessible from the print status screen.
+- Z offset, bed mesh, fine tuning, homing and motion tuning are grouped
+  together, separate from network, updates, and restart controls.
+- System retains all original restart, printer selection, Wi-Fi,
+  touch calibration, system information, and Update Center access; power
+  devices moved from Tune to System.
+- Wider category tiles, consistent borders, aligned captions, clear selected
+  navigation and preserved original crazy mascots. Restart tiles retain amber.
+  Optional Spoolman and TMC Autotune remain disabled when not supported.
+- The existing black theme, temperature graphs, barracuda mascot, crazy
+  characters and Engineering By Alliance Electronics credit are displayed. The original slogan remains exactly:
+  Serious Engineering. Questionable Mascots.
+
+EXACT CHANGE SCOPE
+category_grid.h: shared three-column/three-row layout and tile placement.
+main_panel.{h,cpp}: labeled navigation and new Filament shortcuts.
+printertune_panel.{h,cpp}: reorganizes existing tile parents and positions;
+    reuses the existing dryer, wipe/purge and power panels.
+setting_panel.{h,cpp}: moves the existing path/tip/spoolman tiles to Filament
+    and adds full-size touch/mouse tile; reuses all existing functions.
+extruder_panel.{h,cpp}: exposes existing spool/color navigation and adds
+    a direct Colors / Cutter shortcut; no load or unload action code changed.
+madman_mascots.h, madman_style.h: label-specific artwork and tile palette.
+update_center_panel.cpp / update-center.py: Alliance Electronics display
+    strings and U16 version marker only; no update behavior change. The existing GitHub release staging flow remains unchanged.
+
+Nothing in this package replaces cfsc_calibration.py, native-box_control.pyc,
+cfsc_tip_lab.py, box.cfg, form tip data, profile data, Z offset data, macros,
+printer firmware, network settings, boot hooks, touch alignment maps,
+mirror key, or Fluidd files. In particular the separately installed cutter
+guard v1/v2 and 35 mm setting are not touched by this update.
+
+INSTALLATION IMPLEMENTATION
+The shell installer compares the exact U14, U15 and U16 binary/helper checksums,
+checks printer/CFS readiness and Tip Lab v3 unsaved state, uses a temporary
+lock and existing display start/stop wrappers. Copies use streaming tools,
+not a Python buffer of the executable. It backs up the original Guppy
+binary, checksum and Update Center helper to:
+  /usr/data/GuppyScreen-CFS-C-FB1-Boot/alliance-barracuda-u16-backup
+The three replacement files are staged, verified, and renamed only after
+Guppy is stopped and the printer is still idle. The native print host and
+Creality services are not restarted. If the display cannot start, it attempts
+to restore the exact previous U14 or U15 files when idle and safe. In case of an interrupted
+or mixed activation, do not repeatedly run install or reboot blindly; retain
+the backup, use status, and inspect trial-console.log. The update does not
+alter a live print. "finish" can launch a correctly staged U16 when idle.
+
+VALIDATION
+Built and stripped for MIPS little-endian Linux using the same toolchain
+and U15 source family. The included previews are actual rendered 800x480
+LVGL UI screenshots with mocked printer state, not concept images.
+Host navigation and prior regression assertions passed; the installer
+transaction tests use the actual binaries but simulated start/stop and idle
+checks. Tests and source overlay included. We cannot test the actual physical
+printer or long-running color jobs from this workspace. Verify the physical
+touchscreen and Fluidd mirror when the active test print has completed.
+The cutter guard itself is a separate hardware test; U15 neither changes
+nor validates it.
+
+For developers: build-screen.sh reconstructs from the exact original source
+archive using the supplied source-overlay; requires the original cross
+toolchain on a build PC (not on the printer). The source overlay includes
+the cumulative U15 modifications, and all mascot assets remain intact.
+The package is a manual/test release, not published to GitHub.
+
+BRANDING COMPATIBILITY
+The public-facing company name is Alliance Electronics. The original
+Serious Engineering. Questionable Mascots. slogan is unchanged, as are
+all mascot assets. Existing GitHub repository name, release manifest
+product ID, internal resource and API identifiers are deliberately retained
+for compatibility. No GitHub repository was renamed or published.

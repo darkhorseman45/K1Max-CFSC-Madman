@@ -1,0 +1,78 @@
+GUPPYSCREEN K1 MAX CFS-C - ALL-PANEL OUTLINES + NATIVE FILAMENT MANAGEMENT
+Version: 0.0.21-CFSC-ALIGN-FILAMENT-BORDERS
+
+Requires the working EarlyBoot Mirror edition or the Touch Calibration
+edition or the Filament Fix edition in /usr/data/GuppyScreen-CFS-C-FB1-Boot. The mouse-control web
+update is retained. Installation also includes the nine-point touchscreen
+and mouse calibration feature if not installed previously.
+
+INSTALL WHILE IDLE:
+1. Extract this ZIP and upload the GuppyScreen-CFS-C-Borders-Final folder
+   into /usr/data/ on the printer.
+2. SSH as root:
+   cd /usr/data/GuppyScreen-CFS-C-Borders-Final
+   sh install-final.sh
+3. Open Home > Extrude on the printer or inside Fluidd's Guppy Screen.
+
+VISUAL UPDATE:
+- Shared icon tile class now frames every icon-and-caption action tile,
+  including home, motion, fans, LEDs, tuning, settings, and print actions.
+- Bright slate (#91A0AD), 2 pixel borders on standard buttons, button
+  matrices, tab selectors, list and table cells, text entry, sliders,
+  switches, progress tracks, control groups, and status cards. Disabled
+  tiles retain muted outlines; active CFS slots retain blue outlines.
+- Print screen: outer frame, separated thumbnail/progress, individual
+  metric cards, five visible action buttons and compact home print status.
+- Existing black backgrounds, framebuffer refresh, touch and mirror
+  behavior, and temperature-series colors retained.
+- Previews show real LVGL host rendering, including a representative
+  placeholder thumbnail instead of a real print file.
+
+FILAMENT MANAGEMENT:
+- Select nozzle temperature (default 230 C). Load and unload heat to
+  the selected temperature, then dispatch the native CFS-C command.
+- Load from CFS: select an available spool color/slot (T1A through T4D)
+  and press Load selected slot. Unload the old filament before loading
+  another; the native handler requires an empty filament path.
+- Unload from CFS: native BOX_RETRUDE_MATERIAL, no slot parameter.
+  This delegates positioning, cutter and filament pullback to native
+  Creality firmware. Keep hands clear while it operates.
+- Extrude/Retract: short relative nozzle jogs, independent length and
+  speed; heat first, save/restore G-code state. Default 10 mm and 3 mm/s.
+  Speeds offered are 1 to 10 mm/s and length is 5 to 50 mm.
+- Cooldown: turns off the nozzle heater (does not alter bed).
+- CFS colors / cutter: existing panel and commands unchanged.
+- Settings > Touch & Mouse Calibration: preserved.
+
+IMPLEMENTATION:
+The supplied printer-side bytecode report establishes that
+cmd_box_extrude_material reads TNN from get_command_parameters and calls
+box_extrude_material(tnn). cmd_box_retrude_material calls
+box_retrude_material() with no arguments. The load handler contains
+no independent heater command in the inspected body. A selected-temperature
+M109 precedes each native operation. CFS slot names and occupancy use
+native box state, material_sensor and same_material. Actions obtain a
+fresh idle-state query and show native reply or readback status; accepted
+RPC alone is not presented as hardware success. Manual G-code commands
+are tested separately.
+
+INSTALLATION AND ROLLBACK:
+Only guppyscreen and its checksum are replaced, with a backup path printed
+at install. No Klipper, native Creality, CFS firmware, nginx, remote mirror
+service, saved key, calibration data, or autostart modifications. To revert,
+run restore-final.sh with the precise printed backup directory while idle.
+
+TESTS:
+The MIPS build is compiled with the matching K1 Max cross-toolchain.
+Host LVGL UI tests with mocked printer RPC verified button actions, correct
+load/unload command construction, jog direction/amount, loaded/unloaded
+readback, and print activity rejection. Calibration and CFS color/cutter
+model regression tests pass. Included previews are actual host-rendered UI.
+No live printer hardware was available to test the new commands; first
+test under supervision while the printer is idle.
+Additional border verification: actual LVGL ButtonContainer, ImageLabel,
+MiniPrintStatus and PrintStatusPanel constructor rendered at 800x480.
+The host test verifies full visible outlines, enabled/disabled tiles,
+pointer event activation and that print status cards and five visible
+actions fit in their parent containers. The thumbnail is a placeholder.
+Updated filament and two-pointer calibration regression tests passed.

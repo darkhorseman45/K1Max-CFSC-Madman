@@ -1,0 +1,125 @@
+MADMAN INDUSTRIES — BARRACUDA U14: FILAMENT & SPOOL SETUP
+December 19, 2026 | Rooted K1 Max CFS-C | 800 x 480 + Fluidd touchscreen mirror
+
+QUICK START — UPDATE FROM U12 OR U13
+This cumulative increment requires exact supported U12 or U13 binary,
+matching Update Center helper and supported Tip Lab backend. The installer
+does not overwrite an unrecognized or mixed version. Do not factory-reset
+a working installation. For versions earlier than U12, upgrade to U12
+first or identify the installed build for a matching package.
+
+Finish any print and native preload. Save or reload unsaved live Tip Lab
+profiles. Unload the filament completely (cutter, head, five-way clear),
+turn nozzle and bed targets off and allow printer to become idle.
+Extract the folder to /usr/data. From root SSH:
+    cd /usr/data/K1Max-Guppy-Barracuda-U14
+    sh install-filament-u14.sh check
+    sh install-filament-u14.sh
+
+The check is read-only. Install checks hashes and native state, creates a
+verified backup, stages replacement files with original permissions, stops
+Guppy and restarts the Klipper host service once. Native startup may take
+several minutes. Do not repeatedly restart the service during preloading.
+If it times out after staging, wait until native CFS-C and Klipper are ready,
+then:
+    sh install-filament-u14.sh finish
+To check the installed components:
+    sh install-filament-u14.sh status
+To restore the exact backed-up version (while unloaded, idle, heaters off):
+    sh install-filament-u14.sh restore
+Backup directory: /usr/data/GuppyScreen-CFS-C-FB1-Boot/madman-barracuda-u14-backup
+The restore command uses verified hashes from the actual U12/U13 backup.
+If the installer reports mixed files, do not apply an unrelated package.
+
+CHANGE FILAMENT — HOME > EXTRUDE > CHANGE FILAMENT
+Select the intended occupied slot. The card shows the detected CFS slot,
+current material and native color swatch (not an inferred filament color).
+The page stays open through unload, physical replacement, selection and
+load. Unload Current uses the existing native unload command, not the
+selected future slot. Load Selected is only available with both filament
+sensors clear and an occupied slot. Select the idle nozzle temperature
+appropriate for the filament. Confirm the nozzle is parked, extrusion
+area is clear, and hands are clear before initiating operations. Cool
+Nozzle is available after idle operations. A zero target does not mean
+the hotend is safe to touch. Native unload/load may take time. Do not
+repeat a request while a cycle is pending or blindly repeat after an error.
+
+PAUSED PRINT — PRINT STATUS > PAUSE > FILAMENT
+Wait for a confirmed pause and stopped motion before changing filament.
+This initial implementation supports replacing the spool in the print's
+CURRENT native CFS slot (including a physical color change using the same
+material type), not reassigning the slicer's logical tool or switching to
+an arbitrary different CFS slot mid-print. This avoids silently changing
+multi-color job mappings. The active slot is selected automatically when
+the native backend can verify it. Unload Current, replace the spool in
+that slot, then Load Selected. The new spool must match its native material
+type. The backend checks paused status, loaded slot, job filename and
+SD position, native connectivity/preload state, cutter and head sensors,
+and five-way clear on unload and before load. It uses the native material
+temperature and restores the preceding nozzle target and G-code parsing
+state. No new XYZ moves or automatic resume are added by U14. Confirm
+the nozzle is parked and the purge/discharge area is clear. After a
+confirmed load, visually inspect the printer and use Back > Resume.
+If the native state is unavailable or a transition fails, the print
+remains paused. Inspect rather than forcing a tool change; E-STOP remains
+available. First test only a supervised, expendable paused print.
+
+SPOOL SETUP — HOME > EXTRUDE > SPOOL SETUP
+Each CFS box has four manic spool mascot cards, with actual native slot
+color chip, material name and connected/occupied status. Select a card,
+pick a native filament type, then Save Spool Type. The catalog is drawn
+from native material IDs that have an unambiguous associated tip profile,
+not made-up IDs. A type change requires idle, a clear filament path and
+an occupied non-RFID slot. Confirm the physical spool matches the chosen
+type. Type changes use native BOX_MODIFY_TN_DATA and readback, then refresh
+the native material list. The native command also resets that slot's
+remaining-length estimate to 100%. This is not a measurement. Native
+RFID-protected or unavailable vendor records stay read-only.
+Colors / cutter opens the existing color-and-cutter panel unchanged.
+Box 2–4 buttons remain disabled unless a native box is online.
+Independent optional Spoolman integration is not replaced.
+
+TIP FORMING LAB — SETTINGS > TIP FORMING LAB
+U14 includes all U13 features. Choose a test slot and matching material
+profile. The material dropdown is separate from actual slot assignment,
+so it can be browsed without machine motion. If a manually installed
+spool's type differs, Set Slot Type changes its native assignment using
+the same validated mechanism as Spool Setup. RFID metadata is respected.
+Set the additional test extrusion with the Extrude NN mm button (numeric
+keypad: 20–100 mm), or plus/minus (5 mm steps). The initial default is
+60 mm, beyond the native initial load. This setting lasts for the
+current Guppy process, not a box.cfg change. Position the nozzle above
+a clear discharge area before running. Native load and unload remain
+unchanged. Additional extrusion is metered at 120 mm/min in chunks of
+10 mm or less with sensor and temperature checks. Inspect the actual
+tip after the cycle; the software cannot inspect its geometry.
+Save Profile persists only the successfully tested selected profile
+and requires the same live profile revision. Save All + Cool persists
+the full active catalog. Both preserve the original form_tip.json file
+metadata and back up changes. Save/test success or failure commands
+nozzle target 0 and verifies the target; if confirmation fails check
+the heater directly. Cool Nozzle is a separate idle action.
+Actual motions, saves or slot assignments are blocked during active
+prints. Tip Lab editing and Save Profile are not paused-print tools.
+
+PRESERVED
+No change to native box.cfg, bytecode, CFS-C cutter/feed or handoff,
+calibration distances, tip JSON contents at installation, firmware,
+normal slicer start/end, Z-offset, wipe/purge macros, dryer monitor,
+Wi-Fi address, Fluidd/nginx, mirror key, touch alignment, wake settings,
+or existing mascot art. U14 replaces only the Guppy binary and checksum,
+the existing Tip Lab Python module, and the versioned Update Center helper.
+Both local touch and Fluidd mirror use the same panel, not separate UI code.
+
+VALIDATION
+Cross-compiled static MIPS32 little-endian target; verified version.
+Host LVGL 800 x 480 renders with mocked native state and pointer events.
+Offline tests cover Tip Lab, native material assignment/RFID checks,
+paused same-slot replacement and state/target preservation, U12/U13
+install, readiness timeout, finish and rollback. Test logs and selected
+screenshots are included. No physical printer or live hardware test
+was performed for U14. Test idle spool operations and Tip Lab first;
+then a supervised paused print on your actual hardware before production.
+Original UI license and source overlay included; see build-screen.sh.
+Official references: https://www.klipper3d.org/Status_Reference.html
+https://www.klipper3d.org/G-Codes.html

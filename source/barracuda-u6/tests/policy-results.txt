@@ -1,0 +1,1 @@
+PASS: Never, numeric timeouts, live changes, overflow guard, wake, overlapping calibration protections, and fresh inactivity interval.

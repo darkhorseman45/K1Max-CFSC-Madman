@@ -1,0 +1,28 @@
+#!/bin/sh
+# On a Linux build PC, not on the K1 Max.
+# Usage: sh build-screen.sh /path/GuppyScreen-source.tar.gz /path/to/toolchain/bin
+set -eu
+[ "$#" -eq 2 ] || { echo "Usage: sh build-screen.sh SOURCE_ARCHIVE TOOLCHAIN_BIN"; exit 2; }
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ARCHIVE=$(realpath "$1")
+TOOLCHAIN=$(realpath "$2")
+echo "0b6a8b42034d94e2a2a4cde813b5d84b9cd2e3de6f812f5543de5028444476af  $ARCHIVE" | sha256sum -c -
+[ -x "$TOOLCHAIN/mips-linux-gnu-g++" ] || { echo "Exact Guppy MIPS compiler missing"; exit 1; }
+export PATH="$TOOLCHAIN:$PATH"
+WORK="$HERE/build-work"
+[ ! -e "$WORK" ] || { echo "Build directory exists; preserve or rename it before retry"; exit 1; }
+mkdir "$WORK"
+tar -xzf "$ARCHIVE" -C "$WORK"
+cd "$WORK/GuppyScreen-CFS-C-source"
+cp "$HERE"/source-overlay/src/* src/
+cp "$HERE"/source-overlay/assets/* assets/
+cp "$HERE"/source-overlay/lvgl/src/extra/themes/default/lv_theme_default.c lvgl/src/extra/themes/default/
+sed -i 's/GUPPYSCREEN_VERSION=0.0.21-CFSC/GUPPYSCREEN_VERSION=0.0.21-CFSC-ALLIANCE-BARRACUDA-U17/' build-cfsc.sh
+sh build-cfsc.sh
+test -s build/bin/guppyscreen
+file build/bin/guppyscreen
+sha256sum build/bin/guppyscreen
+cp build/bin/guppyscreen "$HERE/guppyscreen-built"
+mips-linux-gnu-strip --strip-unneeded "$HERE/guppyscreen-built"
+echo "Built: $HERE/guppyscreen-built"
+echo "Do NOT replace the active display until the target binary and launch wrapper are verified."

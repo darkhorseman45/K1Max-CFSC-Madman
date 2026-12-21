@@ -1,0 +1,31 @@
+test_installer_rejects_unknown (test_guard.Tests.test_installer_rejects_unknown) ... ok
+test_manual_move_and_latch (test_guard.Tests.test_manual_move_and_latch) ... ok
+test_native_cut_error_no_second_move (test_guard.Tests.test_native_cut_error_no_second_move) ... ERROR:root:ALLIANCE CUTTER V6 HOLD: native cut feed 1A stage=3 status=26
+ok
+test_native_home_only_once (test_guard.Tests.test_native_home_only_once) ... ok
+test_native_sequence_unchanged (test_guard.Tests.test_native_sequence_unchanged) ... ok
+test_no_extra_feed_poll_readback (test_guard.Tests.test_no_extra_feed_poll_readback) ... ok
+test_no_repeat_stage5_failure (test_guard.Tests.test_no_repeat_stage5_failure) ... ERROR:root:ALLIANCE CUTTER V6 HOLD: native load 1A stage=5 status=12; native load failed; no automatic cut/re-feed
+ok
+test_paused_recover_requested_slot_no_resume (test_guard.Tests.test_paused_recover_requested_slot_no_resume) ... ok
+test_paused_recovery_bad_position (test_guard.Tests.test_paused_recovery_bad_position) ... ok
+test_paused_recovery_bad_target (test_guard.Tests.test_paused_recovery_bad_target) ... ok
+test_paused_recovery_failure_relatches (test_guard.Tests.test_paused_recovery_failure_relatches) ... ERROR:root:ALLIANCE CUTTER V6 HOLD: native load 1A stage=5 status=12; native load failed; no automatic cut/re-feed
+WARNING:root:ALLIANCE CUTTER V6 RECOVERY HOLD: native load 1A stage=5 status=12; native load failed; no automatic cut/re-feed
+ok
+test_paused_recovery_no_confirmation (test_guard.Tests.test_paused_recovery_no_confirmation) ... ok
+test_paused_recovery_no_homed_axes (test_guard.Tests.test_paused_recovery_no_homed_axes) ... ok
+test_paused_recovery_not_paused (test_guard.Tests.test_paused_recovery_not_paused) ... ok
+test_paused_recovery_old_slot_unknown_unload (test_guard.Tests.test_paused_recovery_old_slot_unknown_unload) ... ok
+test_paused_recovery_refuses_occupied_path (test_guard.Tests.test_paused_recovery_refuses_occupied_path) ... ok
+test_paused_recovery_reopens_once_if_needed (test_guard.Tests.test_paused_recovery_reopens_once_if_needed) ... ok
+test_position_mismatch_no_recovery (test_guard.Tests.test_position_mismatch_no_recovery) ... ERROR:root:ALLIANCE CUTTER V6 HOLD: before first native feed: expected 1, read 3
+ok
+test_reject_wrong_fingerprint (test_guard.Tests.test_reject_wrong_fingerprint) ... ok
+test_return_mismatch_blocks_rewind (test_guard.Tests.test_return_mismatch_blocks_rewind) ... ERROR:root:ALLIANCE CUTTER V6 HOLD: after native cutter stage=2: expected 1, read 2
+ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+OK
