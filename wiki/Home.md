@@ -24,3 +24,5 @@ Developer references: [technical manual](../TECHNICAL_MANUAL.md), [quick start](
 
 ## Read this first
 Both passive and permanent rooted startup have been confirmed working by the owner. The RC4 application package remains a release candidate; startup method validation is separate from printer-specific CFS-C multicolor validation. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
+
+- [English CFS-C console](English-CFS-Console.md) — optional display-only translation.
