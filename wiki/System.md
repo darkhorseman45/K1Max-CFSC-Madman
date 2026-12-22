@@ -31,3 +31,7 @@ Filament > Dryer Monitor is a **read-only** view of native CFS box temperature a
 
 ## Update Center
 The crazy brain opens the update panel. U22 supports Check updates → Install update → confirmation and automatic Guppy/mirror reconnection. See [Update Center](Update-Center.md).
+
+## System Backup (U23)
+
+The new grinning hard drive tile opens USB/internal storage selection, encrypted backup creation, history and Fluidd export. See [System Backup](System-Backup.md) for the verified workflow and limitations.

@@ -1,0 +1,9 @@
+{
+  "ui-update.zip": "0bd7c75f94a7f748ddd83719e18e5210181460d1459e8f8ba8eec2852e25aead",
+  "backup-tool/recover.py": "0901be695032e0afd2c67d40eadbbafc47371e8289f7d57d645e49832456a291",
+  "backup-tool/archive_verify.py": "cc7c21bb8743b9cc41157ba45406839f0dba7c1d0f73436bc9a06a31956aa8c5",
+  "backup-tool/backup.py": "33445b8d23999bf087934b0ab32b6258b82e6ba0554a130d481c347f6ffd9444",
+  "backup-tool/check_idle.py": "4765cc02ce7054f0fc8ae0a939da75c078345bc470d23e6054ea59fa7d89c529",
+  "backup-tool/secure_stream.py": "0eb0375d4e1b85b702d10e23b0b171ed92df2a0c090294047d9063f66a2b005c",
+  "backup-tool/backup-ui.py": "d0341a8ae34ef249017e7540a8898f4a6d6a1ad5baaae9219c528d3583f018df"
+}

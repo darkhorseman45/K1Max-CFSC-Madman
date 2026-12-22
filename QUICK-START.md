@@ -1,4 +1,14 @@
-# Alliance Electronics RC5.2 — QUICK START
+# Alliance Electronics RC5.3 — QUICK START
+
+## Existing U22: add System Backup (U23)
+
+Extract RC5.3 and transfer the usual RC5 folder to /usr/data with WinSCP. While idle:
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
+    sh install.sh backup-status
+    sh install.sh backup-install
+
+Open System > System Backup. An exact U23 install is a no-op. This stages the required helper files as well as the GUI, so the old U22 online updater is not used for this one migration. Older reviewed U17–U21 users must first migrate to U22 as below. See [System Backup](wiki/System-Backup.md).
 
 ## Existing RC5: direct update migration
 Already on exact U22? **Do not reinstall**. The physical U22 install is the same GUI build as the fresh package. Otherwise, for exact U17–U21 English-preview builds, extract RC5.2, transfer its RC5-named folder to /usr/data, finish any print, then:
@@ -34,7 +44,7 @@ idle via sh install.sh upgrade-restore. A mixed activation is a diagnostic
 stop; do not delete its backup or blindly rerun. The existing user's
 Native double cut is independent of this action. No firmware restart required.
 
-## Fresh installation (RC5.2 release candidate)
+## Fresh installation (RC5.3 release candidate)
 
 See [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) for the owner's optional CFS-C hardware list and Amazon links. Verify fitment for your own machine; the upgrades are not mandatory software prerequisites.
 
@@ -75,7 +85,7 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
     sh install.sh install --firmware 1.0.0.27 --mode passive --remote
     sh install.sh activate
 
-   This stages the U22 English-preview display and direct update helper, native loader, calibration and Tip Lab v3,
+   This stages the U23 backup-enabled English-preview display and direct update helper, native loader, calibration and Tip Lab v3,
    helper files and official Fluidd integration; then starts them. The native
    Klipper service may restart once to bind our reviewed loader. No heater,
    axis, cutter or filament move is initiated by installation. Passive mode

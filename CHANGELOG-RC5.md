@@ -1,3 +1,8 @@
+## RC5.3 — December 22, 2026
+- U23 System Backup: encrypted images and live data archive on USB/internal storage, progress, history, password and authenticated export. Owner verified USB creation and Fluidd export.
+- Adds exact-U22 one-time migration; fresh stage includes the same U23 binary and helpers. No cutter, print configuration, firmware or network changes.
+- No physical restore; online updater compatibility remains unchanged.
+
 # RC5 — public Alliance Electronics Barracuda release candidate
 
 - Permanent boot-time low-memory watermark fix; shell only, no resident process. Both fresh startup modes apply it, and existing permanent root installs have a reversible patch.sh installer.

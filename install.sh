@@ -6,6 +6,9 @@ HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 G=/usr/data/GuppyScreen-CFS-C-FB1-Boot
 B=/usr/data/K1Max-CFSC-Release
 case "$1" in
+ backup-install) exec python3 -B "$HERE/addons/system-backup/install.py" install;;
+ backup-status) exec python3 -B "$HERE/addons/system-backup/install.py" status;;
+ backup-restore) exec python3 -B "$HERE/addons/system-backup/install.py" restore;;
  purge-position-check) exec python3 -B "$HERE/addons/purge-position/purge-position.py" check;;
  purge-position) exec python3 -B "$HERE/addons/purge-position/purge-position.py" install;;
  memory-install) exec sh "$HERE/runtime/memory-tune.sh" install;;

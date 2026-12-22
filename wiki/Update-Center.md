@@ -89,10 +89,14 @@ Do not replace a published tag in place. Build a compatible incremental asset:
 python3 tools/make-ui-update.py --old OLD --new NEW --base U22 --tag U23 --out dist/incremental
 ```
 
-The tag is an example, not an announcement of a released U23. The full RC5.2
+The three-file example is for developer testing only. U23 System Backup requires additional helpers and is installed via the RC5.3 bundled backup migration, not this command. The full RC5.2
 archive is a separate prerelease and stays available for manual installation.
 No token or credentials are shipped. See [validation](../VALIDATION.md) and
 [restart correction source](../updates/direct-restart/README.md).
 
 The RC5.1 native purge-position fix is retained and is a separate explicit
 configuration-only operation: [purge-position alignment](../addons/purge-position/README.md).
+
+## U23 System Backup migration
+
+RC5.3 now stages U23 on fresh installations. Exact existing U22 users run `sh install.sh backup-install` from the extracted RC5.3 directory while idle. The previous U22 online update format cannot add the backup helper directory; U23 is deliberately not advertised as an automatic U-number update. Existing U23 owners do not reinstall. See [System Backup](System-Backup.md).

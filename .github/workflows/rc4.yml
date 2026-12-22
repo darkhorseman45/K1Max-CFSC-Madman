@@ -1,4 +1,4 @@
-name: Build and verify RC5.2
+name: Build and verify RC5.3
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: 'Publish the verified RC5.2 prerelease'
+        description: 'Publish the verified RC5.3 prerelease'
         type: boolean
         default: false
 permissions:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python3 -m pip install jinja2==3.1.6
+      - run: python3 -m pip install jinja2==3.1.6 cryptography
       - run: python3 tools/assemble-source.py
       - run: sha256sum -c SHA256SUMS
       - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=payload/backend python3 -m unittest discover -s tests -p 'test_*.py'
@@ -28,16 +28,17 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s windows/permanent-boot-hook -p 'test_*.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 addons/camera-on-demand/test-camera.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 updates/direct-restart/build.py --out "$RUNNER_TEMP/u22-check"
-      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.2.zip"
-      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.2.zip > Alliance-K1Max-CFSC-Release-RC5.2.zip.sha256
+      - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=addons/system-backup/backup-tool python3 -m unittest discover -s addons/system-backup/tests
+      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.3.zip"
+      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.3.zip > Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5.2
+          name: Alliance-K1Max-CFSC-Release-RC5.3
           if-no-files-found: error
           compression-level: 0
           path: |
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.2.zip
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.2.zip.sha256
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.3.zip
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
     needs: verify
@@ -47,10 +48,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5.2
-      - name: Publish verified RC5.2
+          name: Alliance-K1Max-CFSC-Release-RC5.3
+      - name: Publish verified RC5.3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view RC5.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5.2 already published"; exit 0; fi
-          gh release create RC5.2 Alliance-K1Max-CFSC-Release-RC5.2.zip Alliance-K1Max-CFSC-Release-RC5.2.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Barracuda RC5.2" --notes "RC5.2: exact U22 direct update verified on owner printer; fresh installer stages U22 and root-owned store. Prior RC5.1 corrections unchanged. See DISCLAIMER.md, VALIDATION.md and wiki/Home.md. Not an automatic U-number update."
+          if gh release view RC5.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5.3 already published"; exit 0; fi
+          gh release create RC5.3 Alliance-K1Max-CFSC-Release-RC5.3.zip Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Barracuda RC5.3" --notes "RC5.3: owner-verified U23 USB backup and Fluidd export; exact fresh staging and one-time U22 migration. RC5.2 print-related components unchanged. Physical restoration not tested. See DISCLAIMER.md, VALIDATION.md and wiki/Home.md. Not an automatic U-number update."

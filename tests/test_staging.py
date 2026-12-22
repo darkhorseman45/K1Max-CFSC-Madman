@@ -25,8 +25,10 @@ class Tests(unittest.TestCase):
             raw=fake_header+marshal.dumps(code)
             with patch.multiple(m,DATA=data,BASE=data/'release',GUPPY=data/'guppy',CAL=data/'cal',FLUIDD=data/'fluidd',ACTIVE=native,CFG=cfg), patch.object(m,'check',return_value=(raw,code,6,entries)), patch.object(m.grp,'getgrnam',return_value=SimpleNamespace(gr_gid=0)), patch.object(m.os,'chown'):
                 m.install(SimpleNamespace(firmware='1.0.0.27',mode='passive',remote=True,fluidd=archive))
-                self.assertEqual(m.file_sha(m.GUPPY/'guppyscreen'),'edaccc265403d4630057ccad1321172ff46f90786fbc6852dae62268563bc077')
-                self.assertEqual(m.file_sha(m.GUPPY/'update-center-tool/update-center.py'),'de133dfa22bd7b404dae76a96d63927b2a7cfb62a926cf6c4f9ca7cc6583aa4b')
+                self.assertEqual(m.file_sha(m.GUPPY/'guppyscreen'),'575feee20d20004b04bb3ad5fff80c3c795a56ffeddd2534a5a2df63864dff98')
+                self.assertEqual(m.file_sha(m.GUPPY/'update-center-tool/update-center.py'),'129db52e705113b480afa077dc297ec530db2e249f73e78bf5efc98668709c02')
+                self.assertEqual((m.GUPPY/'backup-tool/backup-ui.py').read_bytes(),(ROOT/'addons/system-backup/backup-tool/backup-ui.py').read_bytes())
+                self.assertEqual((m.GUPPY/'backup-tool').stat().st_mode & 0o777,0o700)
                 self.assertEqual((m.GUPPY/'update-center-tool/update-center').stat().st_mode & 0o777,0o700)
                 for js in (m.GUPPY/'update-center-tool/patches/guppy-screen-link.js',m.FLUIDD/'guppy-screen-link.js'):
                     self.assertIn(b'BEGIN ALLIANCE_CFS_ENGLISH_V1',js.read_bytes())

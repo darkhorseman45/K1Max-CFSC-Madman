@@ -28,3 +28,10 @@ See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component 
   the private-store ownership at fresh installation. The fresh combined installer
   and offline exact-baseline migration are host-verified, not independently
   fresh-installed on additional physical printers.
+
+## RC5.3 / U23 owner field verification — December 22, 2026
+
+- First real encrypted USB trial: 621.7 MiB, verified; two files changed during live capture, no special files omitted.
+- U23 panel installed and reported working. Owner then ran a second backup directly from the panel: history lists 0.6 GiB and zero warnings; encrypted Fluidd export reported ready. Owner reported the workflow worked perfectly.
+- The internal destination and physical restore have not been field-verified. The archive is not an atomic filesystem snapshot. No physical partition restore routine is included.
+- RC5.3 bundles the same tested U23 UI and helpers; fresh full RC5.3 installation is exercised by local staging/tests, not a fresh physical reinstallation. All RC5.2 print-related routines remain unchanged.

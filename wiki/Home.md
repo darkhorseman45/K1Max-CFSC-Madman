@@ -4,7 +4,7 @@
 
 ![Guppy U17 home](../source/barracuda-u17/previews/01-home.png)
 
-Welcome to the RC5.2 K1 Max + CFS-C manual. These are U17-derived interface guides for U22, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
+Welcome to the RC5.3 K1 Max + CFS-C manual. These are U17-derived interface guides for U23, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
 - [Recommended hardware & upgrades](Recommended-Hardware.md) — owner-recommended parts and Amazon links
@@ -26,6 +26,7 @@ Developer references: [technical manual](../TECHNICAL_MANUAL.md), [quick start](
 ## Read this first
 Both passive and permanent rooted startup have been confirmed working by the owner. The owner reports final print tests passed on his 2023 S11 after the memory fix, apart from the cutter issue. The combined release remains a candidate for other hardware. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
 
+- [System Backup](System-Backup.md) — encrypted USB/internal backup, verification, export and recovery limits.
 - [English CFS-C console](English-CFS-Console.md) — display-only translation included in RC5.2.
 
 - [Permanent memory fix and native double-cut](Memory-and-Cutter.md)
