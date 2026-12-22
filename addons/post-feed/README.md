@@ -1,0 +1,3 @@
+# Stage-7 feed and pre-feed endpoint check
+Fresh RC5 installs include the 4 mm precautionary stage-7 override and one native cutter RIGHT endpoint check before normal feed. Per-slot calibration still controls its own measurements. It is not unconditional extra feeding.
+For a legacy 6 mm installation only, the exact original native driver (SHA-256 `0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e`) must be supplied from your own printer or your own verified backup at `/usr/data/box_control.stock.pyc`. No vendor driver is distributed. The migration checks the exact old addon, profile and loader. A matching already-stock legacy setup does not need this file. Run only before installing double cut; do not rerun on a modified addon. Restart Klipper when idle.

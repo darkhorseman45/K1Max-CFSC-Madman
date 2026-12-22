@@ -21,12 +21,12 @@ curl 'http://127.0.0.1:8080/status'
 Expected idle clients=0, capture_running=false, ffmpeg_pid=null on upgraded on-demand service. When viewing, clients and a PID appear. Background clients can keep capture active; close all viewers to test. Native camera ownership is preserved in fresh installations; do not replace unknown camera service code.
 
 ## Pause recovery
-Use the native pause controls and verify the filament path. V6 supports operator-triggered retry of the actual failed target after a verified prior unload, with clear cutter/head path and safe parked position:
-```gcode
-CFSC_CUTTER_STATUS
-CFSC_RECOVER_LOAD CONFIRM=1
-```
-The print remains paused; check both sensors and actual loaded slot before Resume. Do not bypass rejected recovery state. This does not recover lost Z coordinates.
+Use native pause/resume controls and verify the actual filament path and slot before resuming. The old V6 cutter latch and recovery commands are historical and not required by RC5.
 
-## Power-loss recovery limitation
-Creality's native saved power-loss record is not a reliable substitute for a confirmed physical Z position. Tony's recovered file resumed above the part. RC4 does not claim reliable automatic height recovery; it does not rewrite the power-loss record or blindly restart a mid-file print. Back up the original record for diagnosis; use a separately verified recovery process or restart the job if position cannot be established. 
+## Automatic power-loss recovery V2
+On the exact reviewed firmware and permanent-root installation, install while idle:
+```sh
+python3 addons/power-loss/Alliance-PLR-Automatic-V2.py install
+/etc/appetc/init.d/CS55klipper_service restart
+```
+Start a new print to create matching checkpoints. After a power loss, select the normal Recover Print option. V2 restores the matching recorded commanded machine Z using native recovery. No Fluidd commands required. It assumes the bed has retained its physical height without power; this is not an absolute height sensor and the last checkpoint can predate the outage. If the bed moved or the checkpoint is invalid, do not select recovery. Optional diagnostic: `ALLIANCE_PLR_STATUS`. The recovery-specific field test is not established by successful normal prints. Rollback: replace install with restore and restart while idle.

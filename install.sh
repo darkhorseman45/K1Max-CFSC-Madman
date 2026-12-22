@@ -6,10 +6,13 @@ HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 G=/usr/data/GuppyScreen-CFS-C-FB1-Boot
 B=/usr/data/K1Max-CFSC-Release
 case "$1" in
+ memory-install) exec sh "$HERE/runtime/memory-tune.sh" install;;
+ memory-status) exec sh "$HERE/runtime/memory-tune.sh" status;;
+ memory-restore) exec sh "$HERE/runtime/memory-tune.sh" restore;;
  update-check) exec python3 -B "$HERE/runtime/auto-update.py" check;;
  update) exec python3 -B "$HERE/runtime/auto-update.py" install;;
  update-restore) exec python3 -B "$HERE/runtime/auto-update.py" restore;;
- cutter-status) exec python3 -B "$HERE/addons/cutter-v6/install.py" status;;
+ cutter-status) echo "Use KMAX_CFS_STATUS in the printer console; legacy cutter guards are not required.";;
  companions)
    python3 -B "$HERE/upgrade/check-idle.py"
    if grep -q 'BEGIN ALLIANCE_HEADER_BUTTON_V2' /usr/data/fluidd/guppy-screen-link.css &&

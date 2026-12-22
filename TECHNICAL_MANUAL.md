@@ -1,10 +1,10 @@
-# Alliance Electronics Barracuda RC4/U17 technical manual
+# Alliance Electronics Barracuda RC5/U17 technical manual
 
 **Serious Engineering. Questionable Mascots.**
 This is a test candidate. See QUICK-START.md for actions and docs/CUTTER-GUARD.md
 for the guard's reviewed scope. The previous detailed technical manual is
 included unchanged at docs/RC2-Technical-Manual-historical.md; it explains
-the foundational architecture and original 99 macros, but use RC4 steps.
+the foundational architecture and original 99 macros, but use RC5 steps.
 
 ## Current architecture and preservation
 The K1 Max embedded MIPS/Linux host continues to run native Nexusp, Solusp,
@@ -57,7 +57,7 @@ existing repository identifiers intentionally unchanged.
   update-center-tool. Existing UI-only update backup alliance-barracuda-u17-backup.
 - /usr/data/GuppyScreen-CFS-C-Calibrator: native controller backup, calibration
   and Tip Lab scripts, saved profiles and tip backups. Do not delete while
-  loader is active. Fresh RC4 does not enable legacy V6 or earlier guards.
+  loader is active. Fresh RC5 does not enable legacy V6 or earlier guards.
 - /usr/data/K1Max-CFSC-Release: owned fresh installer metadata, owned loader,
   original native printer configs, start-passive.sh, boot hook, nginx PID
   and recovery script. Existing manually modified printers are not
@@ -125,5 +125,10 @@ technical manual covers original config, calibration and macro semantics.
 Use the latest quick start only. TEST-RESULTS.txt separates host tests from
 physical validation still required. No stable-release claim or promise of universal compatibility is made.
 
-## RC4 integration
+## RC5 integration
 The header CSS and JavaScript patches are applied to both live fresh-install assets and the Update Center patch templates; the same original mirror button is moved beside the dynamic printer title. The on-demand camera implementation is included, with its validated legacy installer. CFS-C Cutter Simple V6 and the exact legacy prerequisite chain are under addons/. The separate automatic UI updater accepts an exact transition manifest, verifies GitHub asset digests and old/new file hashes, stages the three fixed GUI files and records durable rollback state. Native Klipper, control bytecode, motion settings, spool records and user calibration are deliberately outside its write scope. See wiki/Update-Center.md.
+
+## RC5 additions
+The boot-time shell watermark adjustment leaves the base reserve unchanged, disables boost and rewrites the minimum to reset transient boost. The legacy hook installer preserves existing patch.sh contents, checks syntax, backs up the file and supports marker-only removal. Fresh RC5 uses the same runtime script under both startup methods. No daemon is added. See [memory and cutter](wiki/Memory-and-Cutter.md).
+
+The native second-cut branch is enabled in the exact reviewed unload code after rewind. The prior cutter guards remain historical optional source, not a recommended installation. The 4 mm override acts at precautionary stage 7; the native stock driver remains on disk. The power-loss V2 and print preview are separately staged optional companions.

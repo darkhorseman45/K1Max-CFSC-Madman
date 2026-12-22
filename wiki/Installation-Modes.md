@@ -22,8 +22,8 @@ Rooted K1 Max + native CFS-C host firmware 1.0.0.26 or 1.0.0.27 are the target v
 
 ## Existing U14–U16 and U17
 
-Run `sh install.sh upgrade-check`, then `sh install.sh upgrade`, then `sh install.sh upgrade-status` while idle. Existing U17 requires no screen reinstall. Use `sh install.sh companions` only for matching legacy camera/header installations; it creates separate backups. Preserve existing working root hooks, profiles, offsets and calibration. The independent [Cutter V6](../docs/CUTTER-GUARD.md) component is not a prerequisite for either rooting method; consult [validation status](../VALIDATION.md) before considering cutter changes.
+Run `sh install.sh upgrade-check`, then `sh install.sh upgrade`, then `sh install.sh upgrade-status` while idle. Existing U17 requires no screen reinstall. Use `sh install.sh companions` only for matching legacy camera/header installations; it creates separate backups. Preserve existing working root hooks, profiles, offsets and calibration. The native double cut is described in [Memory and Cutter](Memory-and-Cutter.md); old cutter guards are historical only.
 
 ## Release validation
 
-Owner verification of both startup modes is separate from RC4 multicolor reliability and component testing. See [validation](../VALIDATION.md) for the current field-test record.
+Owner verification of both startup modes is separate from RC5 multicolor reliability and component testing. See [validation](../VALIDATION.md) for the current field-test record.

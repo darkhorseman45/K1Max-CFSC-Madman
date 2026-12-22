@@ -1,0 +1,7 @@
+# Disclaimer — use at your own risk
+
+This independent community project is not affiliated with, authorized by, endorsed by or supported by Creality. You assume the risks of rooting, applying patches, modifying boot images and operating modified hardware. Back up your own firmware, configuration and user data before installation. Compatibility is restricted to the documented native fingerprints, not merely the model or firmware number.
+
+**THIS SOFTWARE AND DOCUMENTATION ARE PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.** To the maximum extent permitted by applicable law, Alliance Electronics, the author and contributors disclaim liability for bricked devices, destroyed, mutilated or otherwise damaged hardware, lost prints, data loss, service interruptions, property damage or other losses arising from use or inability to use this project. You are responsible for your installation, configuration and operation. Nothing here excludes liability that cannot lawfully be excluded.
+
+The author reports testing and verifying this setup on his own **2023 Creality K1 Max S11**, with CFS-C and DXC: the final print tests completed without Klipper errors after the memory fix. A cutter issue was observed; the native double-cut change is included to address retained filament. This is a report of that specific machine, not a guarantee of results on another printer, another firmware, a fresh installation or power-loss recovery. See [validation](VALIDATION.md).

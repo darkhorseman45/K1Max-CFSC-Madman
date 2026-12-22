@@ -56,7 +56,7 @@ def verify_package():
     required={'install-release.py','payload/guppy/guppyscreen','payload/guppy/binary.sha256',
               'payload/guppy/mirror.css','payload/fluidd/guppy-screen-link.css',
               'payload/backend/cfsc_calibration.py','payload/backend/cfsc_tip_lab.py',
-              'runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
+              'runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
               'payload/guppy/wifi_static.py','payload/guppy/wifi-check-idle.py',
               'payload/guppy/wifi-network-start.sh','payload/guppy/update-center-tool/update-center.py',
               'optional/K1Max-Macro-Pack-v1/config/70_wipe_purge.cfg'}
@@ -190,7 +190,7 @@ except Exception:
         write(BASE/'enabled',b'')
         if args.mode=='permanent':
             write(GUPPY/'autostart.enabled',b'')
-            write(DATA/'patch.sh',b'#!/bin/sh\n# K1MAX CFSC RELEASE RC4\nsh /usr/data/K1Max-CFSC-Release/boot-hook.sh\n',0o755)
+            write(DATA/'patch.sh',b'#!/bin/sh\n# K1MAX CFSC RELEASE RC5\nsh /usr/data/K1Max-CFSC-Release/boot-hook.sh\n',0o755)
             made.append(DATA/'patch.sh')
         print('Staged. No firmware or config file overwritten. Activate once with: sh /usr/data/K1Max-CFSC-Release/start-passive.sh')
     except BaseException:

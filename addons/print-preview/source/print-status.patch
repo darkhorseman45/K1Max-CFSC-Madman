@@ -1,0 +1,264 @@
+--- a/src/print_status_panel.cpp
++++ b/src/print_status_panel.cpp
+@@ -5,6 +5,7 @@
+ #include "state.h"
+ #include "utils.h"
+ #include "spdlog/spdlog.h"
++#include <algorithm>
+ 
+ 
+ LV_IMG_DECLARE(extruder);
+@@ -53,7 +54,7 @@
+ 		  })
+   , back_btn(buttons_cont, &back, "Back", &PrintStatusPanel::_handle_callback, this)
+   , thumbnail_cont(lv_obj_create(status_cont))
+-  , thumbnail(lv_img_create(thumbnail_cont))
++  , thumbnail(lv_obj_create(thumbnail_cont))
+   , pbar_cont(lv_obj_create(thumbnail_cont))
+   , progress_bar(lv_bar_create(pbar_cont))
+   , progress_label(lv_label_create(pbar_cont))
+@@ -130,28 +131,33 @@
+   lv_obj_set_flex_flow(buttons_cont, LV_FLEX_FLOW_ROW);
+   lv_obj_set_flex_align(buttons_cont, LV_FLEX_ALIGN_SPACE_EVENLY, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+ 
+-  lv_obj_set_style_pad_all(pbar_cont, 0, 0);
+-  lv_obj_set_size(pbar_cont, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
++  // The preview occupies precisely the same grid row as the telemetry card.
++  // Reserve a separate, fixed-height row for the existing percentage bar.
++  static lv_coord_t preview_cols[] = {LV_GRID_FR(1), LV_GRID_TEMPLATE_LAST};
++  static lv_coord_t preview_rows[] = {LV_GRID_FR(1), 20, LV_GRID_TEMPLATE_LAST};
++  lv_obj_set_style_pad_all(thumbnail_cont, 6, 0);
++  lv_obj_set_style_pad_gap(thumbnail_cont, 5, 0);
++  lv_obj_clear_flag(thumbnail_cont, LV_OBJ_FLAG_SCROLLABLE);
++  lv_obj_set_grid_dsc_array(thumbnail_cont, preview_cols, preview_rows);
++  lv_obj_remove_style_all(thumbnail);
++  lv_obj_clear_flag(thumbnail, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
++  lv_obj_set_grid_cell(thumbnail, LV_GRID_ALIGN_STRETCH, 0, 1, LV_GRID_ALIGN_STRETCH, 0, 1);
++  lv_obj_add_event_cb(thumbnail, [](lv_event_t *e) {
++    static_cast<PrintStatusPanel *>(lv_event_get_user_data(e))->draw_preview(e);
++  }, LV_EVENT_DRAW_MAIN, this);
++
++  lv_obj_remove_style_all(pbar_cont);
++  lv_obj_clear_flag(pbar_cont, LV_OBJ_FLAG_SCROLLABLE);
++  lv_obj_set_grid_cell(pbar_cont, LV_GRID_ALIGN_STRETCH, 0, 1, LV_GRID_ALIGN_STRETCH, 1, 1);
+   guppy_border(progress_bar);
+-
+-  auto bar_width = (double)lv_disp_get_physical_hor_res(NULL) * 0.35;
+-  auto hscale = (double)lv_disp_get_physical_ver_res(NULL) / 480.0;
+-
+-  lv_obj_set_size(progress_bar, bar_width, 20 * hscale);
++  lv_obj_set_size(progress_bar, LV_PCT(100), LV_PCT(100));
+   lv_bar_set_value(progress_bar, 0, LV_ANIM_OFF);
+   lv_obj_center(progress_bar);
+-
+   lv_label_set_text(progress_label, "0%");
+   lv_obj_center(progress_label);
+ 
+-  lv_obj_set_flex_flow(thumbnail_cont, LV_FLEX_FLOW_COLUMN);
+-  lv_obj_set_flex_align(thumbnail_cont, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START);
+-  lv_obj_set_size(thumbnail_cont, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+-  lv_obj_set_style_pad_all(thumbnail_cont, 5, 0);
+-  lv_obj_set_style_pad_row(thumbnail_cont, 20, 0);
+-
+-  // row 1
+-  lv_obj_set_grid_cell(thumbnail_cont, LV_GRID_ALIGN_CENTER, 0, 1, LV_GRID_ALIGN_CENTER, 0, 1);
++  // row 1: matching edges and equal width.
++  lv_obj_set_grid_cell(thumbnail_cont, LV_GRID_ALIGN_STRETCH, 0, 1, LV_GRID_ALIGN_STRETCH, 0, 1);
+   lv_obj_set_grid_cell(detail_cont, LV_GRID_ALIGN_STRETCH, 1, 1, LV_GRID_ALIGN_STRETCH, 0, 1);  
+ 
+   //row 2
+@@ -206,10 +212,11 @@
+   extruder_target = -1;
+   heater_bed_target = -1;
+ 
+-  // free src
+-  lv_img_set_src(thumbnail, NULL);
+-  // hack to color in empty space.
+-  ((lv_img_t*)thumbnail)->src_type = LV_IMG_SRC_SYMBOL;
++  preview_path.clear();
++  preview_width = preview_height = preview_top = preview_bottom = preview_left = preview_right = 0;
++  preview_fraction = 0.0;
++  current_file = json();
++  lv_obj_invalidate(thumbnail);
+ 
+   mini_print_status.reset();
+ }
+@@ -311,22 +318,19 @@
+     }
+   }
+ 
+-  current_file = j["/result"_json_pointer];
+-
+   auto width_scale = (double)lv_disp_get_physical_hor_res(NULL) / 800.0;
+   auto thumb_detail = KUtils::get_thumbnail(gcode_file, j, width_scale);
+-  std::string fullpath = thumb_detail.first;
+-  if (fullpath.length() > 0) {
+-    spdlog::trace("thumb path: {}", fullpath);
+-    std::lock_guard<std::mutex> lock(lv_lock);
+-    const std::string img_path = "A:" + fullpath;
+-
+-    auto screen_width = lv_disp_get_physical_hor_res(NULL);
+-    uint32_t normalized_thumb_scale = ((0.34 * (double)screen_width) / (double)thumb_detail.second) * 256;
+-    lv_img_set_src(thumbnail, img_path.c_str());
+-    lv_img_set_zoom(thumbnail, normalized_thumb_scale);
+-    mini_print_status.update_img(img_path, thumb_detail.second);
++  std::lock_guard<std::mutex> lock(lv_lock);
++  auto filename = State::get_instance()->get_data("/printer_state/print_stats/filename"_json_pointer);
++  if (!filename.is_string() || filename != gcode_file) return;
++  current_file = j["/result"_json_pointer];
++  if (!thumb_detail.first.empty()) {
++    const std::string img_path = "A:" + thumb_detail.first;
++    if (set_preview(img_path))
++      mini_print_status.update_img(img_path, preview_width);
+   }
++  auto info = State::get_instance()->get_data("/printer_state/print_stats/info"_json_pointer);
++  update_layers(info);
+ }
+ 
+ 
+@@ -458,7 +462,7 @@
+   }
+ 
+   // layers
+-  v = j["/params/0/print_stats/info"_json_pointer];
++  v = State::get_instance()->get_data("/printer_state/print_stats/info"_json_pointer);
+   update_layers(v);
+ }
+ 
+@@ -502,7 +506,22 @@
+ }
+ 
+ void PrintStatusPanel::update_layers(json &info) {
+-  layers.update_label(fmt::format("{} / {}", current_layer(info), max_layer(info)).c_str());
++  const int current = current_layer(info);
++  const int total = max_layer(info);
++  layers.update_label(fmt::format("{} / {}", current, total).c_str());
++  const auto state = State::get_instance()->get_data("/printer_state/print_stats/state"_json_pointer);
++  double fraction = preview_fraction;
++  if (state == "complete") {
++    fraction = 1.0;
++  } else if (state == "printing" && total > 0 && current > 0) {
++    // Completed layers, not virtual_sdcard/file percentage. Never dim an
++    // already revealed layer during a Z-hop or temporary status gap.
++    fraction = std::max(fraction, std::min(1.0, double(current - 1) / total));
++  }
++  if (fraction != preview_fraction) {
++    preview_fraction = fraction;
++    lv_obj_invalidate(thumbnail);
++  }
+ }
+ 
+ int PrintStatusPanel::max_layer(json &info) {
+@@ -570,3 +589,96 @@
+ FineTunePanel &PrintStatusPanel::get_finetune_panel() {
+   return finetune_panel;
+ }
++
++// Scan the visible height of a transparent PNG once, not on every redraw.
++// Other image formats retain their full image bounds.
++bool PrintStatusPanel::set_preview(const std::string &path) {
++  lv_img_header_t header{};
++  if (lv_img_decoder_get_info(path.c_str(), &header) != LV_RES_OK || !header.w || !header.h)
++    return false;
++  preview_path = path;
++  preview_width = header.w;
++  preview_height = header.h;
++  preview_top = 0;
++  preview_bottom = preview_height;
++  preview_left = 0;
++  preview_right = preview_width;
++#if LV_COLOR_DEPTH == 32
++  if (header.cf == LV_IMG_CF_TRUE_COLOR_ALPHA && header.w <= 640 && header.h <= 640) {
++    lv_img_decoder_dsc_t decoded{};
++    if (lv_img_decoder_open(&decoded, path.c_str(), lv_color_black(), 0) == LV_RES_OK) {
++      if (decoded.img_data && decoded.header.cf == LV_IMG_CF_TRUE_COLOR_ALPHA) {
++        int top = preview_height, bottom = 0, left = preview_width, right = 0;
++        for (int y = 0; y < preview_height; ++y) {
++          for (int x = 0; x < preview_width; ++x) {
++            if (decoded.img_data[(y * preview_width + x) * LV_IMG_PX_SIZE_ALPHA_BYTE + 3] >= 16) {
++              top = std::min(top, y);
++              bottom = y + 1;
++              left = std::min(left, x);
++              right = std::max(right, x + 1);
++            }
++          }
++        }
++        if (bottom > top && right > left) {
++          preview_top = top; preview_bottom = bottom;
++          preview_left = left; preview_right = right;
++        }
++      }
++      lv_img_decoder_close(&decoded);
++    }
++  }
++#endif
++  lv_obj_invalidate(thumbnail);
++  return true;
++}
++
++void PrintStatusPanel::draw_preview(lv_event_t *event) {
++  if (preview_path.empty() || preview_width < 1 || preview_height < 1) return;
++  lv_draw_ctx_t *ctx = lv_event_get_draw_ctx(event);
++  if (!ctx || !ctx->clip_area) return;
++  lv_area_t box;
++  lv_obj_get_coords(thumbnail, &box);
++  const int aw = lv_area_get_width(&box), ah = lv_area_get_height(&box);
++  if (aw <= 0 || ah <= 0) return;
++  const int visible_w = std::max(1, preview_right - preview_left);
++  const int visible_h = std::max(1, preview_bottom - preview_top);
++  // Fit the actual visible model, leaving breathing room at every edge.
++  // Cap enlargement for tiny thumbnails. Transparent padding may lie outside the clip.
++  const int zoom = std::max(1, std::min(512, std::min(std::max(1, aw - 16) * 256 / visible_w,
++                                                    std::max(1, ah - 16) * 256 / visible_h)));
++  const int w = std::max(1, visible_w * zoom / 256);
++  const int h = std::max(1, visible_h * zoom / 256);
++  lv_area_t image;
++  image.x1 = box.x1 + (aw - w) / 2 - preview_left * zoom / 256;
++  image.y1 = box.y1 + (ah - h) / 2 - preview_top * zoom / 256;
++  image.x2 = image.x1 + preview_width - 1;
++  image.y2 = image.y1 + preview_height - 1;
++  const lv_area_t *original_clip = ctx->clip_area;
++  lv_area_t clipped;
++  if (!_lv_area_intersect(&clipped, &box, original_clip)) return;
++  int boundary = image.y1 + int((preview_bottom - preview_fraction * (preview_bottom - preview_top)) * zoom / 256);
++  if (preview_fraction <= 0.0) boundary = box.y2 + 1;
++  if (preview_fraction >= 1.0) boundary = box.y1;
++
++  lv_draw_img_dsc_t dsc;
++  lv_draw_img_dsc_init(&dsc);
++  dsc.zoom = zoom;
++  dsc.pivot.x = dsc.pivot.y = 0;
++  dsc.recolor = lv_color_black();
++  // The two draws have non-overlapping clips. No overlay or duplicate bitmap.
++  if (clipped.y1 < boundary) {
++    lv_area_t upper = clipped;
++    upper.y2 = std::min(int(upper.y2), boundary - 1);
++    ctx->clip_area = &upper;
++    dsc.recolor_opa = LV_OPA_60;
++    lv_draw_img(ctx, &dsc, &image, preview_path.c_str());
++  }
++  if (clipped.y2 >= boundary) {
++    lv_area_t lower = clipped;
++    lower.y1 = std::max(int(lower.y1), boundary);
++    ctx->clip_area = &lower;
++    dsc.recolor_opa = LV_OPA_TRANSP;
++    lv_draw_img(ctx, &dsc, &image, preview_path.c_str());
++  }
++  ctx->clip_area = original_clip;
++}
+--- a/src/print_status_panel.h
++++ b/src/print_status_panel.h
+@@ -61,6 +61,13 @@
+   ButtonContainer back_btn;
+   lv_obj_t *thumbnail_cont;
+   lv_obj_t *thumbnail;
++  std::string preview_path;
++  int preview_width = 0, preview_height = 0;
++  int preview_top = 0, preview_bottom = 0;
++  int preview_left = 0, preview_right = 0;
++  double preview_fraction = 0.0;
++  bool set_preview(const std::string &path);
++  void draw_preview(lv_event_t *event);
+   lv_obj_t *pbar_cont;
+   lv_obj_t *progress_bar;
+   lv_obj_t *progress_label;

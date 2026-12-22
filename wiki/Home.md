@@ -4,7 +4,7 @@
 
 ![Guppy U17 home](../source/barracuda-u17/previews/01-home.png)
 
-Welcome to the RC4 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
+Welcome to the RC5 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
 - [Choose your installation mode](Installation-Modes.md)
@@ -20,9 +20,12 @@ Welcome to the RC4 K1 Max + CFS-C manual. These are U17 interface guides, not st
 - [Fluidd, Orca, camera and print recovery](Fluidd-and-Recovery.md)
 - [Troubleshooting and field validation](Troubleshooting.md)
 
-Developer references: [technical manual](../TECHNICAL_MANUAL.md), [quick start](../QUICK-START.md), [Cutter V6](../docs/CUTTER-GUARD.md), [field finding](../docs/CUTTER-BLADE-FINDING.md), [validation](../VALIDATION.md).
+Developer references: [technical manual](../TECHNICAL_MANUAL.md), [quick start](../QUICK-START.md), [Memory and native cutter](Memory-and-Cutter.md), [field finding](../docs/CUTTER-BLADE-FINDING.md), [validation](../VALIDATION.md).
 
 ## Read this first
-Both passive and permanent rooted startup have been confirmed working by the owner. The RC4 application package remains a release candidate; startup method validation is separate from printer-specific CFS-C multicolor validation. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
+Both passive and permanent rooted startup have been confirmed working by the owner. The owner reports final print tests passed on his 2023 S11 after the memory fix, apart from the cutter issue. The combined release remains a candidate for other hardware. Root access, exact native driver compatibility, correct physical filament path and working sensors are prerequisites. Stock and DXC extruders differ. Never adopt someone else's Z offset, filament path or cutter distance as your own. A working customized installation does not need a factory reset. No unattended update or firmware flash.
 
 - [English CFS-C console](English-CFS-Console.md) — optional display-only translation.
+
+- [Permanent memory fix and native double-cut](Memory-and-Cutter.md)
+- [Disclaimer and owner test evidence](../DISCLAIMER.md)

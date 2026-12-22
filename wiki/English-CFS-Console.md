@@ -9,7 +9,7 @@ in their original language.
 - [Installation, verification, and restoration](../addons/english-console/README.md)
 - [Translation dictionary](../addons/english-console/source/translations.json)
 
-After installing RC4 in either passive or permanent root mode, go to
+After installing RC5 in either passive or permanent root mode, go to
 `addons/english-console` in the extracted release on the printer, and run:
 
 ```sh

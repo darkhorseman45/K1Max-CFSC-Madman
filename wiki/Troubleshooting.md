@@ -12,14 +12,14 @@
 | CFS load fails near buffer, scraping or shavings | Distinguish native feed status from cutter endpoint. Tony observed inadequate blade pass-through clearance on two blades. Sensor endpoint alone cannot establish smooth passage. Escalate defective parts to supplier; avoid increasing feed force or distance to overcome a restriction. |
 | Tip Lab heater remains on | Confirm the target in Fluidd, use Cool Nozzle, and investigate if zero target is not confirmed. |
 | Filament unload confirmation missing | Query both the cutter and toolhead sensors; a command acknowledgement alone is not proof that the filament moved. |
-| Guard refuses recovery | Read its exact status, inspect path and actual loaded/target slot. Do not force clear or automatic Resume. |
-| Post-restart recovery prints above part | Z recovery is unqualified. Do not repeat an unverified recovery over the model. |
+| Native feed fails | Inspect path and actual loaded/target slot. Do not resume until native feed succeeds. |
+| Post-restart recovery prints above part | Use the reviewed automatic V2 recovery add-on and verify the saved position assumptions. See the recovery guide. |
 
 ## Read-only diagnostics
 ```sh
 curl 'http://127.0.0.1:7125/printer/objects/query?box&webhooks&print_stats&idle_timeout&virtual_sdcard&pause_resume'
 curl 'http://127.0.0.1:7125/printer/objects/query?cfs_calibration'
-curl 'http://127.0.0.1:7125/printer/objects/query?cfsc_cutter_guard'
+cat /proc/sys/vm/watermark_boost_factor
 tail -n 40 /usr/data/GuppyScreen-CFS-C-FB1-Boot/trial-console.log
 tail -n 40 /usr/data/printer_data/logs/klippy.log
 free -m

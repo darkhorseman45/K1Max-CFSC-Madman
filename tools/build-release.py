@@ -36,7 +36,7 @@ def main():
         out.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             for rel in members(root):
-                info=zipfile.ZipInfo('Alliance-K1Max-CFSC-Release-RC4/'+rel.as_posix(),(2026,12,20,0,0,0))
+                info=zipfile.ZipInfo('Alliance-K1Max-CFSC-Release-RC5/'+rel.as_posix(),(2026,12,21,0,0,0))
                 info.create_system=3;info.external_attr=(root/rel).stat().st_mode<<16;info.compress_type=zipfile.ZIP_DEFLATED
                 with z.open(info,'w') as dst,(root/rel).open('rb') as src:
                     for chunk in iter(lambda:src.read(65536),b''):dst.write(chunk)

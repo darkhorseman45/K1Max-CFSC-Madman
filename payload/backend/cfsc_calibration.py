@@ -595,11 +595,12 @@ def _cfsc_silk_handoff_guard(cal, action, addr, num, stage, error_type):
 def attach(ns, fingerprint):
     """Attach only to a validated native driver. Original module remains intact."""
     cls, action_cls, printer_cls = ns["MulticolorBoxController"], ns["BoxAction"], ns["PrinterAction"]
-    fn = action_cls.extrude_process
+    fn = function_for_feed(action_cls.extrude_process, 4)
     factory_feed = feed_constant(fn)
     if fingerprint == "4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5" and factory_feed == 6:
         logging.info("CFSC_HANDOFF_GUARD v1 available for active DXC silk profile")
     original_init = cls.__init__
+    original_load = cls.extrude_material
     original_head = printer_cls.get_filament_sensor_state
     original_wheel = action_cls.get_measuring_wheel
     holder = {}
@@ -620,7 +621,26 @@ def attach(ns, fingerprint):
             # END CFSC_TIP_LAB_V1
         except Exception:
             logging.exception("CFS calibration unavailable; native controller unchanged")
+    def checked_load(self, *args, **kwargs):
+        previous = holder.get("load")
+        holder["load"] = [self, False]
+        try:
+            return original_load(self, *args, **kwargs)
+        finally:
+            holder["load"] = previous
     def dispatch(self, addr, num, stage):
+        load = holder.get("load")
+        if load is not None and not load[1] and getattr(load[0], "box_action", None) is self:
+            try:
+                pos = load[0].cut_action.get_motor_pos_state()
+            except Exception:
+                logging.exception("CFS-C pre-feed: cutter position unavailable")
+                raise ns["ActionError"]("cut home failed")
+            if type(pos) is not int or pos != 1:
+                logging.error("CFS-C pre-feed blocked: RIGHT=1 required, read %r", pos)
+                raise ns["ActionError"]("cut home failed")
+            load[1] = True
+            logging.info("CFS-C pre-feed: cutter RIGHT=1 verified")
         cal = holder.get("cal")
         if cal is not None and getattr(cal.c, "box_action", None) is self:
             record = cal.profile.get("T%d%s" % (addr, num), {})
@@ -643,6 +663,60 @@ def attach(ns, fingerprint):
             cal.record_wheel(addr, value)
         return value
     cls.__init__ = init
+    cls.extrude_material = checked_load
     action_cls.extrude_process = dispatch
     printer_cls.get_filament_sensor_state = head
     action_cls.get_measuring_wheel = wheel
+
+# BEGIN ALLIANCE_DOUBLE_CUT_V1
+def _alliance_double_cut_code(code):
+    import hashlib
+    import dis
+    if hashlib.sha256(code.co_code).hexdigest() != "7c58dc0573350ecb9e4d139a963149a07315344c68e43219ccec9097ed4ad496":
+        raise RuntimeError("Unexpected native unload bytecode; double cut not installed")
+    ins = {i.offset: i for i in dis.get_instructions(code)}
+    if (ins[1782].opname != "EXTENDED_ARG"
+            or ins[1784].opname != "POP_JUMP_IF_FALSE"
+            or ins[1784].argval != 2062
+            or ins[1926].opname != "LOAD_GLOBAL"
+            or ins[1930].argval != "cut second set left begin 0x011"
+            or ins[2056].argval != "cut second cut_down succ 0x022"):
+        raise RuntimeError("Unexpected native second-cut branch")
+    bc = bytearray(code.co_code)
+    # A clear five-way sensor previously skipped directly to final bookkeeping.
+    # Instead go to the existing second cutter cycle, AFTER native rewind.
+    # Occupied five-way path still runs the complete native rewind and second cut.
+    bc[1783] = 1926 >> 8
+    bc[1785] = 1926 & 255
+    if hashlib.sha256(bc).hexdigest() != "f60f98ed8fdd9fda3eb8630646183b66ceebbbd7dc67be0eff0ab232bcc3f010":
+        raise RuntimeError("Double-cut branch verification failed")
+    return code.replace(co_code=bytes(bc))
+
+_alliance_double_cut_previous_attach = attach
+def attach(ns, fingerprint):
+    # Preserve the existing calibrated feed, pre-feed endpoint check and other
+    # add-ons. Patch the existing native method only, with no new wrappers
+    # around motion and no added sensor checks or motor commands.
+    import logging
+    cls = ns["MulticolorBoxController"]
+    fn = cls.retrude_material
+    if fingerprint not in (
+        "0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e",
+        "4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5",
+    ):
+        _alliance_double_cut_previous_attach(ns, fingerprint)
+        logging.error("ALLIANCE DOUBLE CUT: unreviewed native driver retained")
+        return
+    try:
+        patched = _alliance_double_cut_code(fn.__code__)
+    except Exception:
+        _alliance_double_cut_previous_attach(ns, fingerprint)
+        logging.exception("ALLIANCE DOUBLE CUT: native method retained")
+        return
+    _alliance_double_cut_previous_attach(ns, fingerprint)
+    if cls.retrude_material is not fn:
+        logging.error("ALLIANCE DOUBLE CUT: unload already wrapped; unchanged")
+        return
+    fn.__code__ = patched
+    logging.info("ALLIANCE DOUBLE CUT V1 ACTIVE: native cut, rewind, second cut, native feed position")
+# END ALLIANCE_DOUBLE_CUT_V1

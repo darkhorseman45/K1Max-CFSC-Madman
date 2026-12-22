@@ -1,27 +1,7 @@
-ALLIANCE ELECTRONICS RC4 / U17 — OFFLINE VALIDATION
-Host checks, no actual printer commands or physical movement.
-
-- 42 Python unittest cases PASS (includes 5 new UI update transaction cases,
-  11 calibrator, Wi-Fi, packaging, staging, wipe/purge and profile checks).
-- Tip Lab standalone regression PASS: live apply, backup/save/reload/undo,
-  invalid/stale rejection, physical-state mocks, material ID/RFID, paused
-  same-slot replacement and restoration of previous heater target.
-- Cutter Simple V6: 20 unit tests PASS (mock native calls).
-- Windows/WSL boot-hook builder: 12 unit tests PASS (mocked image tests).
-- On-demand camera mock: four scenarios PASS: no idle process, snapshot,
-  shared simultaneous streams, restart/shutdown child cleanup.
-- GUI binary is exact U17 (same verified host-rendered prior build).
-  Existing U17 screenshots retained; no new screen functionality was
-  compiled or claimed in this integration.
-- Earlier subsystem test notes remain in their individual folders.
-- RC4 contains all source overlays and the original upstream source archive.
-  GitHub checkout stores that archive in parts; reconstruction verifies
-  the original SHA-256. Distribution ZIP contains complete archive.
-
-Hardware validation outstanding:
-  * fresh installations with every firmware/extruder combination;
-  * long multicolor print on corrected mechanical cutter (in progress);
-  * naturally occurring paused load recovery and reliable Z after restart;
-  * newly built permanent image activation via independently validated
-    offline/recovery write path, not part of the automatic builder.
-See VALIDATION.md for release gates. Stable publication is deferred.
+RC5 local host verification, December 21, 2026.
+44 unittest cases passed (including memory hook idempotence/restore, release archive, fresh staging, calibration, UI update, Wi-Fi, wipe macro).
+Tip Lab host tests passed, including persistent and native material integration.
+12 boot-hook builder tests passed.
+On-demand camera tests passed with mocked FFmpeg, snapshot, multiple viewers, idle timeout and clean shutdown.
+Guppy print preview binaries retain verified original build SHA-256; the prior preview renderer tests are included under addons/print-preview/tests.
+The owner reports final print testing on his 2023 K1 Max S11 completed without Klipper errors after the memory adjustment; cutter issue is the exception. The combined release was not independently tested on a fresh physical printer. Automatic PLR after real power loss not independently verified.

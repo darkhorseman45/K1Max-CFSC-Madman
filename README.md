@@ -1,12 +1,14 @@
 # Alliance Electronics • Barracuda
 **Serious Engineering. Questionable Mascots.**
 
-## K1 Max + CFS-C release candidate 4 (RC4)
+## K1 Max + CFS-C public release candidate 5 (RC5)
 <img src="docs/assets/alliance-home.png" width="800" alt="Alliance Electronics Barracuda home screen showing mascot artwork and categorized sidebar">
 
 A single, checksum-verified distribution of the Guppy U17 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
 
-**Status:** Release candidate, not vendor firmware. The owner confirms both passive and permanent rooted startup work on his K1 Max. Long multicolor reliability remains under investigation, and the complete fresh-install matrix is not yet qualified. Do not install or update during a print.
+**Tested and verified by the owner on his own 2023 Creality K1 Max S11 with CFS-C and DXC.** All final print tests completed without Klipper errors following the memory adjustment; a cutter issue remains the exception, addressed by the included native double-cut change. This public release candidate is not vendor firmware or a guarantee for other machines. Do not install or update during a print.
+
+**USE AT YOUR OWN RISK.** Alliance Electronics is not responsible for bricked, destroyed, mutilated or damaged hardware or lost data, to the extent permitted by applicable law. Read the [full disclaimer](DISCLAIMER.md) and [validation record](VALIDATION.md).
 
 - [Quick start](QUICK-START.md) — installation and initial setup
 - [User wiki](wiki/Home.md) — instructions for each panel, troubleshooting and recovery
@@ -15,15 +17,15 @@ A single, checksum-verified distribution of the Guppy U17 touchscreen, native CF
 - [Permanent root installation](wiki/Permanent-Root-Installation.md) — includes the Windows/WSL boot-hook builder
 - [Updates and release process](wiki/Update-Center.md)
 - [Technical manual](TECHNICAL_MANUAL.md) — implementation, file map, architecture
-- [Cutter V6 and hardware finding](docs/CUTTER-GUARD.md)
+- [Memory fix and native double cut](wiki/Memory-and-Cutter.md)
 - [Validation status](VALIDATION.md)
 
 ## Installation in brief
 **A working customized printer does not require a factory reset.** Keep your existing validated startup configuration, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
-1. Extract the RC4 archive on your PC; transfer the directory to /usr/data.
+1. Extract the RC5 archive on your PC; transfer the directory to /usr/data.
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
 3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. U17 owners already have the same screen binary. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
-4. Guard V6 is supplied under addons/cutter-v6. Its exact native driver and earlier V5 prerequisite must match. It is **not** blindly applied to an unknown fresh stock controller. See the compatibility matrix in the wiki.
+4. RC5 fresh installs include the reviewed native 4 mm precautionary stage-7 override, single pre-feed endpoint check and double cut. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
 5. For compatible future UI releases, `sh install.sh update-check` and `sh install.sh update` check GitHub and automatically verify, back up and install the three reviewed GUI files. The panel's Download update remains a verified staging action; Fluidd's Update button already handles the web transaction. No downloaded installer is blindly executed. No background firmware update.
 
 ## Feature map
@@ -43,11 +45,17 @@ This project is independent of Creality. Upstream GuppyScreen license is include
 [Report reproducible issues](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues) with firmware, extruder type, slot, sanitized log excerpt, software version and relevant sensor readback.
 
 ### Source checkout and reproducible archive
-The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC4 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC4.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; optional dispatch creates a draft prerelease only.
+The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5 workflow builds the full archive and checksum as a downloadable prerelease.
 
 ### English CFS-C console (optional U17 add-on)
 
 [English console installation and rollback](addons/english-console/README.md)
 translates known native Chinese diagnostics in Guppy and Fluidd without changing
 the CFS-C driver, cutter behavior, macros, or underlying error codes. Install
-after RC4, while idle. Both root installation modes are supported.
+after RC5, while idle. Both root installation modes are supported.
+
+### RC5 additions
+- [Permanent memory fix and double cut](wiki/Memory-and-Cutter.md)
+- [Layer progress preview](addons/print-preview/README.md)
+- [Automatic recovery V2](wiki/Fluidd-and-Recovery.md)
+- [Release changes](CHANGELOG-RC5.md)

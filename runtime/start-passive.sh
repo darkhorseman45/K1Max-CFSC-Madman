@@ -3,6 +3,7 @@ set -eu
 B=/usr/data/K1Max-CFSC-Release
 G=/usr/data/GuppyScreen-CFS-C-FB1-Boot
 [ "$(id -u)" = 0 ] && [ -f "$B/enabled" ]
+sh "$B/memory-tune.sh" apply || echo "Memory tune unavailable; native defaults retained" >&2
 mkdir /tmp/kmax-cfsc-start.lock || { echo 'Startup already in progress.'; exit 1; }
 trap 'rmdir /tmp/kmax-cfsc-start.lock' 0
 python3 "$B/control.py" passive

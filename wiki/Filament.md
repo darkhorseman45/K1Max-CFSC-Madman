@@ -17,7 +17,7 @@ Select a mascot spool card, then choose the native material type and Save Spool 
 ![Spools](../source/barracuda-u17/previews/33-spool-setup.png)
 
 ## Colors / Cutter and Manual Extrude
-Select an occupied slot, set its native color and confirm readback. Cutter controls actuate real hardware; verify the exact position and a clear path before manual actuation. On reviewed V6, RIGHT=1 is the normal feed endpoint, LEFT=2 the cutting-sequence endpoint. See [Cutter Guard V6](../docs/CUTTER-GUARD.md). Manual Extrude controls nozzle heating, native load/unload, extrusion distance and retract; extrusion requires the correct material temperature. Both sensor states inform native load/unload confirmation.
+Select an occupied slot, set its native color and confirm readback. Cutter controls actuate real hardware; verify the exact position and a clear path before manual actuation. On the reviewed native controller, RIGHT=1 is the normal feed endpoint, LEFT=2 the cutting-sequence endpoint. See [Native double cut](Memory-and-Cutter.md). Manual Extrude controls nozzle heating, native load/unload, extrusion distance and retract; extrusion requires the correct material temperature. Both sensor states inform native load/unload confirmation.
 
 ## Spoolman
 If the separate Spoolman service is configured and supported, select a spool and assign it using the displayed service records. This is independent of native CFS-C material metadata. Missing service is not a CFS-C error.

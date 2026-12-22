@@ -2,7 +2,7 @@
 
 [Wiki Home](Home.md) · [Compare installation modes](Installation-Modes.md) · [Permanent root installation](Permanent-Root-Installation.md)
 
-**Owner-verified:** Tony reports that passive rooted operation works correctly on his K1 Max + CFS-C. This is a working installation method, not an untested concept. The RC4 package and each supported firmware/extruder combination have their own release-validation status.
+**Owner-verified:** Tony reports that passive rooted operation works correctly on his K1 Max + CFS-C. This is a working installation method, not an untested concept. The RC5 package and each supported firmware/extruder combination have their own release-validation status.
 
 ## What passive root means
 
@@ -14,14 +14,14 @@ The printer grants root access through its native firmware. The Alliance softwar
 2. Back up printer configuration, calibration, Z offset, tip profiles, G-code and existing custom scripts. A factory reset is recommended for a **new clean installation** to eliminate conflicting old mods; it is not needed on a working customized installation. A reset does not necessarily undo a modified system image.
 3. Verify stock CFS-C load/unload and all four slots. Finish printing and native preloading before installation.
 4. On Windows have SSH (OpenSSH Client), PuTTY or an equivalent terminal, and WinSCP/SFTP available. Confirm the printer's LAN address and SSH identity.
-5. Download and extract the RC4 archive from the repository's release assets when available. Obtain official Fluidd v1.38.2 separately from [upstream](https://github.com/fluidd-core/fluidd/releases/tag/v1.38.2), or use [Get-Fluidd.ps1](../windows/Get-Fluidd.ps1). Upload its ZIP as `/usr/data/fluidd-v1.38.2.zip` and the extracted release directory to `/usr/data/Alliance-K1Max-CFSC-Release-RC4`. At least 220 MiB free after upload is required.
+5. Download and extract the RC5 archive from the repository's release assets when available. Obtain official Fluidd v1.38.2 separately from [upstream](https://github.com/fluidd-core/fluidd/releases/tag/v1.38.2), or use [Get-Fluidd.ps1](../windows/Get-Fluidd.ps1). Upload its ZIP as `/usr/data/fluidd-v1.38.2.zip` and the extracted release directory to `/usr/data/Alliance-K1Max-CFSC-Release-RC5`. At least 220 MiB free after upload is required.
 
 ## One-time installation on a clean rooted printer
 
 SSH into the printer as root. In PuTTY or SSH, run these commands in order, changing the firmware argument to the actual About-screen version:
 
 ```sh
-cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
 sh install.sh audit
 sh install.sh check --firmware 1.0.0.27 --mode passive --remote
 ```

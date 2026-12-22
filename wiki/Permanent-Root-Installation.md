@@ -2,7 +2,7 @@
 
 [Wiki Home](Home.md) · [Compare installation modes](Installation-Modes.md) · [Passive root installation](Passive-Root-Installation.md)
 
-**Owner-verified:** Tony reports that permanent rooted startup works correctly on his K1 Max + CFS-C, including startup after a full power cycle without a Windows launcher. Both passive and permanent modes are established working methods on his printer. This statement is about the root/startup method, not approval of every RC4 component or firmware combination.
+**Owner-verified:** Tony reports that permanent rooted startup works correctly on his K1 Max + CFS-C, including startup after a full power cycle without a Windows launcher. Both passive and permanent modes are established working methods on his printer. This statement is about the root/startup method, not approval of every RC5 component or firmware combination.
 
 ## What permanent root means
 
@@ -24,7 +24,7 @@ Keep the entire `windows/permanent-boot-hook/` folder together. The builder auto
 
 1. Confirm the printer is a K1 Max with native CFS-C, the actual host firmware, actual extruder, and root SSH access. Support is checked using the exact native fingerprints, not only the version label.
 2. Back up configuration, profiles, Z offset, custom startup scripts and user files to a PC. A factory reset is recommended for a fresh clean installation only; it does not necessarily restore previously modified SquashFS images.
-3. Obtain official Fluidd v1.38.2 as described in the [Quick Start](../QUICK-START.md), upload it as `/usr/data/fluidd-v1.38.2.zip`, and upload the extracted release to `/usr/data/Alliance-K1Max-CFSC-Release-RC4`. Keep 220 MiB free after upload.
+3. Obtain official Fluidd v1.38.2 as described in the [Quick Start](../QUICK-START.md), upload it as `/usr/data/fluidd-v1.38.2.zip`, and upload the extracted release to `/usr/data/Alliance-K1Max-CFSC-Release-RC5`. Keep 220 MiB free after upload.
 4. Verify native CFS-C functions and finish current prints, preloading and calibration.
 
 If permanent startup is already working on your printer, **do not rebuild or rewrite its system image**. Keep the working hook and use the existing-install upgrade procedure. The fresh installer recognizes an existing `patch.sh` and refuses to overwrite it.
@@ -61,7 +61,7 @@ The program checks the actual mount against the recognized boot flag and partiti
 On the clean rooted printer, in PuTTY/SSH:
 
 ```sh
-cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
 sh install.sh audit
 sh install.sh check --firmware 1.0.0.27 --mode permanent --remote
 ```

@@ -1,4 +1,4 @@
-# Alliance Electronics RC4 — QUICK START
+# Alliance Electronics RC5 — QUICK START
 
 ## Already running U14, U15 or U16? Upgrade only.
 Finish the print and any CFS checks, save/discard tip edits and finish the Z test.
@@ -6,7 +6,7 @@ Do not factory reset a known working custom installation. Transfer the release
 directory to /usr/data (or just install.sh plus upgrade/ for an existing unit).
 Run:
 
-    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
     sh install.sh upgrade-check
     sh install.sh upgrade
     sh install.sh upgrade-status
@@ -15,9 +15,9 @@ U17 restarts the GUI/mirror only. It verifies exact old binary/helper pairs
 and Tip Lab v3; no cutter guard or config edits. Refresh Fluidd. Restore while
 idle via sh install.sh upgrade-restore. A mixed activation is a diagnostic
 stop; do not delete its backup or blindly rerun. The existing user's
-Cutter Guard V6 is independent of this action. No firmware restart required.
+Native double cut is independent of this action. No firmware restart required.
 
-## Fresh installation (RC4 release candidate)
+## Fresh installation (RC5 release candidate)
 
 Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-Root-Installation.md) or [Permanent root](wiki/Permanent-Root-Installation.md). Both include their respective Windows tools. The following abbreviated steps use passive mode; the permanent guide has its own full command sequence.
 
@@ -45,7 +45,7 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
    At least 220 MiB free *after upload* is required by the fresh preflight.
    From SSH (substitute the actual host firmware label):
 
-    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
     sh install.sh audit
     sh install.sh check --firmware 1.0.0.27 --mode passive --remote
 
@@ -72,7 +72,7 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
    contrast, six mascot tabs and color metadata. Supervise all motions.
 8. After successful native load/unload tests and fully idle, enable extras:
 
-    cd /usr/data/Alliance-K1Max-CFSC-Release-RC4
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
     sh install.sh extras --confirm-tested
 
    The macro pack checks actual active native commands and audited geometry.
@@ -95,7 +95,7 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
     (Filament > Path Calibration), using the measurement wheel and both
     sensors. Review candidate results and confirm native load/unload on every
     slot. Do not reuse another printer's 6 mm feed, 37 mm length or profile.
-    See guard document: V6 is not enabled on a fresh stock install yet.
+    Native double cut and the 4 mm stage-7 override are included in RC5. Do not install the historic cutter guards.
 11. Tune > Z Offset: run the supervised paper test, save offset and use
     KMAX_Z_OFFSET_APPLY after native START_PRINT, tool selection and safe Z
     lift, before prime line. Filament > Wipe & Purge: save and preview your
@@ -119,11 +119,23 @@ In a halted state consult the technical manual and restore only the owned
 hooks/backup; do not intentionally move hardware, bypass sensor faults
 or perform blind firmware writes.
 
-## RC4 existing companions and updates
+## RC5 existing companions and updates
 
-See [Installation Modes](wiki/Installation-Modes.md), [Update Center](wiki/Update-Center.md), and [Cutter V6](docs/CUTTER-GUARD.md). RC4 includes the final header button and on-demand camera as separate, exact-baseline legacy upgrades. On a fresh system the packaged on-demand daemon is provided but native camera ownership is preserved; the installer does not seize /dev/video0.
+See [Installation Modes](wiki/Installation-Modes.md), [Update Center](wiki/Update-Center.md), and [Cutter V6](docs/CUTTER-GUARD.md). RC5 includes the final header button and on-demand camera as separate, exact-baseline legacy upgrades. On a fresh system the packaged on-demand daemon is provided but native camera ownership is preserved; the installer does not seize /dev/video0.
 
-**Optional English diagnostics:** After RC4 is installed and the printer is idle,
+**Optional English diagnostics:** After RC5 is installed and the printer is idle,
 see [English CFS-C Console](addons/english-console/README.md). This optional
 add-on is identical for passive and permanent root; no firmware changes are
 required.
+
+
+## Final RC5 companion updates
+**Existing tested U17 installation:** do not reinstall or factory reset. Make the memory fix permanent first using `sh install.sh memory-install` if using the existing permanent-root patch.sh. Use `sh install.sh memory-status` to verify. On a fresh RC5 install the startup scripts handle this automatically.
+
+For legacy calibration installs only, `addons/post-feed/README.md` documents the exact-baseline 4 mm migration (requires your own stock native copy if currently on 6 mm); then `python3 addons/double-cut/Alliance-CFSC-Double-Cut.py install` installs the second cut when the reviewed legacy loader is present. Skip if already installed. Fresh RC5 includes these source changes; do not stack old guards. Restart Klipper once while idle after a backend change.
+
+For optional English translation, install the English addon before installing the display preview. Then run `sh addons/print-preview/install-preview.sh install` while idle and use `status` to verify. Both standard and English binaries retain the existing U17 version. See the component README.
+
+Automatic power-loss recovery V2: on an established permanent-root installation with reviewed firmware, run `python3 addons/power-loss/Alliance-PLR-Automatic-V2.py install` and restart Klipper while idle. See the recovery wiki for the physical assumptions. Passive startup does not apply PLR unless its bind hook is run at each connection; native recovery otherwise remains unchanged.
+
+[Use at your own risk](DISCLAIMER.md). Owner field evidence: 2023 K1 Max S11; see [validation](VALIDATION.md).
