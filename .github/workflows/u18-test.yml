@@ -1,0 +1,28 @@
+name: Publish exact-baseline U18 updater test
+on:
+  push:
+    branches: [u18-update-test]
+    paths:
+      - 'updates/u18-test/**'
+      - '.github/workflows/u18-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-publish:
+    if: github.ref == 'refs/heads/u18-update-test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 updates/u18-test/build.py --out "$RUNNER_TEMP/u18"
+      - name: Publish exact-baseline UI updater test only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view U18 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "U18 already exists; not replacing"; exit 1; fi
+          gh release create U18 "$RUNNER_TEMP/u18/K1Max-Guppy-Barracuda-U18.zip" "$RUNNER_TEMP/u18/madman-update.json" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "U18 — version-only updater test (exact English-preview U17 only)" --notes-file updates/u18-test/README.md
