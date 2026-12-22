@@ -121,7 +121,7 @@ def atomic_replace(path, content, original_stat):
 
 class TipLab:
     def __init__(self, cal, fingerprint, backup_dir):
-        require(fingerprint in (FINGERPRINT, "0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e"), "Unsupported native fingerprint")
+        require(fingerprint in (FINGERPRINT, "0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e", "e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200"), "Unsupported native fingerprint")
         self.cal = cal
         self.c = cal.c
         self.gcode = cal.gcode

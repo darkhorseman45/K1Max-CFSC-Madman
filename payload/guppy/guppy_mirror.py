@@ -73,7 +73,7 @@ class Mirror:
 
     def get_frame(self):
         if not active_guppy():
-            raise RuntimeError('Guppy is not running')
+            raise RuntimeError('Sick Fish Barracuda is not running')
         with self.lock:
             now = time.monotonic()
             if self.frame is not None and now - self.when < .32:
@@ -87,7 +87,7 @@ class Mirror:
 
     def send(self, x, y, action):
         if not active_guppy():
-            raise RuntimeError('Guppy is not running')
+            raise RuntimeError('Sick Fish Barracuda is not running')
         self.sock.sendto(struct.pack('!4sHHB', b'GPR1', x, y, action), SOCKET)
 
     def pointer(self, params):
@@ -109,7 +109,7 @@ class Mirror:
                 self.pressed = False
                 self.client = None
             if self.pressed and self.client != client:
-                raise PermissionError('Another browser is touching Guppy')
+                raise PermissionError('Another browser is controlling the screen')
             if action == 'down':
                 if self.pressed:
                     raise ValueError('Pointer already pressed')
@@ -155,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
     def authorize(self):
         key = self.headers.get('X-Guppy-Key', '')
         if len(key) != 32 or not hmac.compare_digest(key, self.server.mirror.key):
-            self.error(401, 'Enter the Guppy access code')
+            self.error(401, 'Enter the Sick Fish Barracuda access code')
             return False
         # No CORS support. Require same-origin browser requests when that signal is available.
         if self.headers.get('Sec-Fetch-Site') == 'cross-site':
@@ -176,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             return self.respond(200,'image/png', self.server.mirror.get_frame())
         except (OSError, RuntimeError, ValueError):
-            return self.error(503,'Guppy display not available')
+            return self.error(503,'Sick Fish Barracuda display not available')
 
     def do_POST(self):
         if self.path != '/pointer':
@@ -197,7 +197,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, TypeError):
             return self.error(400,'Invalid pointer event')
         except (OSError, RuntimeError):
-            return self.error(503,'Guppy input not available')
+            return self.error(503,'Sick Fish Barracuda input not available')
 
 class Server(ThreadingMixIn, HTTPServer):
     daemon_threads = True

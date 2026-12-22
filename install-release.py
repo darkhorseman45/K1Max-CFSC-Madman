@@ -12,6 +12,7 @@ FLUIDD=DATA/'fluidd'
 ACTIVE=P('/usr/share/klipper/klippy/extras/box_control.pyc')
 CFG=DATA/'printer_data/config'
 STOCK='0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e'
+JULY_STOCK='e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200'
 MODIFIED='4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5'
 VERSIONS=('1.0.0.26','1.0.0.27')
 LIMIT=100*1024*1024
@@ -56,7 +57,7 @@ def verify_package():
     required={'install-release.py','payload/guppy/guppyscreen','payload/guppy/binary.sha256',
               'payload/guppy/mirror.css','payload/fluidd/guppy-screen-link.css',
               'payload/backend/cfsc_calibration.py','payload/backend/cfsc_tip_lab.py',
-              'addons/system-backup/stage-u23.py','addons/system-backup/ui-update.zip','addons/system-backup/package-hashes.json','addons/direct-update/stage-u22.py','addons/direct-update/update-center-u22.py','addons/print-preview/guppyscreen-english','addons/english-console/source/english-console.js','addons/purge-position/purge-position.py','runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
+              'addons/sick-fish-brand/stage.py','addons/sick-fish-brand/guppyscreen','addons/sick-fish-brand/update-center.py','addons/system-backup/stage-u23.py','addons/system-backup/ui-update.zip','addons/system-backup/package-hashes.json','addons/direct-update/stage-u22.py','addons/direct-update/update-center-u22.py','addons/print-preview/guppyscreen-english','addons/english-console/source/english-console.js','addons/purge-position/purge-position.py','runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
               'payload/guppy/wifi_static.py','payload/guppy/wifi-check-idle.py',
               'payload/guppy/wifi-network-start.sh','payload/guppy/update-center-tool/update-center.py',
               'optional/K1Max-Macro-Pack-v1/config/70_wipe_purge.cfg'}
@@ -69,7 +70,7 @@ def walk(c):
 def native_check(raw):
     need(sys.version_info[:2]==(3,8),'Native controller requires Python 3.8')
     digest=sha(raw)
-    need(digest==STOCK,'Unsupported or previously patched controller: '+digest)
+    need(digest in (STOCK,JULY_STOCK),'Unsupported or previously patched controller: '+digest)
     code=marshal.loads(raw[16:])
     classes=[c for c in walk(code) if c.co_name=='BoxAction']
     need(len(classes)==1,'Unexpected BoxAction class')
@@ -180,6 +181,7 @@ except Exception:
             write(FLUIDD/f.name,f.read_bytes())
         runpy.run_path(str(PACKAGE/'addons/direct-update/stage-u22.py'))['fresh'](GUPPY,FLUIDD)
         runpy.run_path(str(PACKAGE/'addons/system-backup/stage-u23.py'))['stage'](GUPPY)
+        runpy.run_path(str(PACKAGE/'addons/sick-fish-brand/stage.py'))['stage'](GUPPY)
         index=FLUIDD/'index.html'
         body=index.read_bytes()
         snippet=(PACKAGE/'payload/fluidd/guppy-index-snippet.html').read_bytes()

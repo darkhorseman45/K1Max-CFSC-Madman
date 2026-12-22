@@ -12,7 +12,7 @@ function live(){return !!key&&lastFrame>0&&performance.now()-lastFrame<5000&&!do
 function render(){
   surface.classList.toggle('active',live());
   $('mode').textContent=live()?'Mouse control active':'Reconnecting automatically…';
-  status.textContent=note||(live()?'Live':key?'Waiting for Guppy…':'Enter access code');
+  status.textContent=note||(live()?'Live':key?'Waiting for Sick Fish Barracuda…':'Enter access code');
 }
 function reset(clear){
   gesture=null;busy=false;generation++;lastFrame=0;key='';note='';

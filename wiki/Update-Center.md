@@ -1,4 +1,4 @@
-# Update Center — direct Guppy installation (U22)
+# Update Center — direct Sick Fish Barracuda installation
 [Wiki Home](Home.md)
 
 ![Historical Update Center preview](../source/barracuda-u17/previews/37-update-center.png)
@@ -6,6 +6,8 @@
 The crazy brain opens **System > Update Center**. The RC5.2 release contains the
 owner-verified U22 updater. The historical illustration shows the old download
 label; the current Alliance button reads **Install update**.
+
+**RC5.4 stages U25 on fresh installs.** Existing exact U23/U24 users follow the [U25 local branding migration](Sick-Fish-Barracuda-U25.md); U25 is not the generic three-file online update. The [R5 USB installer](USB-Installation.md) is a separate native firmware flow, never performed by Update Center.
 
 ## Install a compatible Guppy update
 

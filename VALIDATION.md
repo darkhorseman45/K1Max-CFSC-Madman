@@ -35,3 +35,10 @@ See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component 
 - U23 panel installed and reported working. Owner then ran a second backup directly from the panel: history lists 0.6 GiB and zero warnings; encrypted Fluidd export reported ready. Owner reported the workflow worked perfectly.
 - The internal destination and physical restore have not been field-verified. The archive is not an atomic filesystem snapshot. No physical partition restore routine is included.
 - RC5.3 bundles the same tested U23 UI and helpers; fresh full RC5.3 installation is exercised by local staging/tests, not a fresh physical reinstallation. All RC5.2 print-related routines remain unchanged.
+
+## RC5.4 / U25 / USB R5 owner field verification — December 22, 2026
+
+- Owner verified the U25 local branding migration after correcting the update directory to root:root, mode 0700. Original deranged barracuda splash and new labels worked on his physical printer.
+- R5 native detection, validated image, update, and boot on the existing customized 2023 K1 Max with board CR4CU220812S12 passed. Exact media was automatically archived to a numbered .installed file. An older unrelated .old.img caused another prompt; after removing its .img extension and rebooting with the stick connected, the owner confirmed no update prompt and direct Sick Fish startup.
+- R5 USB suite: 12 offline tests passed, including seeded activation, exact-image comparison, preserved archives, delayed mount, and bounded absent-mount wait. U25 core staging and branding tests passed previously. The exact tested R5 binary kit is published unchanged; current wiki supersedes its development-era notes.
+- No clean-stock physical first boot, physical restore, or additional hardware compatibility has been established. This is a public release candidate, not a vendor firmware or guarantee. Existing settings and validated native routines are retained.

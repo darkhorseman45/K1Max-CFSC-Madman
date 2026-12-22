@@ -14,6 +14,8 @@
 | Returning to native operation | Disable owned runtime | Disable owned runtime; original image restoration is separate |
 | Owner evidence | Working | Working |
 
+**Third option — native USB R5:** [USB Installation](USB-Installation.md) for the exact July S12 firmware. Native update and permanent startup passed on the owner’s existing printer; a clean-stock first boot still needs field validation. No printer PuTTY is normally required for native USB installation once the PC image is prepared.
+
 Choose passive if you want to leave the system image untouched. Choose permanent if you want startup without a PC. The Windows/WSL permanent helper performs backup, preparation and staging; image deployment itself remains a separate verified recovery/offline step.
 
 ## Compatibility and backups

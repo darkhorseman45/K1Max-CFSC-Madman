@@ -1,12 +1,14 @@
-# Alliance Electronics Barracuda • User Wiki
+# Alliance Electronics Sick Fish Barracuda • User Wiki
 
 **Serious Engineering. Questionable Mascots.**
 
 ![Guppy U17 home](../source/barracuda-u17/previews/01-home.png)
 
-Welcome to the RC5.3 K1 Max + CFS-C manual. These are U17-derived interface guides for U23, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
+Welcome to the RC5.4 K1 Max + CFS-C manual. These are U17-derived interface guides for U25, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
+- [USB firmware-style installation — R5](USB-Installation.md) — build, native update, automatic startup and archive verification
+- [Sick Fish Barracuda U25 branding](Sick-Fish-Barracuda-U25.md) — exact existing-install migration and rollback
 - [Recommended hardware & upgrades](Recommended-Hardware.md) — owner-recommended parts and Amazon links
 - [Choose your installation mode](Installation-Modes.md)
 - [Passive root installation — Windows SSH launcher](Passive-Root-Installation.md)

@@ -1,4 +1,4 @@
-name: Build and verify RC5.3
+name: Build and verify RC5.4
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: 'Publish the verified RC5.3 prerelease'
+        description: 'Publish the verified RC5.4 prerelease'
         type: boolean
         default: false
 permissions:
@@ -29,16 +29,22 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 addons/camera-on-demand/test-camera.py
       - run: PYTHONDONTWRITEBYTECODE=1 python3 updates/direct-restart/build.py --out "$RUNNER_TEMP/u22-check"
       - run: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=addons/system-backup/backup-tool python3 -m unittest discover -s addons/system-backup/tests
-      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.3.zip"
-      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.3.zip > Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256
+      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.4.zip"
+      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.4.zip > Alliance-K1Max-CFSC-Release-RC5.4.zip.sha256
+      - run: python3 tools/assemble-usb-r5.py --out "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5.3
+          name: Alliance-K1Max-CFSC-Release-RC5.4
           if-no-files-found: error
           compression-level: 0
           path: |
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.3.zip
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.4.zip
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.4.zip.sha256
+            ${{ runner.temp }}/Alliance-Barracuda-USB-Installer-Development-R5.zip
+            ${{ runner.temp }}/Alliance-Barracuda-USB-Installer-Development-R5.zip.sha256
+            ${{ runner.temp }}/Alliance-Sick-Fish-Branding-U25.zip
+            ${{ runner.temp }}/Alliance-Sick-Fish-Branding-U25.zip.sha256
+            ${{ runner.temp }}/Alliance-USB-Installation-Guide.md
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
     needs: verify
@@ -48,10 +54,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5.3
-      - name: Publish verified RC5.3
+          name: Alliance-K1Max-CFSC-Release-RC5.4
+      - name: Publish verified RC5.4
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view RC5.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5.3 already published"; exit 0; fi
-          gh release create RC5.3 Alliance-K1Max-CFSC-Release-RC5.3.zip Alliance-K1Max-CFSC-Release-RC5.3.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Barracuda RC5.3" --notes "RC5.3: owner-verified U23 USB backup and Fluidd export; exact fresh staging and one-time U22 migration. RC5.2 print-related components unchanged. Physical restoration not tested. See DISCLAIMER.md, VALIDATION.md and wiki/Home.md. Not an automatic U-number update."
+          if gh release view RC5.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5.4 already published"; exit 0; fi
+          gh release create RC5.4 Alliance-K1Max-CFSC-Release-RC5.4.zip Alliance-K1Max-CFSC-Release-RC5.4.zip.sha256 Alliance-Barracuda-USB-Installer-Development-R5.zip Alliance-Barracuda-USB-Installer-Development-R5.zip.sha256 Alliance-Sick-Fish-Branding-U25.zip Alliance-Sick-Fish-Branding-U25.zip.sha256 Alliance-USB-Installation-Guide.md --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Sick Fish Barracuda RC5.4 — USB R5" --notes "Owner-verified U25 branding and R5 native USB installation, automatic archival and prompt-free reboot on the existing customized 2023 K1 Max S12 board with CFS-C. Exact R5 builder includes the complete stack; the separate RC5.4 software archive provides manual installation and panel documentation. Clean-stock automatic provisioning is offline-tested only. Follow wiki/USB-Installation.md; no vendor firmware image is distributed. Use at your own risk; see DISCLAIMER.md and VALIDATION.md. Not an automatic U-number firmware update."

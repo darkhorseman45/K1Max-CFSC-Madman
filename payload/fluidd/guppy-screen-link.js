@@ -3,16 +3,16 @@
  if(document.getElementById('guppy-screen-addon'))return;
  const mount=()=>{
   if(document.getElementById('guppy-screen-addon'))return;
-  const btn=document.createElement('button');btn.id='guppy-screen-addon';btn.type='button';btn.textContent='Guppy Screen';
+  const btn=document.createElement('button');btn.id='guppy-screen-addon';btn.type='button';btn.textContent='Sick Fish Barracuda';
   const dlg=document.createElement('dialog');dlg.id='guppy-screen-dialog';
   const bar=document.createElement('div');bar.className='guppy-screen-dialog-bar';
-  const title=document.createElement('strong');title.textContent='Printer touchscreen';
+  const title=document.createElement('strong');title.textContent='Sick Fish Barracuda';
   const close=document.createElement('button');close.type='button';close.textContent='Close';bar.append(title,close);
   const wrap=document.createElement('div');wrap.className='guppy-screen-frame';
   dlg.append(bar,wrap);document.body.append(btn,dlg);
   function shutdown(){wrap.replaceChildren();if(dlg.open)dlg.close();}
   close.addEventListener('click',shutdown);dlg.addEventListener('cancel',e=>{e.preventDefault();shutdown();});
-  btn.addEventListener('click',()=>{if(dlg.open)return;const frame=document.createElement('iframe');frame.title='Live Guppy Screen';frame.src='/guppy-screen/';wrap.replaceChildren(frame);dlg.showModal();});
+  btn.addEventListener('click',()=>{if(dlg.open)return;const frame=document.createElement('iframe');frame.title='Live Sick Fish Barracuda';frame.src='/guppy-screen/';wrap.replaceChildren(frame);dlg.showModal();});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
@@ -26,8 +26,8 @@
     if(!button){
       button=document.getElementById('guppy-screen-addon');
       if(!button)return;
-      button.setAttribute('aria-label','Guppy Screen');
-      button.title='Guppy Screen';
+      button.setAttribute('aria-label','Sick Fish Barracuda');
+      button.title='Sick Fish Barracuda';
     }
     const title=document.querySelector('.toolbar-title > .printer-title');
     if(title && title.querySelector('a')){

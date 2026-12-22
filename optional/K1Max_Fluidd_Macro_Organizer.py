@@ -320,6 +320,40 @@ def apply():
     report(get())
     print("Open or hard-refresh Fluidd. No Klipper restart required.")
 
+def seed_fresh():
+    """First-boot only: initialize a missing macro key, never overwrite it.
+
+    Default state is from the bundled official Fluidd 1.38.2 asset:
+    stored:[], categories:[], expanded:[0].
+    """
+    require_idle()
+    check_installed()
+    def absent():
+        r=request("/server/database/list")
+        ns=r.get("namespaces")
+        require(isinstance(ns,list) and all(isinstance(n,str) for n in ns),
+                "Unrecognized database list schema")
+        if "fluidd" not in ns:
+            return True
+        r=request("/server/database/item?namespace=fluidd")
+        require(r.get("namespace")=="fluidd" and isinstance(r.get("value"),dict),
+                "Unexpected Fluidd namespace schema")
+        return "macros" not in r["value"]
+    if not absent():
+        apply()
+        return
+    after,_,_,_=plan({"categories":[],"stored":[],"expanded":[0]})
+    require_idle()
+    require(absent(),"Macro settings appeared during installation; left unchanged")
+    # The new web server has not started yet. A lost response is checked once;
+    # we do not retry a POST that could have succeeded.
+    try:
+        request(ITEM,{"namespace":"fluidd","key":"macros","value":after})
+    except Exception:
+        require(get()==after,"Macro settings write not confirmed")
+    require(get()==after,"New macro categories did not read back")
+    print("PASS: new Fluidd macro settings initialized and verified")
+
 def rollback():
     require_idle()
     candidates=sorted(BACKUPS.glob("macro-categories-*.json"))
@@ -386,12 +420,13 @@ def self_test():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("self-test","check","apply","status","rollback"))
+    parser.add_argument("action",choices=("self-test","check","apply","status","rollback","seed-fresh"))
     arg=parser.parse_args().action
     try:
         if arg=="self-test":self_test()
         elif arg=="check":check()
         elif arg=="apply":apply()
+        elif arg=="seed-fresh":seed_fresh()
         elif arg=="status":report(get())
         elif arg=="rollback":rollback()
     except Exception as e:

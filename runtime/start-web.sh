@@ -9,14 +9,9 @@ import socket,sys
 with socket.create_connection(('127.0.0.1',int(sys.argv[1])),1): pass
 PY
 }
-if ! port_open 7126; then
-    nohup /usr/bin/python3 -u "$F/webcam_bridge.py" </dev/null >>"$B/webcam-bridge.log" 2>&1 &
-    echo "$!" > "$B/bridge.pid"
-fi
-# Do not take the native camera device away from Creality.
-if ! port_open 8080; then
-    echo 'Native camera port 8080 not ready; review camera instructions in manual.'
-fi
+# Existing listeners are left intact. On-demand server does not open the
+# camera until a viewer connects. The shared starter waits for its listener.
+sh "$F/start-fluidd-bridge.sh" start || echo 'Optional camera/bridge listener not ready; native API fallback remains available.' >&2
 if port_open 4408; then
     if [ ! -s "$B/nginx.pid" ] || ! kill -0 "$(cat "$B/nginx.pid")" 2>/dev/null; then
         echo 'Another service owns port 4408; left unchanged.' >&2; exit 1

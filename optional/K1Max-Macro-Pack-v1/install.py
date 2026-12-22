@@ -147,7 +147,8 @@ def check_machine(c):
     native=NATIVE_DRIVER
     need(native.is_file() and sha(native.read_bytes()) in (
          '4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5',
-         '0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e'),
+         '0fce976b60c61ae943b8bb98374c248e2c30abbe1532d884ef67664f3bfea42e',
+         'e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200'),
          'Native CFS-C driver differs from the audited fingerprint; no changes')
     data=native.read_bytes()
     missing=sorted(x for x in NATIVE if x.encode() not in data)

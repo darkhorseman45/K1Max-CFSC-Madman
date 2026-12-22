@@ -15,11 +15,16 @@ fi
 if [ -s "$B/nginx.pid" ]; then
     nginx -s quit -c "$F/nginx/nginx.conf" || true
 fi
-if [ -s "$B/bridge.pid" ]; then
-    PID=$(cat "$B/bridge.pid")
-    case "$PID" in ''|*[!0-9]*) exit 1;; esac
-    if tr '\000' '\n' < "/proc/$PID/cmdline" 2>/dev/null | grep -Fxq "$F/webcam_bridge.py"; then
-        kill -TERM "$PID" || true
+stop_owned() {
+    if [ -s "$1" ]; then
+        PID=$(cat "$1")
+        case "$PID" in ''|*[!0-9]*) return 1;; esac
+        if tr '\000' '\n' < "/proc/$PID/cmdline" 2>/dev/null | grep -Fxq "$2"; then
+            kill -TERM "$PID" || true
+        fi
     fi
-fi
+}
+stop_owned "$B/bridge.pid" "$F/webcam_bridge.py"
+stop_owned "$F/webcam_bridge.py.pid" "$F/webcam_bridge.py"
+stop_owned "$F/camera-server-v2.py.pid" "$F/camera-server-v2.py"
 echo 'No local settings or calibration results deleted. Optional macro pack requires its own rollback.'
