@@ -1,0 +1,29 @@
+name: Publish direct Guppy update test
+on:
+  push:
+    branches: [direct-ui-update-test]
+    paths:
+      - 'updates/direct-ui/**'
+      - '.github/workflows/direct-ui-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-publish:
+    if: github.ref == 'refs/heads/direct-ui-update-test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 updates/direct-ui/build.py --out "$RUNNER_TEMP/direct"
+      - name: Publish two exact-baseline releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view U19-bootstrap --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release view U20 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "Test release already exists; refusing replacement"; exit 1; fi
+          gh release create U19-bootstrap "$RUNNER_TEMP/direct/install-u19.py" "$RUNNER_TEMP/direct/U19-from-U17.zip" "$RUNNER_TEMP/direct/U19-from-U18.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "U19 — direct Guppy installation bootstrap" --notes-file updates/direct-ui/U19-notes.md
+          gh release create U20 "$RUNNER_TEMP/direct/K1Max-Guppy-Barracuda-U20.zip" "$RUNNER_TEMP/direct/madman-update.json" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "U20 — direct Guppy install trial (exact U19 only)" --notes-file updates/direct-ui/U20-notes.md
