@@ -1,0 +1,29 @@
+name: Publish direct Guppy restart correction
+on:
+  push:
+    branches: [direct-ui-update-test]
+    paths:
+      - 'updates/direct-restart/**'
+      - '.github/workflows/direct-restart.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-publish:
+    if: github.ref == 'refs/heads/direct-ui-update-test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 updates/direct-restart/build.py --out "$RUNNER_TEMP/direct"
+      - name: Publish exact restart trial assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view U21-bootstrap --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release view U22 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "Test release exists; refusing replacement"; exit 1; fi
+          gh release create U21-bootstrap "$RUNNER_TEMP/direct/install-u21.py" "$RUNNER_TEMP/direct/update-center-u21.py" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "U21 — release inherited touchscreen descriptors" --notes-file updates/direct-restart/U21-notes.md
+          gh release create U22 "$RUNNER_TEMP/direct/K1Max-Guppy-Barracuda-U22.zip" "$RUNNER_TEMP/direct/madman-update.json" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "U22 — direct Guppy restart trial (exact U21)" --notes-file updates/direct-restart/U22-notes.md
