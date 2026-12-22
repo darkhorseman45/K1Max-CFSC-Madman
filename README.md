@@ -11,6 +11,7 @@ A single, checksum-verified distribution of the Guppy U17 touchscreen, native CF
 **USE AT YOUR OWN RISK.** Alliance Electronics is not responsible for bricked, destroyed, mutilated or damaged hardware or lost data, to the extent permitted by applicable law. Read the [full disclaimer](DISCLAIMER.md) and [validation record](VALIDATION.md).
 
 - [Quick start](QUICK-START.md) — installation and initial setup
+- [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) — owner-recommended parts and Amazon links
 - [User wiki](wiki/Home.md) — instructions for each panel, troubleshooting and recovery
 - [Choose your installation mode](wiki/Installation-Modes.md)
 - [Passive root installation](wiki/Passive-Root-Installation.md) — includes the Windows SSH launcher

@@ -7,6 +7,7 @@
 Welcome to the RC5 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
+- [Recommended hardware & upgrades](Recommended-Hardware.md) — owner-recommended parts and Amazon links
 - [Choose your installation mode](Installation-Modes.md)
 - [Passive root installation — Windows SSH launcher](Passive-Root-Installation.md)
 - [Permanent root installation — automatic boot and Windows/WSL builder](Permanent-Root-Installation.md)

@@ -19,6 +19,8 @@ Native double cut is independent of this action. No firmware restart required.
 
 ## Fresh installation (RC5 release candidate)
 
+See [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) for the owner's optional CFS-C hardware list and Amazon links. Verify fitment for your own machine; the upgrades are not mandatory software prerequisites.
+
 Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-Root-Installation.md) or [Permanent root](wiki/Permanent-Root-Installation.md). Both include their respective Windows tools. The following abbreviated steps use passive mode; the permanent guide has its own full command sequence.
 
 1. **Back up first.** Copy printer configuration, calibration, offsets, user
