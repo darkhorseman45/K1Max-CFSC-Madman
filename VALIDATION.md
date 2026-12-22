@@ -16,3 +16,15 @@ See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component 
 - Initially the native purge park was X0 Y50 and the carriage reached the extreme left near the frame during startup; the owner observed bent/curled filament. His saved purge profile starts X15 Y5.
 - Owner manually changed START_PRINT to G1 X15 Y5 Z30 F6000 and box.cfg extrude_pos_x/y to 15/5, restarted, and reported proper positioning, successful DXC loading, printing and normal color changes.
 - The packaged helper automates that exact coordinate-only edit using the individual printer saved profile. Offline tests cover the owner edit, custom values, preservation, idempotence, and invalid inputs. The helper itself has not been executed on a physical printer. Other unrelated pause motions and all prior validation limitations remain distinct.
+
+## RC5.2 owner field verification — December 22, 2026
+- U19 installed by one-time bootstrap; U20 downloaded and installed via Guppy,
+  but inherited touchscreen descriptors prevented Guppy from reopening its input.
+  The old output file became a self-copy loop. The owner recovered exact U20.
+- U21 corrected descriptor inheritance and log separation, without touching
+  printer functionality. The owner then reported the direct U21→U22 installation
+  worked perfectly, including automatic display/mirror reconnection.
+- The full RC5.2 package stages the exact same U22 worker and binary, and fixes
+  the private-store ownership at fresh installation. The fresh combined installer
+  and offline exact-baseline migration are host-verified, not independently
+  fresh-installed on additional physical printers.

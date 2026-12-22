@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fresh, fingerprinted installation. Stages files; activation is separate."""
-import argparse, dis, grp, hashlib, json, marshal, os, pathlib, shutil, stat, subprocess, sys, tempfile, types, zipfile
+import argparse, dis, grp, hashlib, json, marshal, os, pathlib, runpy, shutil, stat, subprocess, sys, tempfile, types, zipfile
 from urllib.request import urlopen
 P=pathlib.Path
 PACKAGE=P(__file__).resolve().parent
@@ -56,7 +56,7 @@ def verify_package():
     required={'install-release.py','payload/guppy/guppyscreen','payload/guppy/binary.sha256',
               'payload/guppy/mirror.css','payload/fluidd/guppy-screen-link.css',
               'payload/backend/cfsc_calibration.py','payload/backend/cfsc_tip_lab.py',
-              'addons/purge-position/purge-position.py','runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
+              'addons/direct-update/stage-u22.py','addons/direct-update/update-center-u22.py','addons/print-preview/guppyscreen-english','addons/english-console/source/english-console.js','addons/purge-position/purge-position.py','runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
               'payload/guppy/wifi_static.py','payload/guppy/wifi-check-idle.py',
               'payload/guppy/wifi-network-start.sh','payload/guppy/update-center-tool/update-center.py',
               'optional/K1Max-Macro-Pack-v1/config/70_wipe_purge.cfg'}
@@ -178,6 +178,7 @@ except Exception:
         for f in (PACKAGE/'payload/fluidd').iterdir():
             if f.name=='guppy-index-snippet.html': continue
             write(FLUIDD/f.name,f.read_bytes())
+        runpy.run_path(str(PACKAGE/'addons/direct-update/stage-u22.py'))['fresh'](GUPPY,FLUIDD)
         index=FLUIDD/'index.html'
         body=index.read_bytes()
         snippet=(PACKAGE/'payload/fluidd/guppy-index-snippet.html').read_bytes()

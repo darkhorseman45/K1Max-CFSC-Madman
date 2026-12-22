@@ -25,7 +25,11 @@ class Tests(unittest.TestCase):
             raw=fake_header+marshal.dumps(code)
             with patch.multiple(m,DATA=data,BASE=data/'release',GUPPY=data/'guppy',CAL=data/'cal',FLUIDD=data/'fluidd',ACTIVE=native,CFG=cfg), patch.object(m,'check',return_value=(raw,code,6,entries)), patch.object(m.grp,'getgrnam',return_value=SimpleNamespace(gr_gid=0)), patch.object(m.os,'chown'):
                 m.install(SimpleNamespace(firmware='1.0.0.27',mode='passive',remote=True,fluidd=archive))
-                self.assertEqual(m.file_sha(m.GUPPY/'guppyscreen'),m.file_sha(ROOT/'upgrade/guppyscreen'))
+                self.assertEqual(m.file_sha(m.GUPPY/'guppyscreen'),'edaccc265403d4630057ccad1321172ff46f90786fbc6852dae62268563bc077')
+                self.assertEqual(m.file_sha(m.GUPPY/'update-center-tool/update-center.py'),'de133dfa22bd7b404dae76a96d63927b2a7cfb62a926cf6c4f9ca7cc6583aa4b')
+                self.assertEqual((m.GUPPY/'update-center-tool/update-center').stat().st_mode & 0o777,0o700)
+                for js in (m.GUPPY/'update-center-tool/patches/guppy-screen-link.js',m.FLUIDD/'guppy-screen-link.js'):
+                    self.assertIn(b'BEGIN ALLIANCE_CFS_ENGLISH_V1',js.read_bytes())
                 self.assertEqual((m.CAL/'cfsc_tip_lab.py').read_bytes(),(ROOT/'payload/backend/cfsc_tip_lab.py').read_bytes())
                 self.assertTrue((m.GUPPY/'remote.enabled').is_file())
                 self.assertFalse((m.GUPPY/'wifi-network.enabled').exists())

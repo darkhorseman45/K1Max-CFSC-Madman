@@ -14,7 +14,7 @@ The printer grants root access through its native firmware. The Alliance softwar
 2. Back up printer configuration, calibration, Z offset, tip profiles, G-code and existing custom scripts. A factory reset is recommended for a **new clean installation** to eliminate conflicting old mods; it is not needed on a working customized installation. A reset does not necessarily undo a modified system image.
 3. Verify stock CFS-C load/unload and all four slots. Finish printing and native preloading before installation.
 4. On Windows have SSH (OpenSSH Client), PuTTY or an equivalent terminal, and WinSCP/SFTP available. Confirm the printer's LAN address and SSH identity.
-5. Download and extract the RC5 archive from the repository's release assets when available. Obtain official Fluidd v1.38.2 separately from [upstream](https://github.com/fluidd-core/fluidd/releases/tag/v1.38.2), or use [Get-Fluidd.ps1](../windows/Get-Fluidd.ps1). Upload its ZIP as `/usr/data/fluidd-v1.38.2.zip` and the extracted release directory to `/usr/data/Alliance-K1Max-CFSC-Release-RC5`. At least 220 MiB free after upload is required.
+5. Download and extract the RC5.2 archive from the repository's release assets when available. Obtain official Fluidd v1.38.2 separately from [upstream](https://github.com/fluidd-core/fluidd/releases/tag/v1.38.2), or use [Get-Fluidd.ps1](../windows/Get-Fluidd.ps1). Upload its ZIP as `/usr/data/fluidd-v1.38.2.zip` and the extracted release directory to `/usr/data/Alliance-K1Max-CFSC-Release-RC5`. At least 220 MiB free after upload is required.
 
 ## One-time installation on a clean rooted printer
 
@@ -33,7 +33,7 @@ sh install.sh install --firmware 1.0.0.27 --mode passive --remote
 sh install.sh activate
 ```
 
-`--remote` enables authenticated browser control; omit it from both check and install if unwanted. The installer preserves the native firmware and stages the reviewed display, native loader, calibration/Tip Lab, and Fluidd integration. Activation may restart Klipper once. If a clean-install check reports an existing installation, use the [incremental upgrade guidance](Installation-Modes.md#existing-u14u16-and-u17) instead of overwriting it.
+`--remote` enables authenticated browser control; omit it from both check and install if unwanted. The installer preserves the native firmware and stages the U22 English-preview display with direct updates, native loader, calibration/Tip Lab, and Fluidd integration. Activation may restart Klipper once. If a clean-install check reports an existing installation, use the [incremental upgrade guidance](Installation-Modes.md#existing-u14u16-and-u17) instead of overwriting it.
 
 ## Included Windows startup program
 
@@ -74,3 +74,6 @@ sh /usr/data/K1Max-CFSC-Release/disable-and-restore.sh
 ```
 
 Remove custom slicer macro calls before separately restoring/disabling those macros. This disables the owned startup markers and restores the native controller mount/display without deleting the saved calibration. A passive install does not require a firmware-image rollback.
+
+
+**RC5.2:** Both startup modes include U22 direct touchscreen updates on a fresh install. Existing exact U22 users do not reinstall. See [Update Center](Update-Center.md) for legacy migration and direct update instructions.

@@ -1,7 +1,15 @@
-# Alliance Electronics RC5.1 — QUICK START
+# Alliance Electronics RC5.2 — QUICK START
 
-## Existing RC5 / U17: purge-position hotfix only
-Do not reinstall. Extract the RC5.1 ZIP (folder name remains Alliance-K1Max-CFSC-Release-RC5), transfer to /usr/data, finish any print, and verify/save your own Prime / Purge profile. Use the [purge-position helper](addons/purge-position/README.md) to preview the X/Y change, align its two native config locations and then restart Klipper while idle. Existing corrected systems are a no-op. The normal GUI-only updater does not edit printer configuration.
+## Existing RC5: direct update migration
+Already on exact U22? **Do not reinstall**. The physical U22 install is the same GUI build as the fresh package. Otherwise, for exact U17–U21 English-preview builds, extract RC5.2, transfer its RC5-named folder to /usr/data, finish any print, then:
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
+    sh install.sh updater-enable
+
+Afterward use **System > Update Center > Check updates > Install update**; Guppy restarts itself. For older variants, see the [Update Center wiki](wiki/Update-Center.md). Do not install optional U17 display add-ons over U22.
+
+## Existing RC5 / U17: retained purge-position hotfix
+Do not reinstall. Extract the RC5.2 ZIP (folder name remains Alliance-K1Max-CFSC-Release-RC5), transfer to /usr/data, finish any print, and verify/save your own Prime / Purge profile. Use the [purge-position helper](addons/purge-position/README.md) to preview the X/Y change, align its two native config locations and then restart Klipper while idle. Existing corrected systems are a no-op. The normal GUI-only updater does not edit printer configuration.
 
     cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
     sh install.sh purge-position-check
@@ -26,7 +34,7 @@ idle via sh install.sh upgrade-restore. A mixed activation is a diagnostic
 stop; do not delete its backup or blindly rerun. The existing user's
 Native double cut is independent of this action. No firmware restart required.
 
-## Fresh installation (RC5 release candidate)
+## Fresh installation (RC5.2 release candidate)
 
 See [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) for the owner's optional CFS-C hardware list and Amazon links. Verify fitment for your own machine; the upgrades are not mandatory software prerequisites.
 
@@ -67,7 +75,7 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
     sh install.sh install --firmware 1.0.0.27 --mode passive --remote
     sh install.sh activate
 
-   This stages the U17 display, native loader, calibration and Tip Lab v3,
+   This stages the U22 English-preview display and direct update helper, native loader, calibration and Tip Lab v3,
    helper files and official Fluidd integration; then starts them. The native
    Klipper service may restart once to bind our reviewed loader. No heater,
    axis, cutter or filament move is initiated by installation. Passive mode
@@ -138,7 +146,7 @@ or perform blind firmware writes.
 
 See [Installation Modes](wiki/Installation-Modes.md), [Update Center](wiki/Update-Center.md), and [Cutter V6](docs/CUTTER-GUARD.md). RC5 includes the final header button and on-demand camera as separate, exact-baseline legacy upgrades. On a fresh system the packaged on-demand daemon is provided but native camera ownership is preserved; the installer does not seize /dev/video0.
 
-**Optional English diagnostics:** After RC5 is installed and the printer is idle,
+**Legacy U17 English diagnostics only:** Fresh RC5.2 includes these; on a legacy RC5 install while idle,
 see [English CFS-C Console](addons/english-console/README.md). This optional
 add-on is identical for passive and permanent root; no firmware changes are
 required.
@@ -149,7 +157,7 @@ required.
 
 For legacy calibration installs only, `addons/post-feed/README.md` documents the exact-baseline 4 mm migration (requires your own stock native copy if currently on 6 mm); then `python3 addons/double-cut/Alliance-CFSC-Double-Cut.py install` installs the second cut when the reviewed legacy loader is present. Skip if already installed. Fresh RC5 includes these source changes; do not stack old guards. Restart Klipper once while idle after a backend change.
 
-For optional English translation, install the English addon before installing the display preview. Then run `sh addons/print-preview/install-preview.sh install` while idle and use `status` to verify. Both standard and English binaries retain the existing U17 version. See the component README.
+For legacy U17 only, install the English addon before installing the display preview. Fresh RC5.2 already includes both. Then run `sh addons/print-preview/install-preview.sh install` while idle and use `status` to verify. Both standard and English binaries retain the existing U17 version. See the component README. Follow the U22 migration afterward.
 
 Automatic power-loss recovery V2: on an established permanent-root installation with reviewed firmware, run `python3 addons/power-loss/Alliance-PLR-Automatic-V2.py install` and restart Klipper while idle. See the recovery wiki for the physical assumptions. Passive startup does not apply PLR unless its bind hook is run at each connection; native recovery otherwise remains unchanged.
 

@@ -30,4 +30,4 @@ Filament > Dryer Monitor is a **read-only** view of native CFS box temperature a
 ![Dryer](../source/barracuda-u17/previews/35-dryer.png)
 
 ## Update Center
-The crazy brain opens the update panel. See [Update Center](Update-Center.md).
+The crazy brain opens the update panel. U22 supports Check updates → Install update → confirmation and automatic Guppy/mirror reconnection. See [Update Center](Update-Center.md).

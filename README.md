@@ -1,15 +1,16 @@
 # Alliance Electronics • Barracuda
 **Serious Engineering. Questionable Mascots.**
 
-## K1 Max + CFS-C public release candidate 5.1 (RC5.1)
+## K1 Max + CFS-C public release candidate 5.2 (RC5.2)
 <img src="docs/assets/alliance-home.png" width="800" alt="Alliance Electronics Barracuda home screen showing mascot artwork and categorized sidebar">
 
-A single, checksum-verified distribution of the Guppy U17 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
+A single, checksum-verified distribution of the Guppy U22 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
 
 **Tested and verified by the owner on his own 2023 Creality K1 Max S11 with CFS-C and DXC.** All final print tests completed without Klipper errors following the memory adjustment; a cutter issue remains the exception, addressed by the included native double-cut change. This public release candidate is not vendor firmware or a guarantee for other machines. Do not install or update during a print.
 
 **USE AT YOUR OWN RISK.** Alliance Electronics is not responsible for bricked, destroyed, mutilated or damaged hardware or lost data, to the extent permitted by applicable law. Read the [full disclaimer](DISCLAIMER.md) and [validation record](VALIDATION.md).
 
+- [RC5.2 direct touchscreen installation](wiki/Update-Center.md) — physically validated U22
 - [RC5.1 purge-position correction](addons/purge-position/README.md) — verified startup/material-change position fix
 - [Quick start](QUICK-START.md) — installation and initial setup
 - [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) — owner-recommended parts and Amazon links
@@ -22,16 +23,19 @@ A single, checksum-verified distribution of the Guppy U17 touchscreen, native CF
 - [Memory fix and native double cut](wiki/Memory-and-Cutter.md)
 - [Validation status](VALIDATION.md)
 
+## RC5.2 direct update — December 22, 2026
+The owner confirmed U22 installed directly from Guppy and its display/mirror restarted and reconnected successfully. Fresh RC5.2 installs include the exact U22 English-preview binary, checked worker, and root-owned private update directory. Existing exact U22 users need no reinstall or config change. Other reviewed English-preview baselines can use the one-time local updater migration. See [Update Center](wiki/Update-Center.md).
+
 ## RC5.1 positioning update — December 22, 2026
 The owner confirmed successful startup, DXC loading and multicolor changes after aligning the native startup and CFS purge park with the saved prime-line start (X15 Y5 on his printer). Existing RC5/U17 users need only the new config helper, not a reinstall. The helper reads your own saved profile; it never changes cutter, feed, retract, homing, Z or display settings. Use it explicitly after previewing your saved purge geometry. See [instructions](addons/purge-position/README.md).
 
 ## Installation in brief
 **A working customized printer does not require a factory reset.** Keep your existing validated startup configuration, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
-1. Extract the RC5.1 archive (the extracted folder retains the RC5 name for compatibility) on your PC; transfer the directory to /usr/data.
+1. Extract the RC5.2 archive (the extracted folder retains the RC5 name for compatibility) on your PC; transfer the directory to /usr/data.
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
-3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. U17 owners already have the same screen binary. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
+3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. This is a legacy upgrade path; follow the English-preview migration in the Update Center wiki afterward. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
 4. RC5 fresh installs include the reviewed native 4 mm precautionary stage-7 override, single pre-feed endpoint check and double cut. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
-5. For compatible future UI releases, `sh install.sh update-check` and `sh install.sh update` check GitHub and automatically verify, back up and install the three reviewed GUI files. The panel's Download update remains a verified staging action; Fluidd's Update button already handles the web transaction. No downloaded installer is blindly executed. No background firmware update.
+5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. The U22 worker verifies, backs up, installs and restarts Guppy/mirror directly. CLI check/install/rollback are available for recovery. No background firmware update.
 
 ## Feature map
 - Home: live temperatures, graphs, print/file status, homing, extrusion, light, fan/actions.
@@ -50,14 +54,14 @@ This project is independent of Creality. Upstream GuppyScreen license is include
 [Report reproducible issues](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues) with firmware, extruder type, slot, sanitized log excerpt, software version and relevant sensor readback.
 
 ### Source checkout and reproducible archive
-The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.1 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.1.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.1 workflow builds the full archive and checksum as a downloadable prerelease.
+The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.2 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.2.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.2 workflow builds the full archive and checksum as a downloadable prerelease.
 
-### English CFS-C console (optional U17 add-on)
+### English CFS-C console (included in RC5.2)
 
 [English console installation and rollback](addons/english-console/README.md)
 translates known native Chinese diagnostics in Guppy and Fluidd without changing
 the CFS-C driver, cutter behavior, macros, or underlying error codes. Install
-after RC5, while idle. Both root installation modes are supported.
+after legacy RC5/U17 only. Fresh RC5.2 includes the reviewed translation and preview; do not stack the U17 add-on on U22. Both root installation modes are supported.
 
 ### RC5 additions
 - [Permanent memory fix and double cut](wiki/Memory-and-Cutter.md)

@@ -135,3 +135,16 @@ The native second-cut branch is enabled in the exact reviewed unload code after 
 
 ## RC5.1 — native purge-position alignment
 The saved Guppy Prime / Purge tuple uses index 0 for start X and index 2 for start Y. The operator-invoked helper patches only the reviewed native START_PRINT G1 X/Y Z30 F6000 line and [box] extrude_pos_x/y, preserves file ownership/mode and original backup files, and does not issue G-code or restart Klipper. It refuses ambiguous config layouts and does not change the GUI or CFS backend. The installer does not apply a universal location to a fresh unit. [Component guide](addons/purge-position/README.md).
+
+## RC5.2 — owner-verified direct Guppy updates
+Fresh staging reconstructs the exact tested U22 binary from the English preview
+by three fixed verified strings, verifies the U22 worker, adds the reviewed
+English web translation to both matching scripts, and creates the private root
+store mode 0700. Historical U17 upgrade assets are retained without mutation.
+U21 closes inherited file descriptors before locking and separates its log from
+trial-console.log. The U22 version-only install was physically validated by the
+owner. The UI action restricts writes to three specific Guppy files, uses the
+existing idle check and stop/start wrappers, verifies exact hashes and stores
+an atomic journal and backup. No printer config, backend, cutter, feed, boot
+hook, camera or Wi-Fi changes are part of the direct updater. See
+[Update Center](wiki/Update-Center.md).

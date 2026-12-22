@@ -1,7 +1,7 @@
 # English CFS-C Console
 [Wiki Home](Home.md)
 
-The optional U17 English add-on translates known native Creality CFS-C diagnostic
+The U17 English add-on (included in RC5.2 U22) translates known native Creality CFS-C diagnostic
 messages in the Guppy console, Guppy mirror, and Fluidd. Native commands, sensor
 values, safety behavior, and error codes are unchanged. Raw firmware logs remain
 in their original language.
@@ -9,7 +9,7 @@ in their original language.
 - [Installation, verification, and restoration](../addons/english-console/README.md)
 - [Translation dictionary](../addons/english-console/source/translations.json)
 
-After installing RC5 in either passive or permanent root mode, go to
+For legacy U17 only (not U22), after installing RC5 in either passive or permanent root mode, go to
 `addons/english-console` in the extracted release on the printer, and run:
 
 ```sh

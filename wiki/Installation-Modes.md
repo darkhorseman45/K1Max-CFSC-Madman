@@ -27,3 +27,6 @@ Run `sh install.sh upgrade-check`, then `sh install.sh upgrade`, then `sh instal
 ## Release validation
 
 Owner verification of both startup modes is separate from RC5 multicolor reliability and component testing. See [validation](../VALIDATION.md) for the current field-test record.
+
+
+**RC5.2:** Both startup modes include U22 direct touchscreen updates on a fresh install. Existing exact U22 users do not reinstall. See [Update Center](Update-Center.md) for legacy migration and direct update instructions.

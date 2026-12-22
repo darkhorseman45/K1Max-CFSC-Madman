@@ -8,3 +8,13 @@ The owner reports final print testing on his 2023 K1 Max S11 completed without K
 
 RC5.1 local host verification, December 22, 2026.
 50 main unittest cases passed, including 6 new purge-position tests; 20 historical cutter tests and 12 boot-hook tests passed. Tip Lab and on-demand camera mocked tests passed. Shell syntax verified. The owner reports proper startup positioning, DXC filament loading, printing and multicolor changes after the manual X15 Y5 edit. Packaged helper verified offline, not independently run on hardware.
+
+RC5.2 host verification, December 22, 2026.
+50 main unittest cases passed, including the fresh-stage exact U22 binary and
+helper, private 0700 store, and matching English Fluidd patch templates.
+20 historical cutter and 12 boot-hook tests, Tip Lab, and camera tests passed.
+The U22 build additionally checks real inherited descriptor closure and the
+separate output log in a subprocess, and mocks display restart for transaction
+and rollback testing. The owner confirmed U21 to U22 direct installation and
+display/mirror restart on the K1 Max S11. Fresh combined package and the offline
+migration remain separate from the physical update test.

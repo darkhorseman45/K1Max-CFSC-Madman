@@ -100,3 +100,6 @@ sh /usr/data/K1Max-CFSC-Release/disable-and-restore.sh
 ```
 
 This disables Alliance's owned startup markers and restores the controller mount/display; the boot hook checks those markers on subsequent boots. It does not rewrite the SquashFS or delete saved calibration. To remove the boot hook from the system image itself, use the verified recovery procedure with your original matching backup, not an image from another printer. Remove custom slicer macro calls before separately restoring/disabling macro files.
+
+
+**RC5.2:** Both startup modes include U22 direct touchscreen updates on a fresh install. Existing exact U22 users do not reinstall. See [Update Center](Update-Center.md) for legacy migration and direct update instructions.
