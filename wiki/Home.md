@@ -4,7 +4,7 @@
 
 ![Guppy U17 home](../source/barracuda-u17/previews/01-home.png)
 
-Welcome to the RC5 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
+Welcome to the RC5.1 K1 Max + CFS-C manual. These are U17 interface guides, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
 - [Recommended hardware & upgrades](Recommended-Hardware.md) — owner-recommended parts and Amazon links
@@ -15,7 +15,7 @@ Welcome to the RC5 K1 Max + CFS-C manual. These are U17 interface guides, not st
 - [Filament, spools, colors and cutter](Filament.md)
 - [Path Calibration and Tip Forming Lab](Calibration-and-Tip-Lab.md)
 - [Tune, Z offset, mesh and motion](Tune.md)
-- [Wipe & Purge](Wipe-Purge.md)
+- [Wipe & Purge](Wipe-Purge.md) — includes RC5.1 native purge-position alignment
 - [System, Wi-Fi, touch/mouse, macros and console](System.md)
 - [Update Center and release process](Update-Center.md)
 - [Fluidd, Orca, camera and print recovery](Fluidd-and-Recovery.md)

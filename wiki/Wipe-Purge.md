@@ -25,3 +25,6 @@ G92 E0
 ```
 
 Choose wipe/purge order appropriate to your verified installation. Remove the old hard-coded custom wipe and prime lines so they don't run twice. Preserve native CFS logic and mesh. See [U8 technical notes](../docs/Barracuda-U8-historical.txt).
+
+## RC5.1: align the native startup and CFS purge parking
+The owner found that native startup/filament loading parked at X0 Y50, near the left frame. Moving both native X/Y settings to his saved prime-line start X15 Y5 corrected startup and color changes on his K1 Max S11/DXC. For your own verified saved coordinates use [the purge-position helper](../addons/purge-position/README.md) once while idle. It changes only START_PRINT X/Y and box.cfg extrude_pos_x/y, retaining Z30/F6000. No automatic profile-edit or boot-time changes. Native CFS uses the same park during material changes, so confirm it is clear throughout your print.

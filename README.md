@@ -1,7 +1,7 @@
 # Alliance Electronics • Barracuda
 **Serious Engineering. Questionable Mascots.**
 
-## K1 Max + CFS-C public release candidate 5 (RC5)
+## K1 Max + CFS-C public release candidate 5.1 (RC5.1)
 <img src="docs/assets/alliance-home.png" width="800" alt="Alliance Electronics Barracuda home screen showing mascot artwork and categorized sidebar">
 
 A single, checksum-verified distribution of the Guppy U17 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
@@ -10,6 +10,7 @@ A single, checksum-verified distribution of the Guppy U17 touchscreen, native CF
 
 **USE AT YOUR OWN RISK.** Alliance Electronics is not responsible for bricked, destroyed, mutilated or damaged hardware or lost data, to the extent permitted by applicable law. Read the [full disclaimer](DISCLAIMER.md) and [validation record](VALIDATION.md).
 
+- [RC5.1 purge-position correction](addons/purge-position/README.md) — verified startup/material-change position fix
 - [Quick start](QUICK-START.md) — installation and initial setup
 - [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) — owner-recommended parts and Amazon links
 - [User wiki](wiki/Home.md) — instructions for each panel, troubleshooting and recovery
@@ -21,9 +22,12 @@ A single, checksum-verified distribution of the Guppy U17 touchscreen, native CF
 - [Memory fix and native double cut](wiki/Memory-and-Cutter.md)
 - [Validation status](VALIDATION.md)
 
+## RC5.1 positioning update — December 22, 2026
+The owner confirmed successful startup, DXC loading and multicolor changes after aligning the native startup and CFS purge park with the saved prime-line start (X15 Y5 on his printer). Existing RC5/U17 users need only the new config helper, not a reinstall. The helper reads your own saved profile; it never changes cutter, feed, retract, homing, Z or display settings. Use it explicitly after previewing your saved purge geometry. See [instructions](addons/purge-position/README.md).
+
 ## Installation in brief
 **A working customized printer does not require a factory reset.** Keep your existing validated startup configuration, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
-1. Extract the RC5 archive on your PC; transfer the directory to /usr/data.
+1. Extract the RC5.1 archive (the extracted folder retains the RC5 name for compatibility) on your PC; transfer the directory to /usr/data.
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
 3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. U17 owners already have the same screen binary. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
 4. RC5 fresh installs include the reviewed native 4 mm precautionary stage-7 override, single pre-feed endpoint check and double cut. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
@@ -46,7 +50,7 @@ This project is independent of Creality. Upstream GuppyScreen license is include
 [Report reproducible issues](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues) with firmware, extruder type, slot, sanitized log excerpt, software version and relevant sensor readback.
 
 ### Source checkout and reproducible archive
-The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5 workflow builds the full archive and checksum as a downloadable prerelease.
+The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.1 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.1.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.1 workflow builds the full archive and checksum as a downloadable prerelease.
 
 ### English CFS-C console (optional U17 add-on)
 

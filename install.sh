@@ -2,10 +2,12 @@
 # One entry point for existing and fresh installations.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-[ "$#" -gt 0 ] || { echo 'Read QUICK-START.md; use audit, check, install, activate, extras, wifi-enable, upgrade-check, upgrade, upgrade-status, upgrade-restore, companions, cutter-status, update-check, update, update-restore.'; exit 2; }
+[ "$#" -gt 0 ] || { echo 'Read QUICK-START.md; use audit, check, install, activate, extras, wifi-enable, upgrade-check, upgrade, upgrade-status, upgrade-restore, companions, cutter-status, purge-position-check, purge-position, update-check, update, update-restore.'; exit 2; }
 G=/usr/data/GuppyScreen-CFS-C-FB1-Boot
 B=/usr/data/K1Max-CFSC-Release
 case "$1" in
+ purge-position-check) exec python3 -B "$HERE/addons/purge-position/purge-position.py" check;;
+ purge-position) exec python3 -B "$HERE/addons/purge-position/purge-position.py" install;;
  memory-install) exec sh "$HERE/runtime/memory-tune.sh" install;;
  memory-status) exec sh "$HERE/runtime/memory-tune.sh" status;;
  memory-restore) exec sh "$HERE/runtime/memory-tune.sh" restore;;

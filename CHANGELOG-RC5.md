@@ -6,3 +6,8 @@
 - U17 print preview and optional English console, retaining the percentage bar and a layer-height visual approximation.
 - Automatic PLR V2 for exact native hashes (separate optional install); normal Recover Print selection; physical bed-position assumption remains.
 - Complete panel-by-panel documentation, passive and permanent root programs, on-demand camera and verified update tooling. Field evidence and risk disclaimer updated.
+
+## RC5.1 — December 22, 2026
+- Align native startup and CFS-C material-change parking with the user-confirmed saved prime-line start. Owner verified X15 Y5 at startup and on multicolor changes; keep Z30/F6000.
+- Add an explicit, reversible configuration helper and docs/test suite. No change to the U17 binaries, native cutter/feed/retraction settings, saved offsets, or rooting modes.
+- Publish a new RC5.1 ZIP and checksum; retain the original RC5 release.

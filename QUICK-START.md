@@ -1,4 +1,13 @@
-# Alliance Electronics RC5 — QUICK START
+# Alliance Electronics RC5.1 — QUICK START
+
+## Existing RC5 / U17: purge-position hotfix only
+Do not reinstall. Extract the RC5.1 ZIP (folder name remains Alliance-K1Max-CFSC-Release-RC5), transfer to /usr/data, finish any print, and verify/save your own Prime / Purge profile. Use the [purge-position helper](addons/purge-position/README.md) to preview the X/Y change, align its two native config locations and then restart Klipper while idle. Existing corrected systems are a no-op. The normal GUI-only updater does not edit printer configuration.
+
+    cd /usr/data/Alliance-K1Max-CFSC-Release-RC5
+    sh install.sh purge-position-check
+    sh install.sh purge-position
+
+If the helper reports a change, run RESTART in Fluidd once while idle. Confirm the parking position and native tool changes under supervision.
 
 ## Already running U14, U15 or U16? Upgrade only.
 Finish the print and any CFS checks, save/discard tip edits and finish the Z test.
@@ -104,6 +113,10 @@ Choose one complete, owner-verified startup method: [Passive root](wiki/Passive-
     own geometry, wipe count/speed and purge length. Add start-G-code macro
     calls ONLY after verification with the installed wiper. Never assume
     somebody else's coordinates represent your rubber or safe travel.
+    After saving and verifying the prime-line start, use the RC5.1 purge-position
+    check/install commands above if that point is suitable for native CFS purge
+    parking on every tool change; restart while idle. This is not an automatic
+    change whenever a profile is edited.
 12. Start with a supervised first-layer test and short multicolor test.
     Stop on grinding, sensor disagreement, or a cutter error. Verify
     persistence after restart. No unattended jam or fault testing.

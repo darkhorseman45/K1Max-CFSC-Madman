@@ -11,3 +11,8 @@
 This is a public release candidate based on the owner's working installation. It is not a universal firmware and it has not been independently fresh-installed on multiple printers. The new combined installer and permanent memory hook receive local/offline verification, not an additional hardware test. Do not assume any model label or firmware version alone establishes compatibility. Cutter fit, retraction, profiles and Z remain specific to each machine.
 
 See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component test logs. Historic RC4 documents and cutter experiments are not current installation recommendations.
+
+## RC5.1 owner field verification — December 22, 2026
+- Initially the native purge park was X0 Y50 and the carriage reached the extreme left near the frame during startup; the owner observed bent/curled filament. His saved purge profile starts X15 Y5.
+- Owner manually changed START_PRINT to G1 X15 Y5 Z30 F6000 and box.cfg extrude_pos_x/y to 15/5, restarted, and reported proper positioning, successful DXC loading, printing and normal color changes.
+- The packaged helper automates that exact coordinate-only edit using the individual printer saved profile. Offline tests cover the owner edit, custom values, preservation, idempotence, and invalid inputs. The helper itself has not been executed on a physical printer. Other unrelated pause motions and all prior validation limitations remain distinct.

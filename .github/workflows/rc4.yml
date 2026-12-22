@@ -1,4 +1,4 @@
-name: Build and verify RC5
+name: Build and verify RC5.1
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: 'Publish the verified RC5 prerelease'
+        description: 'Publish the verified RC5.1 prerelease'
         type: boolean
         default: false
 permissions:
@@ -27,16 +27,16 @@ jobs:
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s addons/cutter-v6 -p 'test_*.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s windows/permanent-boot-hook -p 'test_*.py'
       - run: PYTHONDONTWRITEBYTECODE=1 python3 addons/camera-on-demand/test-camera.py
-      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.zip"
-      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.zip > Alliance-K1Max-CFSC-Release-RC5.zip.sha256
+      - run: python3 tools/build-release.py --out "$RUNNER_TEMP/Alliance-K1Max-CFSC-Release-RC5.1.zip"
+      - run: cd "$RUNNER_TEMP" && sha256sum Alliance-K1Max-CFSC-Release-RC5.1.zip > Alliance-K1Max-CFSC-Release-RC5.1.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5
+          name: Alliance-K1Max-CFSC-Release-RC5.1
           if-no-files-found: error
           compression-level: 0
           path: |
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.zip
-            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.zip.sha256
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.1.zip
+            ${{ runner.temp }}/Alliance-K1Max-CFSC-Release-RC5.1.zip.sha256
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
     needs: verify
@@ -46,10 +46,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Alliance-K1Max-CFSC-Release-RC5
-      - name: Publish verified RC5
+          name: Alliance-K1Max-CFSC-Release-RC5.1
+      - name: Publish verified RC5.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view RC5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5 already published"; exit 0; fi
-          gh release create RC5 Alliance-K1Max-CFSC-Release-RC5.zip Alliance-K1Max-CFSC-Release-RC5.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Barracuda RC5" --notes "Owner field-tested 2023 K1 Max S11. See DISCLAIMER.md, VALIDATION.md and wiki/Home.md. Print tests passed after memory fix; cutter exception documented. Not a stable automatic U-number update."
+          if gh release view RC5.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "RC5.1 already published"; exit 0; fi
+          gh release create RC5.1 Alliance-K1Max-CFSC-Release-RC5.1.zip Alliance-K1Max-CFSC-Release-RC5.1.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Alliance Electronics Barracuda RC5.1" --notes "RC5.1: owner confirmed startup and multicolor changes after aligning the native park with the saved prime-line start. Config-only helper; no cutter/feed or U17 change. See DISCLAIMER.md, VALIDATION.md and wiki/Home.md. Not an automatic U-number update."

@@ -56,7 +56,7 @@ def verify_package():
     required={'install-release.py','payload/guppy/guppyscreen','payload/guppy/binary.sha256',
               'payload/guppy/mirror.css','payload/fluidd/guppy-screen-link.css',
               'payload/backend/cfsc_calibration.py','payload/backend/cfsc_tip_lab.py',
-              'runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
+              'addons/purge-position/purge-position.py','runtime/memory-tune.sh','runtime/control.py','runtime/nginx.conf','runtime/start-passive.sh','runtime/auto-update.py',
               'payload/guppy/wifi_static.py','payload/guppy/wifi-check-idle.py',
               'payload/guppy/wifi-network-start.sh','payload/guppy/update-center-tool/update-center.py',
               'optional/K1Max-Macro-Pack-v1/config/70_wipe_purge.cfg'}

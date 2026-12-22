@@ -34,3 +34,6 @@ BOX_GET_BUFFER_STATE ADDR=1
 ```
 
 Report the exact version, extruder, firmware, material, slot, last successful operation, guard state and a sanitized excerpt. Remove passwords, keys, serials, SSIDs, IPs and user names before posting. Include the relevant [validation](../VALIDATION.md) and [cutter field finding](../docs/CUTTER-BLADE-FINDING.md).
+
+## Startup or filament-load carriage parks against the left frame
+Inspect the native START_PRINT parking move and box.cfg extrude_pos_x/y. If both still use X0 Y50, verify a clear saved prime-line start and follow [RC5.1 purge-position alignment](../addons/purge-position/README.md). This addresses the two identified coordinates, not every possible pause/parking motion or filament failure. Do not alter axis limits or cutter/feed distances to fix a parking position.
