@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "product": "K1Max-CFS-C-Madman",
+  "kind": "incremental",
+  "base_version": "U25",
+  "release": "U26",
+  "asset": "K1Max-Guppy-Barracuda-U26.zip",
+  "sha256": "bc46a4889980ce4da89f9cfb541632bf1e0455777491e198f335d65e4ff161a9"
+}
