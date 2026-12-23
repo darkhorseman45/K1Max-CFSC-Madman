@@ -28,8 +28,8 @@ A single, checksum-verified distribution of the Sick Fish Barracuda U25 touchscr
 
 **Old hardware never dies. The Madman just modifies it. STOCK SUCKS!**
 
-- [Download RC5.4 and the exact R5 USB kit](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4).
-- [Complete USB installation instructions](wiki/USB-Installation.md): compatible July S12 CFS-C only; prepare on a PC, then use the native touchscreen. No vendor base image is included.
+- **[Download the ready-to-install R5 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** (214 MiB) · [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256) · [Full RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/latest). No PC builder required.
+- [Complete USB installation instructions](wiki/USB-Installation.md): compatible July S12 CFS-C only; copy the verified ready-made image to a FAT32 USB stick, then use the native touchscreen. The optional builder remains available.
 - [U25 branding-only migration](wiki/Sick-Fish-Barracuda-U25.md) for an existing reviewed U23/U24 installation; no firmware flash required.
 - The owner verified R5 native update, automatic image archival, automatic Sick Fish startup, startup artwork, and no repeat prompt after removing an unrelated old .img. Fresh-stock automatic provisioning has offline tests but still requires physical clean-stock validation.
 - Retains all earlier panels, encrypted System Backup, Update Center, native CFS-C, print configuration, calibration, and passive/permanent startup choices. The July stock stage-7 feed remains native 2 mm until the owner calibrates it. No owner's Z offset or purge profile is imposed.
@@ -50,7 +50,7 @@ The owner confirmed successful startup, DXC loading and multicolor changes after
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
 3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. This is a legacy upgrade path; follow the English-preview migration in the Update Center wiki afterward. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
 4. Fresh installs include a single pre-feed endpoint check and double cut; the July stock USB-compatible baseline retains its native 2 mm stage-7 setting until calibrated. Legacy 4 mm override instructions apply only to the reviewed earlier profiles. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
-5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. The U25 worker verifies, backs up, installs and restarts Guppy/mirror directly. CLI check/install/rollback are available for recovery. No background firmware update.
+5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. The U25 worker verifies, backs up, installs and restarts Guppy/mirror directly. CLI check/install/rollback are available for recovery. No background firmware update. RC5.4 is the latest full installer, not a U-number incremental release; existing touchscreen Update Center versions may not recognize this latest tag. Use the USB/manual installation guide for RC5.4.
 
 ## Feature map
 - Home: live temperatures, graphs, print/file status, homing, extrusion, light, fan/actions.
@@ -64,12 +64,12 @@ The owner confirmed successful startup, DXC loading and multicolor changes after
 ## Repository layout
 `payload/` ready runtime assets; `runtime/` boot/update control; `addons/` optional exact-baseline components; `optional/` macros and auxiliary tooling; `source/` upstream source archive, custom source overlays and artwork; `profiles/` slicer examples; `tests/` offline tests; `wiki/` panel-by-panel manual; `windows/` passive launcher and image preparation; `.github/workflows/` release build/verification.
 
-This project is independent of Creality. Upstream GuppyScreen license is included with its corresponding source and custom overlays. Other upstream programs retain their own licenses; obtain the vendor and upstream components from their authorized sources. No proprietary Creality firmware image, private root credentials, local network profile, or owner calibration data should be published.
+This project is independent of Creality. Upstream GuppyScreen license is included with its corresponding source and custom overlays. Other upstream programs retain their own licenses; obtain the vendor and upstream components from their authorized sources. The separately published R5 USB image includes the reviewed Creality base with the owner's stated redistribution permission. Private root credentials, local network profiles and owner calibration data must not be published.
 
 [Report reproducible issues](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues) with firmware, extruder type, slot, sanitized log excerpt, software version and relevant sensor readback.
 
 ### Source checkout and reproducible archive
-The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.3 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.4.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.4 workflow builds the full archive and checksum as a downloadable prerelease.
+The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.3 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.4.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.4 workflow builds the full archive and checksum as a downloadable release candidate. The published RC5.4 release also contains the owner-tested USB image and checksum.
 
 ### English CFS-C console (included in RC5.2)
 

@@ -7,7 +7,8 @@
 Welcome to the RC5.4 K1 Max + CFS-C manual. These are U17-derived interface guides for U25, not stock Creality instructions. The illustrations are host-rendered previews with simulated data, not photographs of a live printer.
 
 ## Getting started
-- [USB firmware-style installation — R5](USB-Installation.md) — build, native update, automatic startup and archive verification
+- **[Download ready-to-install RC5.4 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [Checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256). No build required.
+- [USB firmware-style installation — R5](USB-Installation.md) — download the ready-made image, native update, automatic startup and archive verification
 - [Sick Fish Barracuda U25 branding](Sick-Fish-Barracuda-U25.md) — exact existing-install migration and rollback
 - [Recommended hardware & upgrades](Recommended-Hardware.md) — owner-recommended parts and Amazon links
 - [Choose your installation mode](Installation-Modes.md)

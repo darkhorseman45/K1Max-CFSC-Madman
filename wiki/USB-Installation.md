@@ -16,10 +16,23 @@ Automatic fresh-stock provisioning has passed offline staging and simulated acti
 - On an idle printer with no pending update, verify your board and exact firmware through the documented native information or, if needed, read-only root SSH: `get_sn_mac.sh board` and `cat /etc/version`. Root access is already supported by this firmware.
 - Make a backup of printer configuration, profiles, macros, networking and recovery data, and keep a known compatible vendor recovery image available offline. The [System Backup panel](System-Backup.md) can help on existing installations; its live archive is not a raw full-disk snapshot and physical restore has not been verified. Do not proceed without a recovery plan.
 - Verify the printer is idle and cool, with no paused or recoverable print and no active CFS operations. Clear loaded filament using normal printer controls before a fresh setup. Use reliable power. Never interrupt an active firmware update.
-- The R5 kit contains the tested Alliance release payload and upstream Fluidd **v1.38.2** binary distribution; upstream source: <https://github.com/fluidd-core/fluidd/tree/v1.38.2>. GuppyScreen source and custom overlays are included in the software release. The proprietary Creality base image is **not** included. Obtain it from an authorized Creality source.
+- The R5 kit contains the tested Alliance release payload and upstream Fluidd **v1.38.2** binary distribution; upstream source: <https://github.com/fluidd-core/fluidd/tree/v1.38.2>. GuppyScreen source and custom overlays are included in the software release. The optional R5 builder kit does not contain the proprietary Creality base image; obtain that separately from an authorized Creality source if building. The ready-to-install R5 image on the release page includes the reviewed base with the owner's stated redistribution permission.
 - Read the [disclaimer](../DISCLAIMER.md). Use at your own risk; Alliance Electronics accepts no responsibility for bricked, destroyed, mutilated or damaged equipment or data loss, to the extent allowed by law.
 
-## 2. Download and prepare on the PC (one time)
+## 2. Option A — download the tested image (recommended, no build)
+
+1. [Download **CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img**](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img) (224,121,960 bytes) and its [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256).
+2. Verify the download on Windows PowerShell using `Get-FileHash -Algorithm SHA256 .\CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img` from the download folder, or on Linux using `sha256sum CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img`. The exact expected SHA-256 is:
+
+```text
+98b9f7eb10b41b2be90338ade1876ac40a6cdb1e51ab82036d3bad75e7f99d17
+```
+
+3. Copy this file, without renaming it, to the root of a FAT32 USB drive with no other files ending in .img. Verify the hash of the copy as well. Proceed to sections 3–5; skip Option B and all builder-specific commands. WSL, Python and PuTTY are not required for normal USB installation.
+
+**Update Center note:** RC5.4 is the latest full USB/manual release rather than a U-number incremental update. Current U-series touchscreen checkers may not recognize the RC5.4 tag when checking GitHub's latest release.
+
+## 2B. Option B — build the image on a PC (optional)
 
 Download **Alliance-Barracuda-USB-Installer-Development-R5.zip** from the [RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4). Its SHA-256 is:
 
@@ -62,13 +75,13 @@ The output is a `.candidate` file, not an automatically approved firmware update
 
 Use a known-good FAT32 USB stick, e.g. 32 GB. Keep backups elsewhere. Do not format a stick containing your only backup. **Only one firmware filename ending in .img may be present in its root.** Rename all older firmware images to an extension that is not .img (e.g. `.old.disabled`), or move them out of the root. `.old.img` is still an image and can trigger another update.
 
-Copy the checked candidate to the USB root with the native name:
+Copy the ready-made image (Option A) or the checked candidate (Option B) to the USB root with the native name:
 
 ```text
 CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img
 ```
 
-Example of copying to a Windows download folder before moving it to the USB stick:
+For Option B only, example of copying to a Windows download folder before moving it to the USB stick:
 
 ```bash
 mkdir -p "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB"
@@ -76,7 +89,7 @@ cp "$HOME/Alliance-USB-RC53-build-r5/Alliance-Sick-Fish-Barracuda-U25-S12-R5.can
 sha256sum "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB/"*.img
 ```
 
-Verify the hash on the actual USB copy matches the candidate manifest. For a developer/maintenance test, the native read-only validation can also be run in root SSH after copying the file to /usr/data:
+Verify the hash on the actual USB copy matches the published checksum (Option A) or candidate manifest (Option B). For a developer/maintenance test, the native read-only validation can also be run in root SSH after copying the file to /usr/data:
 
 ```sh
 F=/usr/data/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img
