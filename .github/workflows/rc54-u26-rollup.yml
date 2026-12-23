@@ -27,10 +27,11 @@ jobs:
       - name: Roll up exact U26 and compare complete native image
         run: |
           sudo python3 tools/rollup-rc54-u26.py --old "$RUNNER_TEMP/baseline" --out "$RUNNER_TEMP/rollup" --worker addons/sick-fish-brand/update-center.py --docs "$GITHUB_WORKSPACE"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/rollup"
           cp wiki/USB-Installation.md "$RUNNER_TEMP/rollup/Alliance-USB-Installation-Guide.md"
           cd "$RUNNER_TEMP/rollup"
           sha256sum -c *.sha256
-          test "$(sha256sum Alliance-Barracuda-USB-Installer-Development-R5.zip | cut -d' ' -f1)" = 42ed3503213c90bcbb7884aae6dade8f6533f1640ff83b0e4c89b679a80b1e4b
+          test "$(sha256sum Alliance-Barracuda-USB-Installer-Development-R5.zip | cut -d' ' -f1)" = b8099dd8429e63c622a69eb561b0ce66aa309b5f60e8ad831cc5fc07b41906da
       - uses: actions/upload-artifact@v4
         with:
           name: RC5.4-U26-verified-installers

@@ -5,7 +5,7 @@ import ota
 import boot_inventory as bi
 P=pathlib.Path
 HERE=P(__file__).resolve().parent
-RELEASE='a6b41c0218dc37af736166aa0d3dfbdd04ea8f63b0c5c115bf70abf0320e1a13'
+RELEASE='3db3097b26320e8bf1e83cc06da06b2314568cf9df123fbf621f2bf95231dda5'
 FLUIDD='fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d'
 NATIVE='e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200'
 HOOK=P('apps/etc/init.d/S51user')

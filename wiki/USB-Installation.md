@@ -37,7 +37,7 @@ Use the SHA-256 from the [current image checksum file](https://github.com/darkho
 Download **Alliance-Barracuda-USB-Installer-Development-R5.zip** from the [RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4). Its SHA-256 is:
 
 ```text
-42ed3503213c90bcbb7884aae6dade8f6533f1640ff83b0e4c89b679a80b1e4b
+b8099dd8429e63c622a69eb561b0ce66aa309b5f60e8ad831cc5fc07b41906da
 ```
 
 The label "Development" is retained for compatibility. This refreshed R5 builder kit embeds U26; the original July native controls, completion script, and Fluidd archive are unchanged.
@@ -65,7 +65,7 @@ The builder must use a new output directory on the Linux filesystem, not a Windo
 The manifest must show the exact input SHA above, six partition records, the original RTOS and kernel hashes unchanged, the new paired rootfs records within the 300 MiB partition limit, and these payload hashes:
 
 ```text
-release.zip  a6b41c0218dc37af736166aa0d3dfbdd04ea8f63b0c5c115bf70abf0320e1a13
+release.zip  3db3097b26320e8bf1e83cc06da06b2314568cf9df123fbf621f2bf95231dda5
 fluidd.zip   fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d
 ```
 

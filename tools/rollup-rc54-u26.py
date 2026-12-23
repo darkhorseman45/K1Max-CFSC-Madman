@@ -68,6 +68,9 @@ def patch_release(src,dst,worker,docs=None):
     need(h(files[ROOT+W])==OLD,'Expected exact U25 worker')
     need(h(worker)==NEW,'Wrong U26 worker')
     changes={ROOT+W:worker, ROOT+B:files[ROOT+B].replace(OLD.encode(),NEW.encode()).replace(b'U25',b'U26'),ROOT+S:files[ROOT+S].replace(b'U25',b'U26')}
+    # Keep the staging regression test pinned to the exact installed worker.
+    test=ROOT+'tests/test_staging.py'
+    if test in files:changes[test]=replace_once(files[test],OLD.encode(),NEW.encode())
     # Keep the complete distribution's original July/legacy distinctions.
     for rel in ('README.md','QUICK-START.md','wiki/Update-Center.md','wiki/USB-Installation.md','VALIDATION.md'):
         if ROOT+rel not in files:continue
@@ -77,10 +80,6 @@ def patch_release(src,dst,worker,docs=None):
             raw=raw.replace(b'current fresh installer includes U25',b'current fresh installer includes U26').replace(b'installed U25 if the fresh install',b'installed U26 if the fresh install').replace(b'The U25 worker verifies',b'The U26 worker verifies')
             raw=raw.split(b'\n',1)[0]+b'\n\n'+NOTE.encode()+b'\n'+raw.split(b'\n',1)[1]
         changes[ROOT+rel]=raw
-    if docs:
-        for rel in ('usb-installer/build.py','usb-installer/first-boot.py','usb-installer/README.md'):
-            if ROOT+rel in files and (docs/rel).is_file():
-                changes[ROOT+rel]=(docs/rel).read_bytes()
     manifest=[]
     for line in files[ROOT+'SHA256SUMS'].decode().splitlines():
         digest,rel=line.split('  ',1)

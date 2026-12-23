@@ -26,7 +26,7 @@ class Tests(unittest.TestCase):
             with patch.multiple(m,DATA=data,BASE=data/'release',GUPPY=data/'guppy',CAL=data/'cal',FLUIDD=data/'fluidd',ACTIVE=native,CFG=cfg), patch.object(m,'check',return_value=(raw,code,6,entries)), patch.object(m.grp,'getgrnam',return_value=SimpleNamespace(gr_gid=0)), patch.object(m.os,'chown'):
                 m.install(SimpleNamespace(firmware='1.0.0.27',mode='permanent',remote=True,fluidd=archive))
                 self.assertEqual(m.file_sha(m.GUPPY/'guppyscreen'),'0fa3d03690163df1acce38f26f78809c9ba1b45cc543b02a1a8e3715b0d9c8fc')
-                self.assertEqual(m.file_sha(m.GUPPY/'update-center-tool/update-center.py'),'5435d6ae8aa762d5f987398d99600941e85d9f3c7806cfeec773126a563d89e1')
+                self.assertEqual(m.file_sha(m.GUPPY/'update-center-tool/update-center.py'),'4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9')
                 self.assertEqual((m.GUPPY/'backup-tool/backup-ui.py').read_bytes(),(ROOT/'addons/system-backup/backup-tool/backup-ui.py').read_bytes())
                 self.assertEqual((m.GUPPY/'backup-tool').stat().st_mode & 0o777,0o700)
                 self.assertEqual((m.GUPPY/'update-center-tool/update-center').stat().st_mode & 0o777,0o700)
