@@ -5,7 +5,7 @@ import ota
 import boot_inventory as bi
 P=pathlib.Path
 HERE=P(__file__).resolve().parent
-RELEASE='bf5b83a20a9cd47c10223c558d00c7557e62f8988d0d75d7d9409f703a5d12bc'
+RELEASE='a6b41c0218dc37af736166aa0d3dfbdd04ea8f63b0c5c115bf70abf0320e1a13'
 FLUIDD='fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d'
 NATIVE='e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200'
 HOOK=P('apps/etc/init.d/S51user')
@@ -48,7 +48,7 @@ def build(src,release,fluidd,outdir):
     outdir.mkdir(mode=0o700)
     stock=outdir/'stock-rootfs.squashfs'
     rebuilt=outdir/'rebuilt-rootfs.squashfs'
-    candidate=outdir/'Alliance-Sick-Fish-Barracuda-U25-S12-R5.candidate'
+    candidate=outdir/'Alliance-Sick-Fish-Barracuda-U26-S12-R5.candidate'
     ota.extract_stock(src,stock)
     bi.superblock(stock)
     with tempfile.TemporaryDirectory(prefix='verify-',dir=outdir) as td:
@@ -85,7 +85,7 @@ def build(src,release,fluidd,outdir):
         need(ota.sha_file(readback/'alliance-usb/release.zip')==RELEASE and ota.sha_file(readback/'alliance-usb/fluidd.zip')==FLUIDD,'Embedded archive hash mismatch')
         run(['sh','-n',readback/HOOK])
         result=ota.pack_candidate(src,rebuilt,candidate,ota.ALLIANCE_VERSION)
-        manifest={'original':original,'candidate':result,'distribution':'Alliance Electronics Sick Fish Barracuda U25 R5','stock_base_version':ota.VERSION,'native_gui_sha256':NATIVE_GUI,'native_driver_sha256':NATIVE,'release_sha256':RELEASE,'fluidd_sha256':FLUIDD,'rootfs_size':rebuilt.stat().st_size,'free_in_partition':ota.CAP-rebuilt.stat().st_size,'status':'OFFLINE-CANDIDATE-ONLY: native acceptance and boot not verified'}
+        manifest={'original':original,'candidate':result,'distribution':'Alliance Electronics Sick Fish Barracuda U26 R5','stock_base_version':ota.VERSION,'native_gui_sha256':NATIVE_GUI,'native_driver_sha256':NATIVE,'release_sha256':RELEASE,'fluidd_sha256':FLUIDD,'rootfs_size':rebuilt.stat().st_size,'free_in_partition':ota.CAP-rebuilt.stat().st_size,'status':'OFFLINE-CANDIDATE-ONLY: native acceptance and boot not verified'}
         (outdir/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     if os.environ.get('SUDO_UID'):
         uid=int(os.environ['SUDO_UID']); gid=int(os.environ['SUDO_GID'])

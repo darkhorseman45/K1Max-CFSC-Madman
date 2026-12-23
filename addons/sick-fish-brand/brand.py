@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Existing U23/U24 -> U25 rebrand. Only exact UI baseline; native code untouched."""
+"""Existing U23/U24 -> U26 rebrand. Only exact UI baseline; native code untouched."""
 import os, sys, stat, json, hashlib, shutil, tempfile, zipfile, fcntl, subprocess
 from pathlib import Path
 from importlib.machinery import SourceFileLoader
@@ -12,7 +12,7 @@ OLD={'guppyscreen':'575feee20d20004b04bb3ad5fff80c3c795a56ffeddd2534a5a2df63864d
      'worker':'129db52e705113b480afa077dc297ec530db2e249f73e78bf5efc98668709c02',
      } # checksum file verified against the actual binary below
 U24={'guppyscreen':'7088c50a329deaaa46219f5d95d1d9fb9a3c84c4e32aac943f8fcc07fce07b28','worker':'15f6c4c888eb3f17ccd8b68b3e0310a69d866324e4ad511123979b81b50dd9bd'}
-NEW={'guppyscreen':'0fa3d03690163df1acce38f26f78809c9ba1b45cc543b02a1a8e3715b0d9c8fc','worker':'5435d6ae8aa762d5f987398d99600941e85d9f3c7806cfeec773126a563d89e1'}
+NEW={'guppyscreen':'0fa3d03690163df1acce38f26f78809c9ba1b45cc543b02a1a8e3715b0d9c8fc','worker':'4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9'}
 ASSETS={'guppyscreen':HERE/'guppyscreen','worker':HERE/'update-center.py'}
 WEB={'header':F/'guppy-screen-link.js','header_template':G/'update-center-tool/patches/guppy-screen-link.js',
      'mirror_html':G/'mirror.html','mirror_js':G/'mirror.js','mirror_server':G/'guppy_mirror.py'}
@@ -85,9 +85,9 @@ def main():
     action=sys.argv[1]
     if action!='restore':
         new=inspect_ui()
-        need(all(sha(regular(ASSETS[n]))==NEW[n] for n in ASSETS),'U25 asset checksum mismatch')
+        need(all(sha(regular(ASSETS[n]))==NEW[n] for n in ASSETS),'U26 asset checksum mismatch')
     if action=='check':
-        print('PASS: exact U25' if new else 'PASS: reviewed U23/U24; branding migration ready');return
+        print('PASS: exact U26' if new else 'PASS: reviewed U23/U24; branding migration ready');return
     w=SourceFileLoader('active_brand_worker',str(UI['worker'])).load_module()
     w.secure_dir(w.RUN);w.secure_dir(w.STORE)
     with (w.RUN/'worker.lock').open('a') as lock:
@@ -96,7 +96,7 @@ def main():
             rec=json.loads(regular(BASE/'state.json').read_text());need(set(rec['files'])==set(PATHS),'Unexpected journal layout')
             restore(w,rec);print('PASS: previous branding restored.');return
         if new and all(transform(n,p.read_bytes())==p.read_bytes() for n,p in WEB.items()):
-            print('PASS: U25 already branded');return
+            print('PASS: U26 already branded');return
         need(not BASE.exists() and not BASE.is_symlink(),'Previous branding transaction exists; review before retry')
         BASE.mkdir(mode=0o700);(BASE/'old').mkdir(mode=0o700);(BASE/'new').mkdir(mode=0o700)
         rows={}
@@ -105,7 +105,7 @@ def main():
             shutil.copyfile(p,old)
             if n in ASSETS:
                 shutil.copyfile(ASSETS[n],dest)
-                need(sha(dest)==NEW[n],'U25 hash mismatch')
+                need(sha(dest)==NEW[n],'U26 hash mismatch')
             elif n=='checksum':dest.write_text(NEW['guppyscreen']+'  guppyscreen\n')
             else:dest.write_bytes(transform(n,old.read_bytes()))
             for q in (old,dest):
@@ -125,7 +125,7 @@ def main():
             try:restore(w,rec)
             except Exception as e:print('Rollback deferred:',e,file=sys.stderr)
             raise
-    print('PASS: Sick Fish Barracuda U25. Refresh Fluidd/Orca; no Klipper, CFS, heater or hardware configuration changes.')
+    print('PASS: Sick Fish Barracuda U26. Refresh Fluidd/Orca; no Klipper, CFS, heater or hardware configuration changes.')
 if __name__=='__main__':
     try:main()
     except Exception as e:sys.exit('STOP: '+str(e))

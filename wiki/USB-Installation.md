@@ -1,4 +1,4 @@
-# USB firmware-style installation — Sick Fish Barracuda U25 / R5
+# USB firmware-style installation — Sick Fish Barracuda U26 / R5
 
 [Wiki Home](Home.md) · [Release downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4) · [Passive root](Passive-Root-Installation.md) · [Permanent root](Permanent-Root-Installation.md)
 
@@ -6,9 +6,11 @@
 
 ## What has been tested
 
+The refreshed RC5.4 R5 USB installer includes U26 from first boot. The owner tested U26 directly on his K1 Max on December 23, 2026. The refreshed USB image is a narrowly scoped offline rebuild of the tested R5 image; a fresh-stock physical installation remains unverified. No updater bootstrap is needed after a successful fresh installation.
+
 On December 22, 2026, the owner verified R5 on his already-customized 2023 K1 Max with CFS-C (controller board ID CR4CU220812S12). The native touchscreen detected the image, accepted the update and rebooted. The automatic completion script renamed the exact installed image to `.installed`; after removing an unrelated old file whose name still ended in `.img`, a subsequent reboot with the USB inserted had **no repeat update prompt** and launched Sick Fish Barracuda automatically. The U25 splash and existing-install migration were also verified physically.
 
-Automatic fresh-stock provisioning has passed offline staging and simulated activation tests, **not a clean-stock physical installation**. The exact R5 kit is a public field-tested release candidate, not certified Creality firmware. Existing validated printers do not need a factory reset or new firmware merely to install U25. No claim that all board revisions, firmware builds, modified extruders or power-loss recovery cases are validated.
+Automatic fresh-stock provisioning has passed offline staging and simulated activation tests, **not a clean-stock physical installation**. The exact R5 kit is a public field-tested release candidate, not certified Creality firmware. Existing validated printers do not need a factory reset or new firmware merely to install U26. No claim that all board revisions, firmware builds, modified extruders or power-loss recovery cases are validated.
 
 ## 1. Read before starting
 
@@ -21,26 +23,24 @@ Automatic fresh-stock provisioning has passed offline staging and simulated acti
 
 ## 2. Option A — download the tested image (recommended, no build)
 
-1. [Download **CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img**](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img) (224,121,960 bytes) and its [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256).
+1. [Download **CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img**](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img) (U26 refresh) and its [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256).
 2. Verify the download on Windows PowerShell using `Get-FileHash -Algorithm SHA256 .\CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img` from the download folder, or on Linux using `sha256sum CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img`. The exact expected SHA-256 is:
 
-```text
-98b9f7eb10b41b2be90338ade1876ac40a6cdb1e51ab82036d3bad75e7f99d17
-```
+Use the SHA-256 from the [current image checksum file](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256). The original U25 R5 image hash is historical and no longer applies.
 
 3. Copy this file, without renaming it, to the root of a FAT32 USB drive with no other files ending in .img. Verify the hash of the copy as well. Proceed to sections 3–5; skip Option B and all builder-specific commands. WSL, Python and PuTTY are not required for normal USB installation.
 
-**Update Center note:** RC5.4 is the latest full USB/manual release rather than a U-number incremental update. Current U-series touchscreen checkers may not recognize the RC5.4 tag when checking GitHub's latest release.
+**Update Center note:** RC5.4 is the latest full USB/manual release rather than a U-number incremental update. The U26 touchscreen updater recognizes RC5.4 while checking for compatible incremental U-series updates. No bootstrap is required for fresh RC5.4 U26 installs.
 
 ## 2B. Option B — build the image on a PC (optional)
 
 Download **Alliance-Barracuda-USB-Installer-Development-R5.zip** from the [RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4). Its SHA-256 is:
 
 ```text
-6b29482cd9962099554bb0d57367b57711744fcaf41b5929ebc3254c292781de
+42ed3503213c90bcbb7884aae6dade8f6533f1640ff83b0e4c89b679a80b1e4b
 ```
 
-The label "Development" is retained so the hardware-tested archive is delivered byte-for-byte, not changed after testing. The internal development notes predate the successful R5 field test; this guide and VALIDATION.md record the newer result.
+The label "Development" is retained for compatibility. This refreshed R5 builder kit embeds U26; the original July native controls, completion script, and Fluidd archive are unchanged.
 
 You need Windows with Ubuntu WSL (or a Linux PC), Python 3, squashfs-tools, at least 3 GiB free on the Linux filesystem, and the exact stock image:
 
@@ -65,7 +65,7 @@ The builder must use a new output directory on the Linux filesystem, not a Windo
 The manifest must show the exact input SHA above, six partition records, the original RTOS and kernel hashes unchanged, the new paired rootfs records within the 300 MiB partition limit, and these payload hashes:
 
 ```text
-release.zip  bf5b83a20a9cd47c10223c558d00c7557e62f8988d0d75d7d9409f703a5d12bc
+release.zip  a6b41c0218dc37af736166aa0d3dfbdd04ea8f63b0c5c115bf70abf0320e1a13
 fluidd.zip   fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d
 ```
 
@@ -85,7 +85,7 @@ For Option B only, example of copying to a Windows download folder before moving
 
 ```bash
 mkdir -p "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB"
-cp "$HOME/Alliance-USB-RC53-build-r5/Alliance-Sick-Fish-Barracuda-U25-S12-R5.candidate" "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img"
+cp "$HOME/Alliance-USB-RC53-build-r5/Alliance-Sick-Fish-Barracuda-U26-S12-R5.candidate" "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img"
 sha256sum "/mnt/c/Users/YOUR_WINDOWS_USER/Downloads/Alliance-R5-USB/"*.img
 ```
 
@@ -106,12 +106,12 @@ Require exit code 0 if using this diagnostic. Native container/CRC acceptance is
 2. Insert the prepared USB stick. Accept the native update prompt only for the reviewed compatible package. Wait through all restarts. Do not remove the stick or power off during the update.
 3. On boot, R5 checks the active read-only system image against the exact USB file, then renames that file to `.installed`. It preserves older archives using numbered suffixes, and never deletes the image. Native kernel/RTOS contents and firmware version reporting remain the stock July base.
 4. An already-customized printer retains its current persistent software and settings. A stock-compatible device is designed to wait until its native CFS-C/API is ready and idle with empty filament paths, then stage and activate the full release, matching optional modules, and permanent touchscreen startup. It does not manufacture a purge profile, Z offset, tube length, feed length or extruder setting. It performs no automatic homing or calibration.
-5. U25 displays the original manic barracuda artwork during custom-screen startup and opens Sick Fish Barracuda. The splash is not a replacement bootloader logo. Wait for the ready screen; first-time fresh provisioning can take several minutes.
+5. Sick Fish Barracuda displays the original manic barracuda artwork during custom-screen startup and opens Sick Fish Barracuda. The splash is not a replacement bootloader logo. Wait for the ready screen; first-time fresh provisioning can take several minutes.
 
 ## 5. Verify completion
 
 - Inspect the stick on the PC **after the update is finished**. The exact installer should now end in `.installed` or `-2.installed`, etc. No older firmware `.img` should remain in the root.
-- On the screen check System > Update Center: installed U25 if the fresh install or existing migration has completed. Verify the correct hardware configuration and calibrate for your individual machine using the normal panels before printing.
+- On the screen check System > Update Center: installed U26 after a fresh install from the refreshed package. Existing installations retain their own installed version; use the Update Center guide for any previously installed U25. Verify the correct hardware configuration and calibrate for your individual machine using the normal panels before printing.
 - With the printer idle, reboot once with the USB inserted. There should be no new prompt and the custom screen should start automatically if enabled. This exact R5 scenario passed on the owner's existing printer.
 - Reuse an archived image on another identical compatible machine by copying it and restoring the exact native .img name after checking its hash. Do not do this on the just-updated machine.
 

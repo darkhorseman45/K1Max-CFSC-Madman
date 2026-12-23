@@ -4,7 +4,7 @@
 ## K1 Max + CFS-C public release candidate 5.4 (RC5.4)
 <img src="docs/assets/alliance-home.png" width="800" alt="Alliance Electronics Barracuda home screen showing mascot artwork and categorized sidebar">
 
-A single, checksum-verified distribution of the Sick Fish Barracuda U25 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
+A single, checksum-verified distribution of the Sick Fish Barracuda U26 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
 
 **Tested and verified by the owner on his own 2023 Creality K1 Max S11 with CFS-C and DXC.** All final print tests completed without Klipper errors following the memory adjustment; a cutter issue remains the exception, addressed by the included native double-cut change. This public release candidate is not vendor firmware or a guarantee for other machines. Do not install or update during a print.
 
@@ -24,11 +24,13 @@ A single, checksum-verified distribution of the Sick Fish Barracuda U25 touchscr
 - [Memory fix and native double cut](wiki/Memory-and-Cutter.md)
 - [Validation status](VALIDATION.md)
 
-## RC5.4 — Sick Fish Barracuda U25 and firmware-style USB R5
+## RC5.4 — Sick Fish Barracuda U26 and firmware-style USB R5
+
+**U26 is owner-tested and integrated into fresh installation packages.** The original R5 native USB flow was physically verified; the U26 image rebuild is separately checked offline. Existing U26 users do not need to reinstall.
 
 **Old hardware never dies. The Madman just modifies it. STOCK SUCKS!**
 
-- **[Download the ready-to-install R5 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** (214 MiB) · [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256) · [Full RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/latest). No PC builder required.
+- **[Download the ready-to-install R5 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256) · [Full RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/latest). No PC builder required.
 - [Complete USB installation instructions](wiki/USB-Installation.md): compatible July S12 CFS-C only; copy the verified ready-made image to a FAT32 USB stick, then use the native touchscreen. The optional builder remains available.
 - [U25 branding-only migration](wiki/Sick-Fish-Barracuda-U25.md) for an existing reviewed U23/U24 installation; no firmware flash required.
 - The owner verified R5 native update, automatic image archival, automatic Sick Fish startup, startup artwork, and no repeat prompt after removing an unrelated old .img. Fresh-stock automatic provisioning has offline tests but still requires physical clean-stock validation.
@@ -50,7 +52,7 @@ The owner confirmed successful startup, DXC loading and multicolor changes after
 2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
 3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. This is a legacy upgrade path; follow the English-preview migration in the Update Center wiki afterward. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
 4. Fresh installs include a single pre-feed endpoint check and double cut; the July stock USB-compatible baseline retains its native 2 mm stage-7 setting until calibrated. Legacy 4 mm override instructions apply only to the reviewed earlier profiles. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
-5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. The original U25 worker requires the [one-time RC5.4 compatibility fix](wiki/Update-Center.md#rc54--u25--one-time-update-center-compatibility-fix-u26). Afterward the U26 worker recognizes RC releases, verifies, backs up, installs compatible U-series updates, and restarts the display/mirror directly. No background firmware update; RC5.4 remains the latest full installer.
+5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. Fresh RC5.4 manual and USB installations include U26 automatically; no bootstrap is needed. Only installations made with the earlier U25 package require the [one-time RC5.4 compatibility fix](wiki/Update-Center.md#rc54--u25--one-time-update-center-compatibility-fix-u26). The U26 worker recognizes RC releases, verifies, backs up, installs compatible U-series updates, and restarts the display/mirror directly. No background firmware update; RC5.4 remains the latest full installer.
 
 ## Feature map
 - Home: live temperatures, graphs, print/file status, homing, extrusion, light, fan/actions.

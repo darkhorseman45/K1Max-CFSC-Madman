@@ -7,9 +7,11 @@ The crazy brain opens **System > Update Center**. The RC5.2 release contains the
 owner-verified U22 updater. The historical illustration shows the old download
 label; the current Alliance button reads **Install update**.
 
-**RC5.4 stages U25 on fresh installs.** Existing exact U23/U24 users follow the [U25 local branding migration](Sick-Fish-Barracuda-U25.md); U25 is not the generic three-file online update. The [R5 USB installer](USB-Installation.md) is a separate native firmware flow, never performed by Update Center.
+**The refreshed RC5.4 manual ZIP and R5 USB installer stage the owner-tested U26 worker on fresh installs. No bootstrap is required.** Existing exact U23/U24 users follow the [U25 local branding migration](Sick-Fish-Barracuda-U25.md); U25 is not the generic three-file online update. The [R5 USB installer](USB-Installation.md) is a separate native firmware flow, never performed by Update Center.
 
 ## RC5.4 / U25 — one-time Update Center compatibility fix (U26)
+
+**Historical U25 installs only.** If your Update Center already shows U26, skip this section.
 
 The original U25 worker expects a U-number for GitHub's latest release, so it cannot discover RC5.4. The [U26 compatibility release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/U26) separates full RC releases from directly compatible U-series updates. RC5.4 remains the latest full distribution.
 
@@ -36,7 +38,7 @@ PY
 
 Now open **System > Update Center > Check updates > Install update (U26)** and confirm. The display and mirror restart; after reconnecting, check again. The panel should show U26 installed and RC5.4 available as the latest complete release, with no compatible incremental update pending. RC firmware images are never automatically installed by this action. Subsequent compatible U-series updates can be installed entirely from the screen.
 
-The R5 USB image and RC5.4 full ZIP remain byte-for-byte unchanged. Their original U25 worker needs this one-time fix. Six offline tests passed; physical U26 validation remains pending. No cutter, feed, Z offset, purge, Fluidd, network, firmware or other panel changes.
+The refreshed full ZIP and R5 USB image include the exact U26 worker. Tony confirmed U26 is installed and running on his physical K1 Max after six offline tests. The old U25 bootstrap is retained only for previously installed older copies. The rebuilt USB image requires separate physical validation. No cutter, feed, Z offset, purge, Fluidd, network, firmware or other panel changes.
 
 ## Install a compatible Guppy update
 

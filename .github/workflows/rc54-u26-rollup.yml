@@ -1,0 +1,60 @@
+name: RC5.4 U26 installer rollup
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/rollup-rc54-u26.py
+      - .github/workflows/rc54-u26-rollup.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rc54-u26-rollup
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install offline SquashFS tooling
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
+      - name: Download exact R5 and RC5.4 baseline assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/baseline"
+          gh release download RC5.4 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/baseline" --pattern Alliance-K1Max-CFSC-Release-RC5.4.zip --pattern Alliance-Barracuda-USB-Installer-Development-R5.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img
+      - name: Roll up exact U26 and compare complete native image
+        run: |
+          sudo python3 tools/rollup-rc54-u26.py --old "$RUNNER_TEMP/baseline" --out "$RUNNER_TEMP/rollup" --worker addons/sick-fish-brand/update-center.py --docs "$GITHUB_WORKSPACE"
+          cp wiki/USB-Installation.md "$RUNNER_TEMP/rollup/Alliance-USB-Installation-Guide.md"
+          cd "$RUNNER_TEMP/rollup"
+          sha256sum -c *.sha256
+          test "$(sha256sum Alliance-Barracuda-USB-Installer-Development-R5.zip | cut -d' ' -f1)" = 42ed3503213c90bcbb7884aae6dade8f6533f1640ff83b0e4c89b679a80b1e4b
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RC5.4-U26-verified-installers
+          path: ${{ runner.temp }}/rollup/*
+          if-no-files-found: error
+          compression-level: 0
+  publish:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RC5.4-U26-verified-installers
+          path: verified
+      - name: Replace the three original installer assets only after complete verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd verified
+          sha256sum -c *.sha256
+          gh release upload RC5.4 Alliance-K1Max-CFSC-Release-RC5.4.zip Alliance-K1Max-CFSC-Release-RC5.4.zip.sha256 Alliance-Barracuda-USB-Installer-Development-R5.zip Alliance-Barracuda-USB-Installer-Development-R5.zip.sha256 CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256 Alliance-USB-Installation-Guide.md RC5.4-U26-USB-validation.json --clobber --repo "$GITHUB_REPOSITORY"
+          gh release view RC5.4 --repo "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+          printf '\n\n### U26 updater integration — December 23, 2026\nThe owner confirmed U26 tested and running. The full RC5.4 ZIP and ready-made R5 USB image now include U26 from fresh installation: no manual updater bootstrap is required. The exact published image was rebuilt offline and verified against the original R5, including complete filesystem comparison and unchanged native RTOS/kernel. The refreshed image and clean-stock provisioning have not been physically retested. No cutter, configuration, Fluidd, screen binary, or other printer changes. Existing U26 users do not need to reinstall. Use the refreshed SHA-256 files and wiki/Update-Center.md.\n' >> notes.md
+          gh release edit RC5.4 --repo "$GITHUB_REPOSITORY" --notes-file notes.md --latest

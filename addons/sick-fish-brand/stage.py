@@ -1,4 +1,4 @@
-"""Stage the branded U25 screen and update worker in a fresh staging tree."""
+"""Stage the branded U26 screen and update worker in a fresh staging tree."""
 import hashlib, shutil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
@@ -20,7 +20,7 @@ def stage(guppy):
     for dest,name,_ in pairs:
         src=ROOT/name
         with src.open('rb') as i,dest.open('wb') as o:shutil.copyfileobj(i,o,65536)
-        if sha(dest)!=sha(src):raise RuntimeError('U25 verification failed: '+name)
+        if sha(dest)!=sha(src):raise RuntimeError('U26 verification failed: '+name)
     checks.write_text(new+'  guppyscreen\n')
     exe.chmod(0o755)
-    print('PASS: Sick Fish Barracuda U25 branding staged.')
+    print('PASS: Sick Fish Barracuda U26 branding staged.')

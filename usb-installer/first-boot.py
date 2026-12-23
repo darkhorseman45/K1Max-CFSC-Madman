@@ -12,7 +12,7 @@ CORE=D/'K1Max-CFSC-Release'
 PY='/usr/bin/python3'
 KPY='/usr/share/klippy-env/bin/python'
 SERVICE='/etc/appetc/init.d/CS55klipper_service'
-RELEASE_SHA='bf5b83a20a9cd47c10223c558d00c7557e62f8988d0d75d7d9409f703a5d12bc'
+RELEASE_SHA='a6b41c0218dc37af736166aa0d3dfbdd04ea8f63b0c5c115bf70abf0320e1a13'
 FLUIDD_SHA='fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d'
 def need(x,s):
     if not x: raise RuntimeError(s)

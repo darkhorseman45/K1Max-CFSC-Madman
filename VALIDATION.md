@@ -40,5 +40,11 @@ See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component 
 
 - Owner verified the U25 local branding migration after correcting the update directory to root:root, mode 0700. Original deranged barracuda splash and new labels worked on his physical printer.
 - R5 native detection, validated image, update, and boot on the existing customized 2023 K1 Max with board CR4CU220812S12 passed. Exact media was automatically archived to a numbered .installed file. An older unrelated .old.img caused another prompt; after removing its .img extension and rebooting with the stick connected, the owner confirmed no update prompt and direct Sick Fish startup.
-- R5 USB suite: 12 offline tests passed, including seeded activation, exact-image comparison, preserved archives, delayed mount, and bounded absent-mount wait. U25 core staging and branding tests passed previously. The exact tested R5 binary kit is published unchanged; current wiki supersedes its development-era notes.
+- R5 USB suite: 12 offline tests passed, including seeded activation, exact-image comparison, preserved archives, delayed mount, and bounded absent-mount wait. U25 core staging and branding tests passed previously. The original tested R5 kit serves as the baseline for the U26-only refresh; current wiki supersedes its development-era notes.
 - No clean-stock physical first boot, physical restore, or additional hardware compatibility has been established. This is a public release candidate, not a vendor firmware or guarantee. Existing settings and validated native routines are retained.
+
+## RC5.4 U26 updater rollup — December 23, 2026
+
+- Owner confirmed U26 tested and running on his own K1 Max. The touchscreen binary and existing printer configuration are unchanged.
+- Fresh full ZIP and embedded USB payload use the exact owner-tested U26 worker; offline staging tests verify installed worker and display binary hashes. No manual bootstrap is required for fresh installs.
+- The refreshed R5 image is rebuilt against the original tested R5, with complete offline filesystem/metadata and native kernel/RTOS comparison. Physical validation applies to U26 on the existing printer and to the original R5 native update; the refreshed image and clean-stock provisioning have not been physically retested.

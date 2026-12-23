@@ -26,7 +26,7 @@ DATA=Path('/usr/data')
 FLUIDD=DATA/'fluidd'
 STORE=HERE/'update-center'
 RUN=Path('/tmp/guppy-update-center')
-VERSION='U25'
+VERSION='U26'
 REPO='darkhorseman45/K1Max-CFSC-Madman'
 FLUIDD_REPO='fluidd-core/fluidd'
 MOON_REPO='Arksine/moonraker'
@@ -446,6 +446,48 @@ def moon_apply():
     except Exception:
         report('Moonraker reply lost or rejected. Inspect its logs and check again; do not retry blindly.');return
     report('Moonraker manager accepted request. Recheck after service returns.')
+def alliance_candidates():
+    # Full RC packages are not executable UI updates. Discover stable U releases
+    # independently of GitHub's latest label. Do not download large firmware files.
+    result={}
+    for page in range(1,5):
+        url='https://api.github.com/repos/'+REPO+'/releases?per_page=30&page='+str(page)
+        with github_open(url) as r:raw=r.read(MAX_JSON+1)
+        need(len(raw)<=MAX_JSON,'Oversize Alliance release list')
+        rows=json.loads(raw)
+        need(isinstance(rows,list) and len(rows)<=30,'Invalid Alliance release list')
+        for rel in rows:
+            need(isinstance(rel,dict),'Invalid Alliance release entry')
+            tag=rel.get('tag_name','')
+            if (not rel.get('draft') and not rel.get('prerelease')
+                    and isinstance(rel.get('assets'),list)
+                    and re.fullmatch(r'U[1-9]\d{0,3}',str(tag))
+                    and uversion(tag)>uversion(VERSION)):
+                result[tag]=rel
+        if len(rows)<30:break
+    return sorted(result.values(),key=lambda rel:uversion(rel['tag_name']),reverse=True)
+
+def alliance_check():
+    latest=release(REPO)
+    tag=latest.get('tag_name','')
+    full=bool(re.fullmatch(r'RC[1-9]\d*(?:\.\d+)+',str(tag)))
+    if not full:uversion(tag)
+    candidates=alliance_candidates()
+    # Also handle a latest U release during GitHub's listing propagation.
+    if (not full and uversion(tag)>uversion(VERSION)
+            and not any(rel['tag_name']==tag for rel in candidates)):
+        candidates.append(latest)
+        candidates.sort(key=lambda rel:uversion(rel['tag_name']),reverse=True)
+    for rel in candidates:
+        try:
+            m,_=manifest_for(rel)
+            if m['base_version']==VERSION:
+                return tag,rel['tag_name'],True
+        except (RuntimeError,ValueError,KeyError,TypeError,urllib.error.HTTPError):
+            # A non-compatible or incomplete published release is not installable.
+            continue
+    return tag,tag if full else VERSION,False
+
 def manifest_for(rel):
     tag=rel.get('tag_name');uversion(tag)
     mpath=fetch_asset(asset(rel,'madman-update.json'),STORE/'madman-update.json',limit=65536)
@@ -459,8 +501,9 @@ def manifest_for(rel):
 def madman_stage(expected):
     # Confirmation is on the screen; the GUI worker stays alive independently
     # when the old framebuffer process is deliberately stopped.
-    rel=release(REPO);tag=rel['tag_name']
-    need(tag==expected and uversion(tag)>uversion(VERSION),'Release changed or not newer')
+    need(uversion(expected)>uversion(VERSION),'Release is not a newer U-number update')
+    rel=release(REPO,expected);tag=rel['tag_name']
+    need(tag==expected and not rel.get('prerelease') and not rel.get('draft'),'Selected update is not published stable')
     m,a=manifest_for(rel);need(m['base_version']==VERSION,'Not a direct compatible update')
     idle()
     target=fetch_asset(a,STORE/m['asset'],lambda msg:report(msg))
@@ -506,9 +549,9 @@ def check_all():
     except Exception as exc:report(moon_latest='Check failed');results.append('Moonraker: '+str(exc)[:65])
     try:
         report('Checking Alliance GitHub releases...')
-        m=release(REPO);new=m['tag_name'];mf,a=manifest_for(m)
-        report(madman_latest=new,can_madman=uversion(new)>uversion(VERSION) and mf['base_version']==VERSION)
-        results.append('Alliance checked')
+        full,new,can=alliance_check()
+        report(madman_latest=new,can_madman=can)
+        results.append('Alliance '+full+(' | UI '+new+' ready' if can else ' | UI '+VERSION+' current/no compatible update'))
     except urllib.error.HTTPError as exc:
         if exc.code==404:report(madman_latest='No public release',can_madman=False);results.append('Alliance: no release yet')
         else:report(madman_latest='Check failed',can_madman=False);results.append('Alliance: HTTP '+str(exc.code))
