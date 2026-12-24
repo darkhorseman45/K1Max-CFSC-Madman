@@ -1,0 +1,100 @@
+{
+  "base": "RC5.4/U26",
+  "candidate": "RC5.5 / USB R6",
+  "owner_report": "Native Handoff R1 long multicolor print completed without errors",
+  "preview": "Host rendering and real G-code index tests passed, R1 physical binary verified; physical live-shading print not separately reported",
+  "manual_changed_or_added": [
+    "CHANGELOG-RC5.5-CANDIDATE.md",
+    "QUICK-START.md",
+    "README.md",
+    "SHA256SUMS",
+    "VALIDATION.md",
+    "addons/native-handoff-r1/Alliance-CFSC-Native-Handoff-R1.py",
+    "addons/native-handoff-r1/README.md",
+    "addons/sick-fish-brand/brand.py",
+    "addons/sick-fish-brand/guppyscreen",
+    "payload/backend/cfsc_calibration.py",
+    "source/live-preview-r1/README.txt",
+    "source/live-preview-r1/source-overlay/src/live_preview_layers.h",
+    "source/live-preview-r1/source-overlay/src/print_status_panel.cpp",
+    "source/live-preview-r1/tests/index-test.cpp",
+    "source/live-preview-r1/tests/test.log",
+    "source/live-preview-r1/tests/test_preview.cpp",
+    "tests/test_staging.py",
+    "wiki/USB-Installation.md",
+    "wiki/Update-Center.md"
+  ],
+  "embedded_changed_or_added": [
+    "CHANGELOG-RC5.5-CANDIDATE.md",
+    "QUICK-START.md",
+    "README.md",
+    "SHA256SUMS",
+    "VALIDATION.md",
+    "addons/native-handoff-r1/Alliance-CFSC-Native-Handoff-R1.py",
+    "addons/native-handoff-r1/README.md",
+    "addons/sick-fish-brand/brand.py",
+    "addons/sick-fish-brand/guppyscreen",
+    "payload/backend/cfsc_calibration.py",
+    "source/live-preview-r1/README.txt",
+    "source/live-preview-r1/source-overlay/src/live_preview_layers.h",
+    "source/live-preview-r1/source-overlay/src/print_status_panel.cpp",
+    "source/live-preview-r1/tests/index-test.cpp",
+    "source/live-preview-r1/tests/test.log",
+    "source/live-preview-r1/tests/test_preview.cpp",
+    "tests/test_staging.py",
+    "wiki/Update-Center.md"
+  ],
+  "usb_kit_changes": [
+    "Alliance-USB-Installer-Development-R5/README.txt",
+    "Alliance-USB-Installer-Development-R5/build.py",
+    "Alliance-USB-Installer-Development-R5/first-boot.py",
+    "Alliance-USB-Installer-Development-R5/release.zip"
+  ],
+  "embedded_release_sha256": "9f0f6a132783b55fdcac79ec2483992911addf3390ce7f47b4fa4ad905cce498",
+  "native_handoff_sha256": "987fa2e3c499c759f522dc5abca001196437f47714cbeb6fe4b84b5a0f6021c2",
+  "display_sha256": "cbbf215ee60c4028aa28601e9e4fe7f6c97c0579e9ac556c414893ff93da1017",
+  "updater_sha256": "4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9",
+  "image_status": "Owner-built, native validation passed, installed and booted; exact uploaded image SHA and size verified",
+  "Alliance-K1Max-CFSC-Release-RC5.5-Candidate.zip": {
+    "sha256": "3968e6893644227c2159e28ddd408346dcab0124c54196e337d7304bdfee45fa",
+    "bytes": 58359748
+  },
+  "Alliance-Barracuda-USB-Installer-Development-R6-Candidate.zip": {
+    "sha256": "2f00fff5c0a67c3f409bce0c62462700fc658167fbd3c9989ffaa0742665cd8c",
+    "bytes": 62742807
+  },
+  "tests": {
+    "manual_staging": "PASS (1 test)",
+    "manual_calibration": "PASS (11 tests)",
+    "embedded_staging": "PASS (1 test)",
+    "embedded_calibration": "PASS (11 tests)",
+    "native_usb_suite": "PASS (12 tests, original stock OTA, mocked activation/completion)",
+    "preview_prior_unit_and_render": "PASS (293 actual G-code layer boundaries and screen simulation)",
+    "image_build": "Owner build, native validation, actual flash and automatic completion passed; uploaded SHA verified",
+    "physical_owner_handoff": "Reported print finishing without errors",
+    "physical_preview_and_combined_candidate": "R1 display binary and R6 boot verified, full live-shading print not separately reported"
+  },
+  "original_archived_sha256": {
+    "manual": "6630543ab6a2c38b36b2e2264569725899bdf619c3602d691731dd32e650109a",
+    "kit": "b8099dd8429e63c622a69eb561b0ce66aa309b5f60e8ad831cc5fc07b41906da",
+    "image": "3a966d56fa4a51f0ee4512a85943a2b028820cf74a95f42ed229187221c8277a"
+  },
+  "publication": "Exact existing candidate bytes under final asset names; RC5.4 retained unchanged.",
+  "physical_validation": {
+    "native_handoff": "Owner reported long multicolor print finishing without errors",
+    "preview": "Exact R1 binary confirmed on owner device; full physical live-shading print not separately reported",
+    "USB_R6": "Native validation passed, reboot into Barracuda, image archived .installed, embedded release and both installed component hashes matched",
+    "U26": "Existing U25 restored to exact embedded U26; owner confirmed Update Center check worked",
+    "clean_stock_first_boot": "Offline-tested only"
+  },
+  "image": {
+    "filename": "CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img",
+    "bytes": 224167016,
+    "sha256": "40976bb1db4332fc2b31e34340c252b40cfeef010b72f8e893f93effe16e1349",
+    "rootfs_sha256": "b09d69e6ae54cd9b59636cea7facab4bd30c4301fd8f5b4325ee9dda1dd5c957",
+    "rootfs_size": 215986176,
+    "native_version": "V1.1.0.27.20261222",
+    "stock_base": "V1.1.0.27.20260703",
+    "board": "CR4CU220812S12"
+  }
+}

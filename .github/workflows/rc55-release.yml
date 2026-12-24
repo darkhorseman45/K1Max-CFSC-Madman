@@ -1,0 +1,79 @@
+name: RC5.5 exact field-tested release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/rc55/patches/**'
+      - '.github/workflows/rc55-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rc55-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore exact approved release bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y zstd squashfs-tools
+          mkdir -p "$RUNNER_TEMP/rc54" "$RUNNER_TEMP/rc55"
+          gh release download RC5.4 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rc54" --pattern Alliance-K1Max-CFSC-Release-RC5.4.zip --pattern Alliance-Barracuda-USB-Installer-Development-R5.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img
+          python3 releases/rc55/publish.py "$RUNNER_TEMP/rc54" "$RUNNER_TEMP/rc55"
+      - name: Verify native image and embedded payload
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/rc55"
+          unsquashfs -cat "$out/rootfs.squashfs" alliance-usb/release.zip > "$out/image-release.zip"
+          cmp "$out/image-release.zip" "$out/embedded-release.zip"
+          echo '9f0f6a132783b55fdcac79ec2483992911addf3390ce7f47b4fa4ad905cce498  '"$out/image-release.zip" | sha256sum -c -
+          unsquashfs -cat "$out/rootfs.squashfs" alliance-usb/fluidd.zip | sha256sum | grep '^fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d '
+          unsquashfs -cat "$out/rootfs.squashfs" apps/usr/share/klipper/klippy/extras/box_control.pyc | sha256sum | grep '^e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200 '
+      - name: Stage only the reviewed source and documentation changes
+        run: |
+          set -euo pipefail
+          python3 releases/rc55/sync-source.py "$RUNNER_TEMP/rc55" "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --pathspec-from-file="$RUNNER_TEMP/rc55/source-paths.txt"
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m 'Release RC5.5: exact native handoff R1, live preview R1 and USB R6'
+            git push origin HEAD:main
+          fi
+      - name: Publish verified RC5.5 assets as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target="$(git rev-parse HEAD)"
+          out="$RUNNER_TEMP/rc55"
+          cp wiki/USB-Installation.md "$out/assets/Alliance-USB-Installation-Guide.md"
+          cp releases/rc55/validation.json "$out/assets/RC5.5-validation.json"
+          cp releases/rc55/release-notes.md "$out/release-notes.md"
+          cd "$out/assets"
+          sha256sum -c *.sha256
+          gh release create RC5.5 --repo "$GITHUB_REPOSITORY" --target "$target" --draft --title 'Alliance Electronics Sick Fish Barracuda RC5.5 — USB R6' --notes-file "$out/release-notes.md" *
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.5" > "$out/remote-release.json"
+          python3 - "$out/remote-release.json" <<'PY'
+          import json, hashlib, pathlib, sys
+          release=json.load(open(sys.argv[1]))
+          assert release['draft'] and release['tag_name']=='RC5.5'
+          assets={x['name']:x for x in release['assets']}
+          for p in pathlib.Path('.').iterdir():
+              if not p.is_file(): continue
+              a=assets[p.name]
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+              assert a['state']=='uploaded' and a['size']==p.stat().st_size and a['digest']=='sha256:'+h.hexdigest(), p.name
+          print('PASS: all GitHub release asset digests match the exact approved files')
+          PY
+          gh release edit RC5.5 --repo "$GITHUB_REPOSITORY" --draft=false --latest

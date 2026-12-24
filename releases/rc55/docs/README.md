@@ -1,0 +1,98 @@
+# Alliance Electronics • Sick Fish Barracuda
+
+## RC5.5 — Sick Fish Barracuda / USB R6 (December 23, 2026)
+
+[RC5.5 downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.5) · [RC5.5 instructions](wiki/RC5.5.md)
+
+The verified RC5.5 software ZIP and USB R6 builder contain exactly the approved Native Handoff R1 (4 mm conditional stage 7), Live Preview R1 (bright completed layers, shaded remaining layers; progress bar retained), and unchanged U26 updater. The owner completed a long multicolor print with Native Handoff R1, built and installed the R6 image, confirmed automatic archival and Barracuda startup, checked both installed component hashes, restored the exact U26 worker on his existing installation, and confirmed Update Center worked. Physical layer-shading behavior for a complete new print and clean-stock first-boot provisioning remain separate validation items.
+
+**[Download the exact owner-tested ready-to-install R6 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [SHA-256](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256). No builder required. The image and both ZIP archives are published without rebuilding or changing their bytes. RC5.4 remains available as a historical rollback release; the prior instructions below are historical, not requirements to reinstall.
+
+No changes to firmware kernel, memory tuning, swap/ZRAM, printer configuration, CFS cutter double-cycle, camera, Fluidd, or other components. Existing installations are preserved by USB first boot; fresh installations stage U26 directly without a bootstrap.
+
+**Serious Engineering. Questionable Mascots.**
+
+## K1 Max + CFS-C public release candidate 5.4 (RC5.4)
+<img src="docs/assets/alliance-home.png" width="800" alt="Alliance Electronics Barracuda home screen showing mascot artwork and categorized sidebar">
+
+A single, checksum-verified distribution of the Sick Fish Barracuda U26 touchscreen, native CFS-C extensions, all configuration panels, Fluidd integration, on-demand camera, profiles, update tooling, original art and source code.
+
+**Tested and verified by the owner on his own 2023 Creality K1 Max S11 with CFS-C and DXC.** All final print tests completed without Klipper errors following the memory adjustment; a cutter issue remains the exception, addressed by the included native double-cut change. This public release candidate is not vendor firmware or a guarantee for other machines. Do not install or update during a print.
+
+**USE AT YOUR OWN RISK.** Alliance Electronics is not responsible for bricked, destroyed, mutilated or damaged hardware or lost data, to the extent permitted by applicable law. Read the [full disclaimer](DISCLAIMER.md) and [validation record](VALIDATION.md).
+
+- [RC5.3 System Backup (U23)](wiki/System-Backup.md) — verified USB backup and encrypted Fluidd export
+- [RC5.2 direct touchscreen installation](wiki/Update-Center.md) — physically validated U22
+- [RC5.1 purge-position correction](addons/purge-position/README.md) — verified startup/material-change position fix
+- [Quick start](QUICK-START.md) — installation and initial setup
+- [Recommended hardware & upgrades](wiki/Recommended-Hardware.md) — owner-recommended parts and Amazon links
+- [User wiki](wiki/Home.md) — instructions for each panel, troubleshooting and recovery
+- [Choose your installation mode](wiki/Installation-Modes.md)
+- [Passive root installation](wiki/Passive-Root-Installation.md) — includes the Windows SSH launcher
+- [Permanent root installation](wiki/Permanent-Root-Installation.md) — includes the Windows/WSL boot-hook builder
+- [Updates and release process](wiki/Update-Center.md)
+- [Technical manual](TECHNICAL_MANUAL.md) — implementation, file map, architecture
+- [Memory fix and native double cut](wiki/Memory-and-Cutter.md)
+- [Validation status](VALIDATION.md)
+
+## RC5.4 — Sick Fish Barracuda U26 and firmware-style USB R5
+
+**U26 is owner-tested and integrated into fresh installation packages.** The original R5 native USB flow was physically verified; the U26 image rebuild is separately checked offline. Existing U26 users do not need to reinstall.
+
+**Old hardware never dies. The Madman just modifies it. STOCK SUCKS!**
+
+- **[Download the ready-to-install R5 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256) · [Full RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/latest). No PC builder required.
+- [Complete USB installation instructions](wiki/USB-Installation.md): compatible July S12 CFS-C only; copy the verified ready-made image to a FAT32 USB stick, then use the native touchscreen. The optional builder remains available.
+- [U25 branding-only migration](wiki/Sick-Fish-Barracuda-U25.md) for an existing reviewed U23/U24 installation; no firmware flash required.
+- The owner verified R5 native update, automatic image archival, automatic Sick Fish startup, startup artwork, and no repeat prompt after removing an unrelated old .img. Fresh-stock automatic provisioning has offline tests but still requires physical clean-stock validation.
+- Retains all earlier panels, encrypted System Backup, Update Center, native CFS-C, print configuration, calibration, and passive/permanent startup choices. The July stock stage-7 feed remains native 2 mm until the owner calibrates it. No owner's Z offset or purge profile is imposed.
+- Existing RC5.3 and earlier releases remain available. The manual software ZIP and exact USB kit are separate assets; the USB kit includes the full software stack.
+
+## RC5.3 System Backup — December 22, 2026
+The owner verified the U23 panel on his printer, created a second encrypted USB backup with zero live-capture warnings, and confirmed the encrypted Fluidd export. Fresh RC5.3 stages U23. Existing exact U22 installations use the bundled one-time `sh install.sh backup-install` migration; the online U22 updater cannot add the extra helper files. No print or firmware configuration changes. No physical restore has been tested. See [System Backup](wiki/System-Backup.md).
+
+## RC5.2 direct update — December 22, 2026
+The owner confirmed U22 installed directly from Guppy and its display/mirror restarted and reconnected successfully. Fresh RC5.2 installs include the exact U22 English-preview binary, checked worker, and root-owned private update directory. Existing exact U22 users need no reinstall or config change. Other reviewed English-preview baselines can use the one-time local updater migration. See [Update Center](wiki/Update-Center.md).
+
+## RC5.1 positioning update — December 22, 2026
+The owner confirmed successful startup, DXC loading and multicolor changes after aligning the native startup and CFS purge park with the saved prime-line start (X15 Y5 on his printer). Existing RC5/U17 users need only the new config helper, not a reinstall. The helper reads your own saved profile; it never changes cutter, feed, retract, homing, Z or display settings. Use it explicitly after previewing your saved purge geometry. See [instructions](addons/purge-position/README.md).
+
+## Installation in brief
+**A working customized printer does not require a factory reset.** Keep your existing validated startup configuration, per-slot profiles, saved offset, spool information and networking. Finish the current print before making changes.
+1. Extract the RC5.4 archive (the extracted folder retains the RC5 name for compatibility) on your PC; transfer the directory to /usr/data.
+2. New clean stock install: follow the quick start and audit, check, install, activate, extras and optional Wi-Fi sequence. Root access is a prerequisite. Obtain upstream Fluidd separately. Choose passive or permanent mode.
+3. Existing U14–U16: use `sh install.sh upgrade-check` and `sh install.sh upgrade` while idle. This is a legacy upgrade path; follow the English-preview migration in the Update Center wiki afterward. For a matching legacy Fluidd installation only, `sh install.sh companions` applies the header fix and stages the camera update, with separate backups.
+4. Fresh installs include a single pre-feed endpoint check and double cut; the July stock USB-compatible baseline retains its native 2 mm stage-7 setting until calibrated. Legacy 4 mm override instructions apply only to the reviewed earlier profiles. Old guards are historical only. Existing installations follow the separate exact-baseline updates in QUICK-START.md.
+5. For compatible future UI releases, use **System > Update Center > Check updates > Install update**. Fresh RC5.4 manual and USB installations include U26 automatically; no bootstrap is needed. Only installations made with the earlier U25 package require the [one-time RC5.4 compatibility fix](wiki/Update-Center.md#rc54--u25--one-time-update-center-compatibility-fix-u26). The U26 worker recognizes RC releases, verifies, backs up, installs compatible U-series updates, and restarts the display/mirror directly. No background firmware update; RC5.4 remains the latest full installer.
+
+## Feature map
+- Home: live temperatures, graphs, print/file status, homing, extrusion, light, fan/actions.
+- Filament: Change Filament, Spool Setup, Colors/Cutter, Manual Extrude, Path Calibration, Tip Forming Lab, Dryer Monitor, Wipe & Purge, Spoolman.
+- Tune: Z Offset, Bed Mesh, Fine Tune, Homing, Input Shaper, Belts/Shake, Limits, TMC Autotune and Metrics.
+- Macros and Console: categorized commands, direct console and readbacks.
+- System: Wi-Fi/IP, printer selection, Touch & Mouse, System Info, Update Center, System Backup, Power Devices, service restarts.
+- Fluidd: authenticated Guppy mirror in the header beside the printer name; remembers control authorization locally; shared live on-demand camera.
+- Optional tools: Windows passive SSH startup, persistent SquashFS hook builder, test suites, slicer profiles and historical release notes.
+
+## Repository layout
+`payload/` ready runtime assets; `runtime/` boot/update control; `addons/` optional exact-baseline components; `optional/` macros and auxiliary tooling; `source/` upstream source archive, custom source overlays and artwork; `profiles/` slicer examples; `tests/` offline tests; `wiki/` panel-by-panel manual; `windows/` passive launcher and image preparation; `.github/workflows/` release build/verification.
+
+This project is independent of Creality. Upstream GuppyScreen license is included with its corresponding source and custom overlays. Other upstream programs retain their own licenses; obtain the vendor and upstream components from their authorized sources. The separately published R5 USB image includes the reviewed Creality base with the owner's stated redistribution permission. Private root credentials, local network profiles and owner calibration data must not be published.
+
+[Report reproducible issues](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues) with firmware, extruder type, slot, sanitized log excerpt, software version and relevant sensor readback.
+
+### Source checkout and reproducible archive
+The Git repository stores the unchanged upstream source archive as four binary parts to fit the upload interface. Run `python3 tools/assemble-source.py` after cloning; it reconstructs and verifies the original archive against SHA256SUMS. The downloadable RC5.3 ZIP already includes the complete archive and requires no reconstruction. Run `sha256sum -c SHA256SUMS` and `python3 tools/build-release.py --out ../Alliance-K1Max-CFSC-Release-RC5.4.zip` from the release root. The GitHub Actions workflow verifies the complete tree, runs offline tests and builds a candidate ZIP; the public RC5.4 workflow builds the full archive and checksum as a downloadable release candidate. The published RC5.4 release also contains the owner-tested USB image and checksum.
+
+### English CFS-C console (included in RC5.2)
+
+[English console installation and rollback](addons/english-console/README.md)
+translates known native Chinese diagnostics in Guppy and Fluidd without changing
+the CFS-C driver, cutter behavior, macros, or underlying error codes. Install
+after legacy RC5/U17 only. Fresh RC5.2 includes the reviewed translation and preview; do not stack the U17 add-on on U22. Both root installation modes are supported.
+
+### RC5 additions
+- [Permanent memory fix and double cut](wiki/Memory-and-Cutter.md)
+- [Layer progress preview](addons/print-preview/README.md)
+- [Automatic recovery V2](wiki/Fluidd-and-Recovery.md)
+- [Release changes](CHANGELOG-RC5.md)
