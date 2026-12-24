@@ -74,17 +74,12 @@ def patch_release(src,dst,screen,include_source=False):
         need(digest(values[ROOT+rel])==expected,'Baseline differs: '+rel)
     newsha=digest(screen)
     changes={
-        ROOT+'addons/first-setup/guppyscreen':screen,
+        ROOT+'addons/sick-fish-brand/guppyscreen':screen,
         ROOT+'payload/guppy/setup-wizard.py':(HERE/'setup-wizard.py').read_bytes(),
     }
     rel=ROOT+'install-release.py'
     line=b"        runpy.run_path(str(PACKAGE/'addons/sick-fish-brand/stage.py'))['stage'](GUPPY)\n"
-    stage=(line+f"""        need(file_sha(GUPPY/'guppyscreen')=='{DISPLAY}','Unexpected Live Preview R1 baseline')
-        copy_file(PACKAGE/'addons/first-setup/guppyscreen',GUPPY/'guppyscreen.setup-new',0o755)
-        need(file_sha(GUPPY/'guppyscreen.setup-new')=='{newsha}','New setup screen verification failed')
-        os.replace(GUPPY/'guppyscreen.setup-new',GUPPY/'guppyscreen')
-        write(GUPPY/'binary.sha256.setup-new',b'{newsha}  guppyscreen\\n')
-        os.replace(GUPPY/'binary.sha256.setup-new',GUPPY/'binary.sha256')
+    stage=(line+f"""        need(file_sha(GUPPY/'guppyscreen')=='{newsha}','New setup screen verification failed')
 """.encode())
     changes[rel]=once(values[rel],line,stage)
     rel=ROOT+'payload/guppy/run-fb1-trial.sh'

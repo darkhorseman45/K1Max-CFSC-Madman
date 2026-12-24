@@ -22,6 +22,8 @@ patch -p1 < "$D/addons/english-console/source/console-panel.patch"
 cp -a "$HERE/source-overlay/." ./
 sed -i 's/GUPPYSCREEN_VERSION=0.0.21-CFSC$/GUPPYSCREEN_VERSION=0.0.21-CFSC-ALLIANCE-BARRACUDA-U25/' build-cfsc.sh
 export PATH="$TOOLCHAIN:$PATH"
+# Reproduce the only embedded build date/time strings.
+export SOURCE_DATE_EPOCH=1798114742
 JOBS=6 sh build-cfsc.sh
 mips-linux-gnu-strip --strip-unneeded -o "$WORK/new-screen" build/bin/guppyscreen
 (cd "$WORK" && sha256sum -c "$HERE/screen.sha256")
