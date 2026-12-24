@@ -1,4 +1,5 @@
 #include "setup_wizard.h"
+#include "setup_return_model.h"
 #include "state.h"
 #include "cfs_model.h"
 #include "websocket_client.h"
@@ -24,6 +25,8 @@ lv_obj_t *panel=nullptr,*info=nullptr,*zones=nullptr;
 json record;
 pid_t child=-1;
 bool offered=false;
+ReturnRoute back_route;
+lv_timer_t* wizard_timer=nullptr;
 unsigned idle_ticks=0;
 std::map<std::string,std::function<void(const std::string&)>> tools;
 const char* titles[]={"Welcome","Network & time","Extruder","CFS-C detection","Spools & colors","Filament path","Homing","Bed level","Input shaping","Z offset","System check","Finish"};
@@ -70,7 +73,7 @@ void jump(const std::string& name){
  if(!printer_idle()){msg("Printer is busy or disconnected.");return;}
  auto t=tools.find(name);if(t==tools.end()){msg("Tool is not available yet.");return;}
  if(!save()){msg("Unable to save setup progress.");return;}
- auto e=record.value("extruder",std::string(""));hide();t->second(e);
+ auto e=record.value("extruder",std::string(""));back_route.begin(name);hide();t->second(e);
 }
 lv_obj_t* label(const std::string& text,int x,int y,int w,const lv_font_t* font){
  auto* o=lv_label_create(panel);lv_obj_set_pos(o,x,y);lv_obj_set_width(o,w);lv_label_set_long_mode(o,LV_LABEL_LONG_WRAP);
@@ -127,7 +130,7 @@ void render(){
  "Connect your printer to Wi-Fi if needed. The installer tries to synchronize the clock automatically; choose your time zone and retry if required.",
  "Select the extruder actually fitted to this printer. This choice is used to preselect the matching native path calibration.",
  "Review live CFS-C detection and the filament sensors. Connect the CFS-C and verify hardware before continuing.",
- "Review each installed spool's material and color in the existing Sick Fish controls. Return here through System > Setup wizard.",
+ "Review each installed spool's material and color in the existing Sick Fish controls. Tap Back in the tool to return here.",
  "Use the existing CFS-C path calibration with your selected extruder. Clear the filament path, verify hardware and deliberately start the calibration in that panel.",
  "Ensure the build area is clear. Open native homing and deliberately select the home action. Return after successful homing.",
  "Ensure the bed is clear and the nozzle clean. Open existing bed mesh controls and start leveling yourself. Return after it finishes.",
@@ -159,17 +162,25 @@ void render(){
 }
 }
 void tool(const std::string& name,std::function<void(const std::string&)> callback){tools[name]=std::move(callback);}
+void return_from(const std::string& name){
+ if(back_route.closed(name)&&wizard_timer)lv_timer_ready(wizard_timer);
+}
 void open(){
  if(!printer_idle())return;
+ back_route.cancel();
  record=read(marker);
  if(!valid(record)){record={{"schema",1},{"step",0},{"complete",true},{"steps",json::object()}};}
  offered=true;render();
 }
 void init(KWebSocketClient& ws){
  socket=&ws;
- lv_timer_create([](lv_timer_t*){
+ wizard_timer=lv_timer_create([](lv_timer_t*){
    if(child>0&&waitpid(child,nullptr,WNOHANG)!=0)child=-1;
    if(panel){if(!printer_idle()){hide();return;}update_info();return;}
+   if(back_route.requested){
+     if(back_route.consume(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())))render();
+     return;
+   }
    if(offered)return;
    auto j=read(marker);if(!valid(j)||j["complete"]==true)return;
    if(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())){if(++idle_ticks>=6){record=j;offered=true;render();}}

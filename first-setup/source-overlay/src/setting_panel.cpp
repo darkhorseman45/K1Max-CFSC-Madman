@@ -56,7 +56,7 @@ SettingPanel::SettingPanel(KWebSocketClient &c, std::mutex &l, lv_obj_t *parent,
   , cal_btn(cont,&maniac_path,"Path Calibration",[](lv_event_t* e){static_cast<SettingPanel*>(e->user_data)->calibration_panel.foreground();},this)
   , tip_btn(cont,&maniac_tip,"Tip Forming Lab",[](lv_event_t* e){static_cast<SettingPanel*>(e->user_data)->tip_lab_panel.foreground();},this)
   , backup_btn(cont,&backup_mascot_tile,"System Backup",[](lv_event_t* e){static_cast<SettingPanel*>(e->user_data)->backup_panel.foreground();},this)
-  , setup_btn(cont,&network_img,"Setup wizard",[](lv_event_t*){setup_wizard::open();},this)
+  , setup_btn(cont,&maniac_wizard,"Setup wizard",[](lv_event_t*){setup_wizard::open();},this)
 {
 #ifndef OS_ANDROID
   setup_wizard::tool("wifi",[this](const std::string&){wifi_panel.foreground();});

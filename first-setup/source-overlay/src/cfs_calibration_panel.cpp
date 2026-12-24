@@ -1,3 +1,4 @@
+#include "setup_wizard.h"
 #include "display_sleep_policy.h"
 #include "cfs_calibration_panel.h"
 #include "cfs_model.h"
@@ -113,7 +114,7 @@ void CfsCalibrationPanel::update(json& reply) {
  }
  lv_label_set_text(results,r.c_str()); controls();
  if(monitor_hidden&&!showing&&!running&&!pending){
-  monitor_hidden=false;display_sleep::set_panel(display_sleep::CfsCalibration,false);lv_timer_pause(timer);
+  monitor_hidden=false;display_sleep::set_panel(display_sleep::CfsCalibration,false);lv_timer_pause(timer);setup_wizard::return_from("path");
  }
 }
 void CfsCalibrationPanel::execute(bool restore) {
@@ -138,7 +139,7 @@ void CfsCalibrationPanel::event(lv_event_t* e) {
  if(o==p->back) {
   p->showing=false; p->monitor_hidden=p->running||p->pending;
   if(!p->monitor_hidden){display_sleep::set_panel(display_sleep::CfsCalibration,false);lv_timer_pause(p->timer);}
-  lv_obj_add_flag(p->panel,LV_OBJ_FLAG_HIDDEN); return;
+  lv_obj_add_flag(p->panel,LV_OBJ_FLAG_HIDDEN); if(!p->monitor_hidden)setup_wizard::return_from("path"); return;
  }
  if(o==p->start||o==p->reset) {
   if(p->confirm) return;
