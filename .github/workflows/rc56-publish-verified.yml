@@ -1,0 +1,49 @@
+name: Publish verified RC5.6 setup beta draft
+on:
+  push:
+    branches: [rc56-first-setup]
+    paths: ['.github/workflows/rc56-publish-verified.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RC5.6-setup-beta-offline
+          run-id: 51643695273
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified
+      - name: Verify the existing uploaded draft against the successful build artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/verified"
+          sha256sum -c *.sha256
+          gh api "repos/$GITHUB_REPOSITORY/releases/496475041" > "$RUNNER_TEMP/draft.json"
+          python3 - "$RUNNER_TEMP/draft.json" <<'PY'
+          import hashlib, json, pathlib, sys
+          r=json.load(open(sys.argv[1]))
+          assert r['draft'] and r['prerelease'] and r['tag_name']=='RC5.6-setup-beta'
+          assert r['target_commitish']=='9c0efa63abf6b5ea4cec4627ed7238787e883395'
+          assets={a['name']:a for a in r['assets']}
+          assert set(assets)=={p.name for p in pathlib.Path('.').iterdir()}
+          for p in pathlib.Path('.').iterdir():
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              a=assets[p.name]
+              assert a['state']=='uploaded' and a['size']==p.stat().st_size and a['digest']=='sha256:'+h.hexdigest(),p.name
+              print('PASS',p.name,h.hexdigest())
+          PY
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/496475041" -F draft=false -F prerelease=true -f make_latest=false > "$RUNNER_TEMP/published.json"
+          python3 - "$RUNNER_TEMP/published.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert not r['draft'] and r['prerelease'] and r['tag_name']=='RC5.6-setup-beta'
+          print('PUBLISHED',r['html_url'])
+          PY
