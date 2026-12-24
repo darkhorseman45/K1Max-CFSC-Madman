@@ -1,5 +1,10 @@
 # Home, print files and print status
 
+## RC5.5 Live Preview R1
+
+Completed layers brighten from the bottom upward; remaining layers stay shaded. The separate print progress bar is unchanged. Layer markers and file position drive the image when available; native layer/Z fallback is used otherwise. This is a static thumbnail shading approximation, not a new 3D viewer. See [RC5.5](RC5.5.md).
+
+
 [Wiki Home](Home.md)
 
 The left sidebar is always categorized: Home, Filament, Tune, Macros, Console, System. The same UI runs on the printer and in the Fluidd Guppy mirror.

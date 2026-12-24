@@ -5,7 +5,7 @@ import ota
 import boot_inventory as bi
 P=pathlib.Path
 HERE=P(__file__).resolve().parent
-RELEASE='3db3097b26320e8bf1e83cc06da06b2314568cf9df123fbf621f2bf95231dda5'
+RELEASE='9f0f6a132783b55fdcac79ec2483992911addf3390ce7f47b4fa4ad905cce498'
 FLUIDD='fe57a4a7cd22f6bd9d39922f0f8a5e26475d823bd1e5f0763186391587f49d2d'
 NATIVE='e89ad4389eff0effe027bab22b7f02febbbfc02e578bc2ec3eb2dde6d7e46200'
 HOOK=P('apps/etc/init.d/S51user')
@@ -48,7 +48,7 @@ def build(src,release,fluidd,outdir):
     outdir.mkdir(mode=0o700)
     stock=outdir/'stock-rootfs.squashfs'
     rebuilt=outdir/'rebuilt-rootfs.squashfs'
-    candidate=outdir/'Alliance-Sick-Fish-Barracuda-U26-S12-R5.candidate'
+    candidate=outdir/'Alliance-Sick-Fish-Barracuda-RC5.5-S12-R6.candidate'
     ota.extract_stock(src,stock)
     bi.superblock(stock)
     with tempfile.TemporaryDirectory(prefix='verify-',dir=outdir) as td:

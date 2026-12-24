@@ -1,5 +1,10 @@
 # Alliance Electronics RC5.4 — QUICK START
 
+## RC5.5 quick start
+
+See [RC5.5 instructions](wiki/RC5.5.md) for new installs, existing-install migration, exact hashes and the R6 USB route. The historical steps below refer to earlier versions; do not downgrade a working R1/U26 installation.
+
+
 ## Choose your route first
 
 - **USB firmware-style R5:** [USB installation instructions](wiki/USB-Installation.md), exact July CR4CU220812S12 K1 Max + CFS-C firmware base only. Existing modified printer hardware test passed; clean-stock first boot remains unverified.

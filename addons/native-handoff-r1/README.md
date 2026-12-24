@@ -1,0 +1,1 @@
+Existing RC5.4 installation: use the standalone R1 installer while idle, then reboot and verify. Fresh installation automatically stages the same exact backend; do not run the migration on a new install.

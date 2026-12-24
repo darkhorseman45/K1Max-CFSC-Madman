@@ -12,7 +12,7 @@ OLD={'guppyscreen':'575feee20d20004b04bb3ad5fff80c3c795a56ffeddd2534a5a2df63864d
      'worker':'129db52e705113b480afa077dc297ec530db2e249f73e78bf5efc98668709c02',
      } # checksum file verified against the actual binary below
 U24={'guppyscreen':'7088c50a329deaaa46219f5d95d1d9fb9a3c84c4e32aac943f8fcc07fce07b28','worker':'15f6c4c888eb3f17ccd8b68b3e0310a69d866324e4ad511123979b81b50dd9bd'}
-NEW={'guppyscreen':'0fa3d03690163df1acce38f26f78809c9ba1b45cc543b02a1a8e3715b0d9c8fc','worker':'4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9'}
+NEW={'guppyscreen':'cbbf215ee60c4028aa28601e9e4fe7f6c97c0579e9ac556c414893ff93da1017','worker':'4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9'}
 ASSETS={'guppyscreen':HERE/'guppyscreen','worker':HERE/'update-center.py'}
 WEB={'header':F/'guppy-screen-link.js','header_template':G/'update-center-tool/patches/guppy-screen-link.js',
      'mirror_html':G/'mirror.html','mirror_js':G/'mirror.js','mirror_server':G/'guppy_mirror.py'}

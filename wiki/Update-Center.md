@@ -1,4 +1,11 @@
 # Update Center — direct Sick Fish Barracuda installation
+
+## RC5.5 and the U26 Update Center
+
+RC5.5 is a full software/USB release, **not a U-number incremental touchscreen update**. U26 is unchanged and recognizes full RC release tags while only offering compatible U-series UI transactions. It does not flash firmware or install the native handoff backend. Fresh R6 installs stage U26 directly; no bootstrap is required.
+
+The owner verified the exact U26 worker after R6 boot and confirmed that Check updates worked. An existing installation may still have U25 because USB first boot deliberately does not overwrite it. The U25 worker's private store must be root-owned with mode 0700. If its exact SHA-256 is `5435d6ae8aa762d5f987398d99600941e85d9f3c7806cfeec773126a563d89e1`, the owner-tested restoration procedure uses the exact U26 file embedded in R6 (SHA-256 `4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9`) and changes only that worker and its private directory. See [RC5.5](RC5.5.md). Never reinstall an old U25 branding package over a working R1 display. Earlier U-series migrations below are retained as historical instructions.
+
 [Wiki Home](Home.md)
 
 ![Historical Update Center preview](../source/barracuda-u17/previews/37-update-center.png)

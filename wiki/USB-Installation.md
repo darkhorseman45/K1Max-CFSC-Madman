@@ -1,5 +1,18 @@
 # USB firmware-style installation — Sick Fish Barracuda U26 / R5
 
+## RC5.5 / R6 current instructions
+
+[RC5.5 downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.5) · [RC5.5 overview](RC5.5.md)
+
+**Owner USB test passed:** native validation, installation, automatic restart into Sick Fish Barracuda, and automatic renaming of the installed USB file to `.installed`. Tested on the owner's already-customized 2023 K1 Max with CFS-C, board **CR4CU220812S12**, base **K1MAX_V1.1.0.27.20260703**. Fresh-stock physical provisioning has not been separately tested.
+
+- The R6 builder archive is `Alliance-Barracuda-USB-Installer-Development-R6.zip`, SHA-256 `2f00fff5c0a67c3f409bce0c62462700fc658167fbd3c9989ffaa0742665cd8c`. Its extracted directory intentionally retains the R5 name; the output file is `Alliance-Sick-Fish-Barracuda-RC5.5-S12-R6.candidate`.
+- Exact owner-tested image: `CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img`, 224,167,016 bytes, SHA-256 `40976bb1db4332fc2b31e34340c252b40cfeef010b72f8e893f93effe16e1349`. **[Download the exact ready-made R6 image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img) · [SHA-256](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256).** The R5 image must not be mistaken for it. For independently built images use the build's own manifest and native validation.
+- The same native USB instructions apply: back up first; only on the reviewed board and firmware, with an idle printer; copy the verified native filename to the FAT32 USB root; remove all unrelated .img files; accept the native update; do not interrupt power; confirm the installed file is archived and Barracuda starts. No WSL, PuTTY or builder is needed using the ready-made R6 image.
+- Existing Barracuda installations are not reprovisioned by first boot. The owner had already installed both R1 fixes before flashing R6. Fresh installs stage U26, R1 handoff and R1 preview automatically; on existing installations use the individual migration instructions in [RC5.5](RC5.5.md), not a factory reset.
+- Historical R5 steps below are retained for RC5.4 rollback. Do not use the R5 checksum to validate R6.
+
+
 [Wiki Home](Home.md) · [Release downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.4) · [Passive root](Passive-Root-Installation.md) · [Permanent root](Permanent-Root-Installation.md)
 
 **Old hardware never dies. The Madman just modifies it. Remember: STOCK SUCKS!**

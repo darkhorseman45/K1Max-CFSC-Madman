@@ -1,5 +1,14 @@
 # RC5 validation — December 21, 2026
 
+## RC5.5 / R6 owner verification — December 23, 2026
+
+- Long multicolor print with Native Handoff R1 reported finishing without errors. Native backend SHA-256 `987fa2e3c499c759f522dc5abca001196437f47714cbeb6fe4b84b5a0f6021c2`; live object reports `native-stage7-r1`, factory_feed 4 and active DXC profile.
+- Live Preview R1 passed host rendering and 293 actual G-code layer boundary tests. The installed binary hash `cbbf215ee60c4028aa28601e9e4fe7f6c97c0579e9ac556c414893ff93da1017` was confirmed after reboot; live shading across a complete new physical print has not been independently reported.
+- Owner built and flashed R6 (SHA-256 `40976bb1db4332fc2b31e34340c252b40cfeef010b72f8e893f93effe16e1349`), passed native validation, booted p8, archived the USB file as .installed and automatically started Barracuda. Embedded release hash `9f0f6a132783b55fdcac79ec2483992911addf3390ce7f47b4fa4ad905cce498`.
+- Existing installation retained U25; owner restored the exact embedded U26 worker, confirmed U26 installed and Check updates working. Klipper reported ready; available RAM 84,768 KiB and swap zero. Fresh-stock first boot remains offline-tested rather than physically verified.
+- 36 prior offline staging/calibration/native USB regression tests passed. Stock native RTOS/kernel nodes unchanged; no additional configuration or feature changes. The uploaded owner-tested .img matched the exact SHA-256 and byte count; the final software and builder ZIPs retain the exact tested candidate bytes and embedded historical labels.
+
+
 ## Owner field verification
 - Printer: **Creality K1 Max S11, 2023 model**, CFS-C, DXC extruder. The owner confirms both passive and permanent root startup methods worked.
 - The owner reported all print tests completed without Klipper errors after setting `vm.watermark_boost_factor=0` and rewriting the unchanged `min_free_kbytes` base. Camera capture was off. The kernel had killed Klipper during earlier memory-pressure events.

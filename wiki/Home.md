@@ -1,5 +1,15 @@
 # Alliance Electronics Sick Fish Barracuda • User Wiki
 
+## RC5.5 / USB R6
+
+- [RC5.5 changes, verification and installation](RC5.5.md)
+- [R6 USB installation instructions](USB-Installation.md)
+- [U26 Update Center](Update-Center.md)
+- [Live print preview](Home-and-Print.md)
+
+The older U25/R5 material below is retained as historical/rollback information.
+
+
 **Serious Engineering. Questionable Mascots.**
 
 ![Guppy U17 home](../source/barracuda-u17/previews/01-home.png)

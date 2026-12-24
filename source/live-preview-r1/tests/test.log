@@ -1,0 +1,53 @@
+Guppy touch/mouse alignment ready (independent maps).
+RENDER 01-home
+RENDER sidebar-Home
+RENDER sidebar-Filament
+RENDER sidebar-Tune
+RENDER sidebar-Macros
+RENDER sidebar-Console
+RENDER sidebar-System
+PASS: all six sidebar art and caption areas select their native tabs without sending G-code.
+RENDER 02-homing
+RENDER 03-filament-hub
+RENDER 03-manual-extrude
+RENDER 31-change-filament
+RENDER 32-paused-filament
+RENDER 33-spool-setup
+RENDER 04-cfs
+RENDER 05-fans
+RENDER 06-led
+RENDER 07-tuning
+RENDER 08-zoffset
+RENDER 09-finetune
+RENDER 10-bedmesh
+RENDER 11-inputshaper
+RENDER 12-belts
+RENDER 13-limits
+RENDER 14-tmc-tune
+RENDER 15-tmc-status
+RENDER 16-power
+RENDER 17-system-hub
+RENDER 18-system
+RENDER 37-update-center
+RENDER 19-wifi
+RENDER 20-printers
+RENDER 35-dryer
+RENDER 36-wipe-purge
+RENDER 21-cfs-calibration
+RENDER 22-tip-lab
+RENDER 23-touch-alignment
+RENDER 24-spoolman
+RENDER 25-print-files
+PASS: aligned cards, separate thumbnail and full-width progress row, no overlap
+RENDER preview-0
+RENDER preview-30
+RENDER preview-50
+RENDER preview-85
+RENDER preview-100
+RENDER preview-layer67
+PASS: actual G-code layer, ignores temporary Z lifts and stale native layer estimate, live advance, percentage bar unchanged.
+RENDER 27-print-prompt
+RENDER 28-macros
+RENDER 29-console
+RENDER 30-confirmation
+PASS: U17 actual LVGL panel/widget renders, mascot identity, safety icon and disabled-state checks, home credit clearance, visible tuning controls, mock Home All G28, Z Offset navigation, compact artwork touch targets and settings label clearance.

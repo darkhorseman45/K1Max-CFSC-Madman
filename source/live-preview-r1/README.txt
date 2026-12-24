@@ -1,0 +1,1 @@
+Live Preview R1 source overlay against the RC5.4 U25-branded display source; U26 worker unchanged. Only print_status_panel.o recompiled. The original RC5.4 stripped binary was reproduced byte-for-byte before editing.

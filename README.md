@@ -1,4 +1,15 @@
 # Alliance Electronics • Sick Fish Barracuda
+
+## RC5.5 — Sick Fish Barracuda / USB R6 (December 23, 2026)
+
+[RC5.5 downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.5) · [RC5.5 instructions](wiki/RC5.5.md)
+
+The verified RC5.5 software ZIP and USB R6 builder contain exactly the approved Native Handoff R1 (4 mm conditional stage 7), Live Preview R1 (bright completed layers, shaded remaining layers; progress bar retained), and unchanged U26 updater. The owner completed a long multicolor print with Native Handoff R1, built and installed the R6 image, confirmed automatic archival and Barracuda startup, checked both installed component hashes, restored the exact U26 worker on his existing installation, and confirmed Update Center worked. Physical layer-shading behavior for a complete new print and clean-stock first-boot provisioning remain separate validation items.
+
+**[Download the exact owner-tested ready-to-install R6 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [SHA-256](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.5/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256). No builder required. The image and both ZIP archives are published without rebuilding or changing their bytes. RC5.4 remains available as a historical rollback release; the prior instructions below are historical, not requirements to reinstall.
+
+No changes to firmware kernel, memory tuning, swap/ZRAM, printer configuration, CFS cutter double-cycle, camera, Fluidd, or other components. Existing installations are preserved by USB first boot; fresh installations stage U26 directly without a bootstrap.
+
 **Serious Engineering. Questionable Mascots.**
 
 ## K1 Max + CFS-C public release candidate 5.4 (RC5.4)

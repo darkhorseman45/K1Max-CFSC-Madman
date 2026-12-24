@@ -241,7 +241,7 @@ class Calibrator:
             return
 
     def get_status(self, eventtime):
-        return {"running": self.running, "phase": self.phase,
+        return {"handoff_backend": "native-stage7-r1", "running": self.running, "phase": self.phase,
                 "message": self.message, "selected_slot": self.active_slot,
                 "candidate": self.candidate, "factory_feed": self.factory_feed,
                 "extruder": self.extruder, "completed": self.done,
@@ -545,60 +545,12 @@ class Calibrator:
         gcmd.respond_info("Original native feeder settings restored")
 
 
-# BEGIN CFSC_SILK_HANDOFF_GUARD_V1
-def _cfsc_silk_handoff_guard(cal, action, addr, num, stage, error_type):
-    """Handle only native stage 7 on the exact validated DXC silk profile.
-
-    The native caller has just queued G0 E5 F10 while the buffer was FULL.
-    Wait for that existing move; do not queue another extrusion or feed.
-    A cleared buffer plus a detected head makes the extra pulse redundant.
-    A persistent FULL state takes the existing native ActionError path.
-    Returning True means the local guard completed, not a CAN acknowledgement.
-    """
-    if (stage != 7 or cal.running or cal.extruder != "DXC"
-            or cal.factory_feed != 6
-            or cal.fingerprint != "4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5"):
-        return False
-    slot = "T%d%s" % (addr, num)
-    if cal.profile.get(slot, {}).get("feed_mm") != 6:
-        return False
-    c = cal.c
-    try:
-        material_id = c.box_state.get_tn_value(addr, "material_id", num)
-        material_name = c.material_data.get(material_id, {}).get("material_name", "")
-    except (AttributeError, KeyError, TypeError, ValueError):
-        # Cannot identify the material confidently; retain the native path.
-        return False
-    if material_name not in ("Generic PLA-Silk", "CR-Silk"):
-        return False
-
-    logging.info("CFSC_HANDOFF_GUARD v1: %s %s waiting for queued DXC move",
-                 slot, material_name)
-    c.gcode.run_script_from_command("M400")
-    if not c.printer_action.get_filament_sensor_state():
-        logging.warning("CFSC_HANDOFF_GUARD v1: %s head clear; stage 7 not sent", slot)
-        raise error_type("feeding into pointer sensor failed")
-    buffer_state = action.get_buffer_state(addr)
-    if not c.printer_action.get_filament_sensor_state():
-        logging.warning("CFSC_HANDOFF_GUARD v1: %s head cleared; stage 7 not sent", slot)
-        raise error_type("feeding into pointer sensor failed")
-    if buffer_state not in (0, 2):
-        logging.warning("CFSC_HANDOFF_GUARD v1: %s buffer=%r; no forced feed; native recovery",
-                        slot, buffer_state)
-        raise error_type("pointer sensor detected but buffer empty failed")
-    logging.info("CFSC_HANDOFF_GUARD v1: %s buffer=%s head detected; stage 7 omitted after local checks",
-                 slot, "middle" if buffer_state == 0 else "empty")
-    # Native caller will repeat its ordinary verification and final checks.
-    return True
-# END CFSC_SILK_HANDOFF_GUARD_V1
 
 def attach(ns, fingerprint):
     """Attach only to a validated native driver. Original module remains intact."""
     cls, action_cls, printer_cls = ns["MulticolorBoxController"], ns["BoxAction"], ns["PrinterAction"]
     fn = function_for_feed(action_cls.extrude_process, 4)
     factory_feed = feed_constant(fn)
-    if fingerprint == "4ab6afde0dd18fe011080ca4cdfe7bf100e1d79ec69e891249f1bc920fcd69a5" and factory_feed == 6:
-        logging.info("CFSC_HANDOFF_GUARD v1 available for active DXC silk profile")
     original_init = cls.__init__
     original_load = cls.extrude_material
     original_head = printer_cls.get_filament_sensor_state
@@ -644,9 +596,6 @@ def attach(ns, fingerprint):
         cal = holder.get("cal")
         if cal is not None and getattr(cal.c, "box_action", None) is self:
             record = cal.profile.get("T%d%s" % (addr, num), {})
-            if stage == 7 and not cal.running:
-                if _cfsc_silk_handoff_guard(cal, self, addr, num, stage, ns["ActionError"]):
-                    return cal.state_ok
             if cal.running or (stage == 7 and record.get("feed_mm", cal.factory_feed) != cal.factory_feed):
                 return cal.dispatch(self, addr, num, stage)
         return fn(self, addr, num, stage)
@@ -667,6 +616,7 @@ def attach(ns, fingerprint):
     action_cls.extrude_process = dispatch
     printer_cls.get_filament_sensor_state = head
     action_cls.get_measuring_wheel = wheel
+    logging.info("ALLIANCE NATIVE HANDOFF R1 ACTIVE: legacy silk guard removed; default stage-7 feed=%d mm", factory_feed)
 
 # BEGIN ALLIANCE_DOUBLE_CUT_V1
 def _alliance_double_cut_code(code):
