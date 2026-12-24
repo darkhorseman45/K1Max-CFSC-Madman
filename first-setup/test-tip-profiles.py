@@ -21,7 +21,8 @@ with tempfile.TemporaryDirectory() as tmp:
     g.update(CFG=cfg,CORE=core,idle=lambda *a:None,check_identity=lambda:None)
     state=copy.deepcopy(data)
     g['status']=lambda:{'revision':api['revision'](state),'profiles':state,'dirty':False,'external_change':False}
-    def reload():
+    def reload(rev):
+        assert rev==api['revision'](state), 'Missing or stale reload revision'
         state.clear();state.update(json.loads(cfg.read_bytes()))
     g['reload_live']=reload
     m['install']()
@@ -30,7 +31,9 @@ with tempfile.TemporaryDirectory() as tmp:
     m['install']()
     assert len(list((core/'tip-profile-backups').glob('*')))==1
     cfg.write_bytes(old);state.clear();state.update(data)
-    def fail():raise RuntimeError('mock reload failure')
+    def fail(rev):
+        assert rev==api['revision'](state)
+        raise RuntimeError('mock reload failure')
     g['reload_live']=fail
     try:m['install']()
     except RuntimeError:pass
@@ -58,3 +61,15 @@ with tempfile.TemporaryDirectory() as tmp:
     else:raise AssertionError('Should refuse config changed after staging')
     assert cfg.read_bytes()==old+b' '
 print('PASS: fresh USB stage, idempotence and changed-config refusal')
+
+# Exercise the actual HTTP request rather than replacing the request builder.
+import io
+rev=api['revision'](data)
+sent=[]
+def http(req,timeout):
+    sent.append(json.loads(req.data.decode())['script'])
+    return io.BytesIO(b'{"result":"ok"}')
+g['urlopen']=http
+m['reload_live'](rev)
+assert sent==['CFS_TIP_RELOAD REV='+rev]
+print('PASS: real request includes the exact required REV argument')

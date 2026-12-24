@@ -5,6 +5,7 @@ Fresh USB mode stages before first controlled restart; manual mode reloads live.
 """
 import hashlib, json, os, pathlib, runpy, stat, sys, tempfile, time
 from urllib.request import urlopen, Request
+from urllib.error import HTTPError
 P=pathlib.Path
 D=P('/usr/data')
 CORE=D/'K1Max-CFSC-Release'
@@ -23,10 +24,14 @@ def read_regular(path):
     return raw
 def get_status(url):
     with urlopen('http://127.0.0.1:7125/'+url,timeout=8) as f: return json.load(f)['result']['status']
-def reload_live():
-    payload=json.dumps({'script':'CFS_TIP_RELOAD'}).encode()
+def reload_live(rev):
+    need(isinstance(rev,str) and len(rev)==64 and all(c in '0123456789abcdef' for c in rev),'Invalid live Tip Lab revision')
+    payload=json.dumps({'script':'CFS_TIP_RELOAD REV='+rev}).encode()
     req=Request('http://127.0.0.1:7125/printer/gcode/script',data=payload,headers={'Content-Type':'application/json'})
-    with urlopen(req,timeout=30) as f: result=json.load(f)
+    try:
+        with urlopen(req,timeout=30) as f: result=json.load(f)
+    except HTTPError as e:
+        raise RuntimeError('Tip Lab HTTP %s: %s'%(e.code,e.read(2048).decode('utf-8','replace'))) from e
     need(result.get('result')=='ok', 'Tip Lab reload not confirmed: '+str(result))
 def idle(require_heaters_off=True):
     # Existing release safety checks; additionally check the status objects for custom operations.
@@ -103,14 +108,14 @@ def install():
     need(status()['revision']==lab['revision'],'Tip Lab changed while backing up')
     replace(api,old,PROFILE)
     try:
-        reload_live()
+        reload_live(lab['revision'])
         verify_active(api,data)
     except Exception as e:
         # Restore owned file only if unchanged; no motion or heater writes.
         if read_regular(CFG)==PROFILE:
             replace(api,PROFILE,old)
             try:
-                idle();reload_live();verify_active(api,old_data)
+                idle();reload_live(status()['revision']);verify_active(api,old_data)
             except Exception as rollback:
                 print('REVIEW: disk restored; live state not verified:',rollback,file=sys.stderr)
         raise RuntimeError('Tip Lab update failed: '+str(e)+'; backup: '+name)
