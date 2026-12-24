@@ -1,0 +1,50 @@
+name: Publish Barracuda U27 Resume fix
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/u27-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: barracuda-u27
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact UI update package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/u27"
+          mkdir -p "$out"
+          gh release download RC5.5 --pattern Alliance-Sick-Fish-Live-Preview-R1.zip --dir "$out"
+          python3 releases/u27/publish.py "$out" "$out/Alliance-Sick-Fish-Live-Preview-R1.zip"
+      - name: Publish verified incremental release without changing latest RC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/u27"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = RC5.5
+          gh release create U27 --target "$GITHUB_SHA" --draft --latest=false --title "U27 — Sick Fish Barracuda Resume button" --notes-file releases/u27/README.md "$out/K1Max-Guppy-Barracuda-U27.zip" "$out/madman-update.json"
+          rid="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name=="U27" and .draft==true) | .id')"
+          test -n "$rid"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$rid" > "$out/remote.json"
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          r=json.loads((p/'remote.json').read_text())
+          assert r['tag_name']=='U27' and r['draft']
+          a={x['name']:x for x in r['assets']}
+          for n in ('K1Max-Guppy-Barracuda-U27.zip','madman-update.json'):
+              b=(p/n).read_bytes()
+              assert a[n]['size']==len(b) and a[n]['digest']=='sha256:'+hashlib.sha256(b).hexdigest() and a[n]['state']=='uploaded'
+          print('PASS: both GitHub assets verified')
+          PY
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$rid" -F draft=false -F prerelease=false -f make_latest=false > "$out/published.json"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = RC5.5
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/U27" --jq '.tag_name' | grep -Fx U27

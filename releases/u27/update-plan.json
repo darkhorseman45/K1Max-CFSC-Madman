@@ -1,0 +1,19 @@
+{
+  "base_version": "U26",
+  "files": {
+    "binary.sha256": {
+      "new": "d834176900ca5ae8e92b100c50da000d194aa38354a6dd1be8cac51e6a7d77a2",
+      "old": "c8175d7953dd3ed2cc89187a0ddc118dbe3756888aa4043cf4f7afc2506a8d10"
+    },
+    "guppyscreen": {
+      "new": "c64aad1ae88afd089ab3460b42378aad5826b35215a4dc65c2314cfedba34c3a",
+      "old": "cbbf215ee60c4028aa28601e9e4fe7f6c97c0579e9ac556c414893ff93da1017"
+    },
+    "update-center.py": {
+      "new": "506c3107cfcee8507cc4d672c8e75ee09bf5b26735f6ec77f674613389e1cd87",
+      "old": "4595d6fd66dfeed8a7c4480c9e73afb4ef7a4629106e5a8123f88f8c42b77ea9"
+    }
+  },
+  "release": "U27",
+  "schema": 1
+}
