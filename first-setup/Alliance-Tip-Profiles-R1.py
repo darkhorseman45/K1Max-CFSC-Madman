@@ -23,7 +23,7 @@ def read_regular(path):
     need(len(raw)<=65536, 'Oversized file: '+str(path))
     return raw
 def get_status(url):
-    with urlopen('http://127.0.0.1:7125/'+url,timeout=8) as f: return json.load(f)['result']['status']
+    with urlopen('http://127.0.0.1:7125/printer/objects/query?'+url,timeout=8) as f: return json.load(f)['result']['status']
 def reload_live(rev):
     need(isinstance(rev,str) and len(rev)==64 and all(c in '0123456789abcdef' for c in rev),'Invalid live Tip Lab revision')
     payload=json.dumps({'script':'CFS_TIP_RELOAD REV='+rev}).encode()
