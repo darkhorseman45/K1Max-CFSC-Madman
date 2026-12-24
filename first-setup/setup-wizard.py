@@ -65,7 +65,7 @@ def report(**fields):
 
 def init():
     if not STATE.exists():
-        atomic(STATE, b'{"schema":1,"step":0,"complete":false,"steps":{}}\n')
+        atomic(STATE, b'{"schema":1,"step":0,"complete":false,"steps":{},"touch_calibration":"pending"}\n')
 
 
 def parse_cut(raw):

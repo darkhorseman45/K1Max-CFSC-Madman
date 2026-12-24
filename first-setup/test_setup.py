@@ -27,10 +27,16 @@ class SetupTest(unittest.TestCase):
             w.CFG.write_bytes(raw)
             with self.assertRaises(ValueError): w.stage_cut()
             self.assertEqual(w.CFG.read_bytes(),raw)
+    def test_preserve_in_progress(self):
+        raw=b'{"schema":1,"step":5,"complete":false,"steps":{"0":"acknowledged"},"extruder":"DXC"}'
+        w.atomic(w.STATE,raw)
+        w.init()
+        self.assertEqual(w.STATE.read_bytes(),raw)
     def test_init_does_not_reset(self):
         w.init()
         rec=w.read_json(w.STATE)
         self.assertFalse(rec['complete'])
+        self.assertEqual(rec['touch_calibration'],'pending')
         w.atomic(w.STATE,b'{"schema":1,"step":11,"complete":true,"steps":{}}')
         w.init()
         self.assertTrue(w.read_json(w.STATE)['complete'])

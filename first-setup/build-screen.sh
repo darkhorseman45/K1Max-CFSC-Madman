@@ -26,4 +26,4 @@ export PATH="$TOOLCHAIN:$PATH"
 export SOURCE_DATE_EPOCH=1798114742
 JOBS=6 sh build-cfsc.sh
 mips-linux-gnu-strip --strip-unneeded -o "$WORK/new-screen" build/bin/guppyscreen
-(cd "$WORK" && sha256sum -c "$HERE/screen.sha256")
+(cd "$WORK" && sha256sum -c "$HERE/screen-r11.sha256")

@@ -1,5 +1,6 @@
 #include "setup_wizard.h"
 #include "setup_return_model.h"
+#include "touch_alignment.h"
 #include "state.h"
 #include "cfs_model.h"
 #include "websocket_client.h"
@@ -28,6 +29,7 @@ bool offered=false;
 ReturnRoute back_route;
 lv_timer_t* wizard_timer=nullptr;
 unsigned idle_ticks=0;
+bool touch_active=false,touch_return_pending=false,touch_verified=false;
 std::map<std::string,std::function<void(const std::string&)>> tools;
 const char* titles[]={"Welcome","Network & time","Extruder","CFS-C detection","Spools & colors","Filament path","Homing","Bed level","Input shaping","Z offset","System check","Finish"};
 constexpr int count=12;
@@ -59,7 +61,28 @@ void worker(const char* action,const std::string& arg=""){
 }
 void hide(){if(panel){lv_obj_del(panel);panel=nullptr;info=nullptr;zones=nullptr;}}
 void render();
+bool needs_touch(){
+    auto it=record.find("touch_calibration");
+    return record["complete"]==false&&
+        (it==record.end()||(*it!="verified"&&*it!="skipped"));
+}
+void touch_closed(bool verified){
+    touch_active=false;touch_return_pending=true;touch_verified=verified;
+    if(wizard_timer)lv_timer_ready(wizard_timer);
+}
+bool start_touch(){
+    if(!needs_touch()||!printer_idle()||touch_active)return false;
+    if(!guppy_alignment_supported())return false;
+    if(!guppy_alignment_begin_setup(touch_closed))return false;
+    touch_active=true;hide();return true;
+}
+void offer(){if(!start_touch())render();}
 void msg(const std::string& s){if(info)lv_label_set_text(info,s.c_str());}
+void finish_touch(const char* outcome){
+    auto prev=record;record["touch_calibration"]=outcome;
+    if(!save()){record=prev;render();msg("Could not save touchscreen setup progress. Try again.");return;}
+    render();
+}
 void next(const char* outcome){
  if(!printer_idle()){msg("Printer is busy or disconnected. Wait for idle.");return;}
  auto prev=record;
@@ -79,10 +102,12 @@ lv_obj_t* label(const std::string& text,int x,int y,int w,const lv_font_t* font)
  auto* o=lv_label_create(panel);lv_obj_set_pos(o,x,y);lv_obj_set_width(o,w);lv_label_set_long_mode(o,LV_LABEL_LONG_WRAP);
  lv_obj_set_style_text_font(o,font,0);lv_obj_set_style_text_color(o,lv_color_hex(0xE5F9FC),0);lv_label_set_text(o,text.c_str());return o;
 }
-enum Act {NEXT=1,SKIP,BACK,LATER,DXC,STOCK,SYNC,CHECK,WIFI,SPOOLS,COLORS,PATH,HOME,MESH,SHAPE,ZOFF,RESET};
+enum Act {NEXT=1,SKIP,BACK,LATER,DXC,STOCK,SYNC,CHECK,WIFI,SPOOLS,COLORS,PATH,HOME,MESH,SHAPE,ZOFF,RESET,TOUCH,TOUCH_SKIP};
 void click(lv_event_t* e){
  auto a=static_cast<Act>(reinterpret_cast<intptr_t>(lv_event_get_user_data(e)));
  switch(a){
+ case TOUCH: if(!start_touch())msg("Touchscreen calibration unavailable or printer busy. Retry when idle.");break;
+ case TOUCH_SKIP: if(printer_idle())finish_touch("skipped");else msg("Wait until the printer is idle.");break;
  case NEXT: next("acknowledged");break;
  case SKIP: next("skipped");break;
  case BACK: if(record["step"].get<int>()>0){auto old=record;record["step"]=record["step"].get<int>()-1;if(save())render();else{record=old;msg("Could not save progress.");}}break;
@@ -92,7 +117,7 @@ void click(lv_event_t* e){
  case CHECK:worker("check");msg("Checking local services...");break;
  case WIFI:jump("wifi");break;case SPOOLS:jump("spools");break;case COLORS:jump("colors");break;case PATH:if(record.value("extruder",std::string("")).empty())msg("Go back and select your physical extruder first.");else jump("path");break;
  case HOME:jump("home");break;case MESH:jump("mesh");break;case SHAPE:jump("shape");break;case ZOFF:jump("zoffset");break;
- case RESET:{auto old=record;record={{"schema",1},{"step",0},{"complete",false},{"steps",json::object()}};if(save())render();else{record=old;msg("Could not reset setup progress.");}break;}
+ case RESET:{auto old=record;record={{"schema",1},{"step",0},{"complete",false},{"steps",json::object()},{"touch_calibration","pending"}};if(save())offer();else{record=old;msg("Could not reset setup progress.");}break;}
  }
 }
 void btn(const char* t,Act a,int x,int y,int w=240){
@@ -101,7 +126,7 @@ void btn(const char* t,Act a,int x,int y,int w=240){
  lv_obj_add_event_cb(b,click,LV_EVENT_CLICKED,reinterpret_cast<void*>(static_cast<intptr_t>(a)));
 }
 void update_info(){
- if(!panel||!info)return;
+ if(!panel||!info||needs_touch())return;
  int i=record["step"].get<int>();auto st=read(status);
  if(i==1){
    std::string t=std::string("Clock: ")+st.value("clock",std::string("Not checked"))+"\n"+st.value("time_sync",std::string("Waiting for network / automatic sync"));
@@ -122,9 +147,19 @@ void render(){
  lv_obj_set_style_bg_color(panel,lv_color_hex(0x10151E),0);lv_obj_set_style_bg_opa(panel,LV_OPA_COVER,0);lv_obj_clear_flag(panel,LV_OBJ_FLAG_SCROLLABLE);lv_obj_add_flag(panel,LV_OBJ_FLAG_CLICKABLE);
  label("SICK FISH BARRACUDA   /   FIRST SETUP",24,15,752,&lv_font_montserrat_16);
  if(record["complete"]==true){label("Setup is complete",24,64,752,&lv_font_montserrat_40);label("Start the guided setup again without resetting printer settings or calibration.",24,136,750,&lv_font_montserrat_20);info=label("",24,240,750,&lv_font_montserrat_16);btn("Run setup again",RESET,24,370);btn("Close",LATER,536,370);return;}
+ if(needs_touch()){
+   label("1 / 13     Touchscreen calibration",24,48,750,&lv_font_montserrat_40);
+   label("Calibrate the physical touchscreen first. Tap the nine crosshairs, save the correction, then pass the accuracy test. Fluidd mouse alignment is unchanged.",24,120,752,&lv_font_montserrat_20);
+   info=label("",24,280,752,&lv_font_montserrat_16);
+   if(guppy_alignment_supported())btn("Calibrate touchscreen",TOUCH,24,218,370);
+   else msg("Physical calibration is not supported on this display. You can skip this step.");
+   btn("Later",LATER,210,410,170);
+   btn("Skip calibration",TOUCH_SKIP,544,410,232);
+   return;
+ }
  int i=record["step"].get<int>();
- label(std::to_string(i+1)+" / "+std::to_string(count)+"     "+titles[i],24,48,750,&lv_font_montserrat_40);
- auto* bar=lv_bar_create(panel);lv_obj_set_pos(bar,24,98);lv_obj_set_size(bar,752,7);lv_bar_set_range(bar,0,count);lv_bar_set_value(bar,i+1,LV_ANIM_OFF);
+ label(std::to_string(i+2)+" / "+std::to_string(count+1)+"     "+titles[i],24,48,750,&lv_font_montserrat_40);
+ auto* bar=lv_bar_create(panel);lv_obj_set_pos(bar,24,98);lv_obj_set_size(bar,752,7);lv_bar_set_range(bar,0,count+1);lv_bar_set_value(bar,i+2,LV_ANIM_OFF);
  const char* desc[]={
  "Welcome to your custom K1 Max CFS-C. We'll check the network, hardware and calibration. No movement or heating starts automatically.",
  "Connect your printer to Wi-Fi if needed. The installer tries to synchronize the clock automatically; choose your time zone and retry if required.",
@@ -152,7 +187,7 @@ void render(){
  case 8:btn("Open input shaping",SHAPE,24,218,360);break;
  case 9:btn("Open Z offset",ZOFF,24,218,360);break;
  case 10:btn("Run checks",CHECK,24,218,360);worker("check");break;
- case 11:{int ok=0,skip=0;for(auto it=record["steps"].begin();it!=record["steps"].end();++it){if(it.value()=="skipped")++skip;else ++ok;}msg(std::to_string(ok)+" acknowledged / "+std::to_string(skip)+" skipped");break;}
+ case 11:{int ok=record.value("touch_calibration",std::string(""))=="verified"?1:0,skip=record.value("touch_calibration",std::string(""))=="skipped"?1:0;for(auto it=record["steps"].begin();it!=record["steps"].end();++it){if(it.value()=="skipped")++skip;else ++ok;}msg(std::to_string(ok)+" acknowledged / "+std::to_string(skip)+" skipped");break;}
  }
  if(i>0)btn("Back",BACK,24,410,170);
  btn("Later",LATER,210,410,170);
@@ -166,16 +201,24 @@ void return_from(const std::string& name){
  if(back_route.closed(name)&&wizard_timer)lv_timer_ready(wizard_timer);
 }
 void open(){
- if(!printer_idle())return;
+ if(!printer_idle()||touch_active||touch_return_pending)return;
  back_route.cancel();
  record=read(marker);
  if(!valid(record)){record={{"schema",1},{"step",0},{"complete",true},{"steps",json::object()}};}
- offered=true;render();
+ offered=true;offer();
 }
 void init(KWebSocketClient& ws){
  socket=&ws;
  wizard_timer=lv_timer_create([](lv_timer_t*){
    if(child>0&&waitpid(child,nullptr,WNOHANG)!=0)child=-1;
+   if(touch_active)return;
+   if(touch_return_pending){
+     if(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())){
+       touch_return_pending=false;
+       if(touch_verified)finish_touch("verified");else render();
+     }
+     return;
+   }
    if(panel){if(!printer_idle()){hide();return;}update_info();return;}
    if(back_route.requested){
      if(back_route.consume(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())))render();
@@ -183,7 +226,7 @@ void init(KWebSocketClient& ws){
    }
    if(offered)return;
    auto j=read(marker);if(!valid(j)||j["complete"]==true)return;
-   if(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())){if(++idle_ticks>=6){record=j;offered=true;render();}}
+   if(printer_idle()&&cfsc::idle(State::get_instance()->snapshot())){if(++idle_ticks>=6){record=j;offered=true;offer();}}
    else idle_ticks=0;
  },1000,nullptr);
 }
