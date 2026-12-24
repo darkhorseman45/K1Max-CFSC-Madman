@@ -1,0 +1,31 @@
+name: Finalize verified RC5.5 release
+on:
+  push:
+    paths:
+      - '.github/workflows/rc55-finalize.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify uploaded RC5.5 assets and publish exact draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/495545463" > /tmp/rc55.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/rc55.json'))
+          assert r['id']==495545463 and r['tag_name']=='RC5.5'
+          assert r['target_commitish']=='665fecc5ad11329a64cd88b100525806cceee86e'
+          expected=json.loads('''{"Alliance-Barracuda-USB-Installer-Development-R6.zip":[62742807,"sha256:2f00fff5c0a67c3f409bce0c62462700fc658167fbd3c9989ffaa0742665cd8c"],"Alliance-Barracuda-USB-Installer-Development-R6.zip.sha256":[118,"sha256:3898290c5d647bce264d8e5c411d4870f626bd5e977419d0f61784c69d371371"],"Alliance-K1Max-CFSC-Release-RC5.5.zip":[58359748,"sha256:3968e6893644227c2159e28ddd408346dcab0124c54196e337d7304bdfee45fa"],"Alliance-K1Max-CFSC-Release-RC5.5.zip.sha256":[104,"sha256:818cf7217b0146a067e8ac088e4d787a91d8725d28b2281ecedb035999d344af"],"Alliance-Sick-Fish-Live-Preview-R1.zip":[3194730,"sha256:a48bf781a804411c6acc90ce1a42cd25321e3f1741e56bdf27de6dbe21ccb13f"],"Alliance-Sick-Fish-Live-Preview-R1.zip.sha256":[105,"sha256:71d010ca2658c48669b97e2997764b486e8497d8364d4355eef81c031a8ffaac"],"Alliance-USB-Installation-Guide.md":[15495,"sha256:25fd19e14557b0ce98921189c16540fe00762d0bb3bb639ca7380d391a5d4de1"],"CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img":[224167016,"sha256:40976bb1db4332fc2b31e34340c252b40cfeef010b72f8e893f93effe16e1349"],"CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256":[115,"sha256:e530c0c252bf48d94fe0f93a80f2f6f8077141b9552ee71541dfacb4a2a0538f"],"RC5.5-validation.json":[5030,"sha256:55f5e0df5935c2fa6f46ecd8d2749a1592c91cac01ceafdff1babf1a61c1e311"]}''')
+          actual={a['name']:[a['size'],a['digest']] for a in r['assets'] if a['state']=='uploaded'}
+          assert actual==expected, 'Asset mismatch'
+          print('PASS: All ten uploaded release assets match approved digests.')
+          PY
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/495545463" -F draft=false -F prerelease=false -f make_latest=true > /tmp/published.json
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name' | grep -Fx RC5.5
+          echo "PASS: RC5.5 is public and latest."
