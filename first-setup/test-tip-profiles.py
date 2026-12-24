@@ -73,3 +73,17 @@ g['urlopen']=http
 m['reload_live'](rev)
 assert sent==['CFS_TIP_RELOAD REV='+rev]
 print('PASS: real request includes the exact required REV argument')
+
+# Test the real read-side request, too: first-boot stage and live install share this helper.
+queries=[]
+def read_http(url,timeout):
+    queries.append(url)
+    return io.BytesIO(b'{"result":{"status":{"probe":"ok"}}}')
+g['urlopen']=read_http
+for objects in ('box&extruder&heater_bed','cfs_tip_lab&cfs_calibration'):
+    assert m['get_status'](objects)=={'probe':'ok'}
+assert queries==[
+    'http://127.0.0.1:7125/printer/objects/query?box&extruder&heater_bed',
+    'http://127.0.0.1:7125/printer/objects/query?cfs_tip_lab&cfs_calibration',
+]
+print('PASS: real status requests use the full printer objects query URL')
