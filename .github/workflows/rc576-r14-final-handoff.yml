@@ -1,0 +1,65 @@
+name: RC5.7.6 setup beta / USB R14 final handoff
+on:
+  push:
+    branches: [rc576-r14-final-handoff]
+    paths: ['first-setup/**', '.github/workflows/rc576-r14-final-handoff.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc576-r14-final-handoff
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain SHA-verified R12 inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools
+          mkdir "$RUNNER_TEMP/rc574" "$RUNNER_TEMP/rc576"
+          gh release download RC5.7.4-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/rc574" --pattern Alliance-Barracuda-USB-Installer-Development-R12.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          echo "e0d8502e31c7435da4f81644e971d56f3bfbf4552bfff2309f3a363164552170  $RUNNER_TEMP/rc574/Alliance-Barracuda-USB-Installer-Development-R12.zip" | sha256sum -c -
+          echo "57b470bc46ca785279363f27cd9a878bd1c5497c4e0fab1adf9c0d3ed8f0d087  $RUNNER_TEMP/rc574/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img" | sha256sum -c -
+      - name: Build and validate R14
+        run: |
+          set -euxo pipefail
+          sudo python3 first-setup/r14/build-release-r14.py "$RUNNER_TEMP/rc574" "$RUNNER_TEMP/rc576"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/rc576"
+          cd "$RUNNER_TEMP/rc576"
+          sha256sum -c *.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RC5.7.6-setup-beta-offline
+          path: ${{ runner.temp }}/rc576/
+      - name: Publish verified separate prerelease (never latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          gh release create RC5.7.6-setup-beta --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title 'Sick Fish Barracuda RC5.7.6 setup beta — USB R14 final handoff' --notes-file first-setup/r14/README-R14.md "$RUNNER_TEMP"/rc576/*
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --slurp > "$RUNNER_TEMP/release-list.json"
+          python3 - "$RUNNER_TEMP/release-list.json" "$RUNNER_TEMP/release.json" <<'FIND'
+          import json,sys
+          matches=[r for page in json.load(open(sys.argv[1])) for r in page if r["tag_name"]=="RC5.7.6-setup-beta"]
+          assert len(matches)==1 and matches[0]["draft"]
+          json.dump(matches[0],open(sys.argv[2],"w"))
+          FIND
+          python3 - "$RUNNER_TEMP/rc576" "$RUNNER_TEMP/release.json" <<'CHECK'
+          import hashlib,json,pathlib,sys
+          root=pathlib.Path(sys.argv[1]);r=json.load(open(sys.argv[2]));assert r['draft'] and r['prerelease']
+          assets={a['name']:a for a in r['assets']}
+          for p in root.iterdir():
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+              a=assets[p.name];assert a['state']=='uploaded' and a['size']==p.stat().st_size and a['digest']=='sha256:'+h.hexdigest(),p.name
+          CHECK
+          ID=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/release.json")
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$ID" -F draft=false -F prerelease=true -f make_latest=false > "$RUNNER_TEMP/published.json"
+          python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));assert not r["draft"] and r["prerelease"];print(r["html_url"])' "$RUNNER_TEMP/published.json"
+
