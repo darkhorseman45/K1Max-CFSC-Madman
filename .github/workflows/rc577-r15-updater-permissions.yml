@@ -1,0 +1,60 @@
+name: U28 updater ownership / RC5.7.7 USB R15
+on:
+  push:
+    branches: [rc577-r15-updater-permissions]
+    paths: ['first-setup/r15/**', '.github/workflows/rc577-r15-updater-permissions.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc577-r15-updater-permissions
+  cancel-in-progress: false
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct exact owner screen and check directory repair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y zstd
+          mkdir "$RUNNER_TEMP/r7" "$RUNNER_TEMP/u28"
+          gh release download RC5.6-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r7" --pattern Alliance-K1Max-CFSC-Release-RC5.6-Setup-Beta.zip
+          unzip -p "$RUNNER_TEMP/r7/Alliance-K1Max-CFSC-Release-RC5.6-Setup-Beta.zip" Alliance-K1Max-CFSC-Release-RC5/addons/sick-fish-brand/guppyscreen > "$RUNNER_TEMP/r7-screen"
+          echo "7d5478ff46e4d37d516651dfa85e5e1e665c2b95a76984c20648990070a14b92  $RUNNER_TEMP/r7-screen" | sha256sum -c -
+          cat first-setup/r15/live-screen-parts/*.b64 | base64 -d > "$RUNNER_TEMP/live-screen.zst"
+          echo "8616086a5e9baad124837a83a5fc55e774f2473fc5c79e1f547fd91ce3be4581  $RUNNER_TEMP/live-screen.zst" | sha256sum -c -
+          zstd -d --patch-from="$RUNNER_TEMP/r7-screen" "$RUNNER_TEMP/live-screen.zst" -o "$RUNNER_TEMP/live-screen"
+          sudo python3 first-setup/r15/test-permissions.py addons/sick-fish-brand/update-center.py
+          python3 first-setup/r15/build-r15.py direct "$RUNNER_TEMP/live-screen" addons/sick-fish-brand/update-center.py "$RUNNER_TEMP/u28"
+      - name: Publish stable scoped U28 update (not latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash first-setup/r15/publish.sh U28 stable first-setup/r15/U28.md "$RUNNER_TEMP/u28" 'Sick Fish Barracuda U28 — Update Center ownership only'
+  usb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain exact published R14 and rebuild only ownership fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools
+          mkdir "$RUNNER_TEMP/r14" "$RUNNER_TEMP/r15"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/RC5.7.6-setup-beta" --jq .sha)" = b75268492e80b0fc4ed02bd10e2d14c72401433b
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.6-setup-beta" > "$RUNNER_TEMP/r14/release.json"
+          gh release download RC5.7.6-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r14" --pattern Alliance-K1Max-CFSC-Release-RC5.7.6-Setup-Beta.zip --pattern Alliance-Barracuda-USB-Installer-Development-R14.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          sudo python3 first-setup/r15/test-permissions.py addons/sick-fish-brand/update-center.py
+          sudo python3 first-setup/r15/build-r15.py usb "$RUNNER_TEMP/r14" "$RUNNER_TEMP/r15"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r15"
+          cd "$RUNNER_TEMP/r15"
+          sha256sum -c *.sha256
+      - name: Publish verified R15 prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash first-setup/r15/publish.sh RC5.7.7-setup-beta prerelease first-setup/r15/README-R15.md "$RUNNER_TEMP/r15" 'Sick Fish Barracuda RC5.7.7 setup beta — USB R15'
