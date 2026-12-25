@@ -1,0 +1,4 @@
+# RC5.7.7 setup beta — USB R15
+R15 is the exact published R14 installer payload with only the U28 Update Center private-directory ownership correction, plus its updated version/checksum bookkeeping. The native controller, screen, handoff, calibration, tip profiles, printer settings, network, and other software remain unchanged. The worker restores the private directory permissions when Update Center opens after native startup. Existing working configurations are not migrated or overwritten by this USB installer; for the owner-tested live U26 screen, use the separate U28 direct incremental update.
+
+The USB packaging verifies the published R14 input asset digests, every unchanged release file, the native RTOS and kernel, and SquashFS readback. Offline validation only; physical update/reboot validation pending.
