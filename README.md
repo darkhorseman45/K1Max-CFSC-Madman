@@ -1,5 +1,9 @@
 # Alliance Electronics • Sick Fish Barracuda
 
+## Hardware compatibility — 2023 K1 Max test platform
+
+This entire project is based on the owner's **2023 Creality K1 Max (S11 test system)**, using the motherboard installed in that specific printer, with the CFS-C system and DXC extruder. All physical testing and hardware compatibility statements refer to that test platform and its reviewed firmware configurations. Other production years, motherboard revisions or replacement boards, and other K1-series models have not been validated by this project. Do not assume compatibility from the K1 Max model name alone; verify your motherboard and the release-specific firmware requirements before installing.
+
 ## RC5.5 — Sick Fish Barracuda / USB R6 (December 23, 2026)
 
 [RC5.5 downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.5) · [RC5.5 instructions](wiki/RC5.5.md)
