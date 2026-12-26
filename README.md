@@ -2,7 +2,13 @@
 
 ## Hardware compatibility — 2023 K1 Max test platform
 
-This entire project is based on the owner's **2023 Creality K1 Max (S11 test system)**, using the motherboard installed in that specific printer, with the CFS-C system and DXC extruder. All physical testing and hardware compatibility statements refer to that test platform and its reviewed firmware configurations. Other production years, motherboard revisions or replacement boards, and other K1-series models have not been validated by this project. Do not assume compatibility from the K1 Max model name alone; verify your motherboard and the release-specific firmware requirements before installing.
+This entire project is based on the owner's **2023 Creality K1 Max (S11 test system)**, using its owner-confirmed physical motherboard **`CR4CU220812S11`**, with the CFS-C system and DXC extruder. All physical testing and hardware compatibility statements refer to that test platform and its reviewed firmware configurations. Other production years, motherboard revisions or replacement boards, and other K1-series models have not been validated by this project. Do not assume compatibility from the K1 Max model name alone; verify your motherboard and the release-specific firmware requirements before installing.
+
+## Why this project exists
+
+Sick Fish Barracuda is a ground-up integrated system built specifically around the reviewed K1 Max/CFS-C platform — not a loose set of cosmetic tweaks or unrelated macros. The project combines a purpose-designed touchscreen workflow, native CFS-C and DXC integration, measured calibration, boot provisioning, Fluidd mirror and camera integration, configuration tooling, update delivery, backup and recovery documentation, and a reproducible USB/manual installation pipeline. It deliberately retains Creality's native controller, firmware kernel/RTOS and supported hardware interfaces, as well as upstream GuppyScreen and Fluidd foundations. Those components have not been rewritten from scratch.
+
+The work reflects weeks of iterative hardware testing, failure diagnosis, calibration logs, compatibility checks, exact-baseline updates, and revision-by-revision improvements. Physical results are reported separately from offline validation; a new combined release is not automatically certified by a successful test of one component. The goal is a coherent, maintainable platform that other owners can install and configure for their own machines without copying the test printer's private settings.
 
 ## RC5.5 — Sick Fish Barracuda / USB R6 (December 23, 2026)
 
