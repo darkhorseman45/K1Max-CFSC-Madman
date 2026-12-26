@@ -1,0 +1,35 @@
+name: R16 G-code-only USB package
+on:
+  push:
+    branches: [r16-gcode-package]
+    paths: ['first-setup/r16-gcode/**', 'first-setup/r16/Alliance-Orca-End.gcode', '.github/workflows/r16-gcode-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r16-gcode-package
+  cancel-in-progress: false
+jobs:
+  usb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build against exact published R16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools python3-jinja2
+          mkdir "$RUNNER_TEMP/r16" "$RUNNER_TEMP/r16-gcode"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/RC5.7.8-setup-beta" --jq .sha)" = 4f34bca9cb672772bd54ffe54a3f7e6b7e86492c
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.8-setup-beta" > "$RUNNER_TEMP/r16/release.json"
+          gh release download RC5.7.8-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r16" --pattern Alliance-K1Max-CFSC-Release-RC5.7.8-Setup-Beta.zip --pattern Alliance-Barracuda-USB-Installer-Development-R16.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          sudo /usr/bin/python3 first-setup/r16-gcode/build-gcode.py usb "$RUNNER_TEMP/r16" "$RUNNER_TEMP/r16-gcode"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r16-gcode"
+          cd "$RUNNER_TEMP/r16-gcode"
+          sha256sum -c *.sha256
+      - name: Publish G-code packaging edition without replacing R16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash first-setup/r15/publish.sh RC5.7.8-setup-beta-gcode prerelease first-setup/r16-gcode/README.md "$RUNNER_TEMP/r16-gcode" 'Sick Fish Barracuda RC5.7.8 — USB R16 G-code package'
