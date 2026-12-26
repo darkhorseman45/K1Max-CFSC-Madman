@@ -1,0 +1,35 @@
+name: RC5.7.8 setup beta / USB R16
+on:
+  push:
+    branches: [rc578-r16-verified-wipe]
+    paths: ['first-setup/r16/**', '.github/workflows/rc578-r16-verified-wipe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc578-r16-verified-wipe
+  cancel-in-progress: false
+jobs:
+  usb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build against exact published R15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools zstd python3-jinja2
+          mkdir "$RUNNER_TEMP/r15" "$RUNNER_TEMP/r16"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/RC5.7.7-setup-beta" --jq .sha)" = eabb8739331bdfd0cb53cf16ccef0dd74ccd7dfd
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.7-setup-beta" > "$RUNNER_TEMP/r15/release.json"
+          gh release download RC5.7.7-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r15" --pattern Alliance-K1Max-CFSC-Release-RC5.7.7-Setup-Beta.zip --pattern Alliance-Barracuda-USB-Installer-Development-R15.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          sudo /usr/bin/python3 first-setup/r16/build-r16.py usb "$RUNNER_TEMP/r15" "$RUNNER_TEMP/r16"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r16"
+          cd "$RUNNER_TEMP/r16"
+          sha256sum -c *.sha256
+      - name: Publish verified R16 prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash first-setup/r15/publish.sh RC5.7.8-setup-beta prerelease first-setup/r16/README-R16.md "$RUNNER_TEMP/r16" 'Sick Fish Barracuda RC5.7.8 — USB R16'
