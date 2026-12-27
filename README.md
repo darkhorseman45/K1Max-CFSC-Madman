@@ -20,6 +20,8 @@ R18 includes the owner's tested three-step Generic PLA-Silk formula, Tip Lab-con
 
 The owner tested the backend and formula on his 2023 S11 machine. The complete USB build and panel transaction passed offline validation; the new combined image and panel delivery route have not yet been physically tested.
 
+**R18 maintenance fix:** [DXC Calibration Recovery R1](first-setup/r18-calibration-recovery-r1/README.md) — stop the feeder after a rejected post-switch calibration handoff, without changing saved profiles or normal color changes.
+
 ## RC5.7.9 — Sick Fish Barracuda / USB R17 (December 26, 2026)
 
 [Latest R17 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.9-setup-beta) · [R17 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc579-r17-tested-rollup/first-setup/r17)

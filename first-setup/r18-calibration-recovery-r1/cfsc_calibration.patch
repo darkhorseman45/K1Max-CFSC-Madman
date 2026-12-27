@@ -1,0 +1,47 @@
+--- a/cfsc_calibration.py
++++ b/cfsc_calibration.py
+@@ -860,34 +860,16 @@
+     cal._phase("Post-feed",slot+": advance %d mm"%cal.candidate)
+     try:
+         result=_alliance_dxc_gentle_forward(cal, controller, addr, a, cal.candidate, handoff_extrusion)
+-    except error_type as exc:
+-        if (str(exc)!="CFS-C系统出现异常错误 addr:%d"%addr
+-                or cal._physical()!=(1,0)):
+-            raise
+-        cal._phase("Retry",slot+": repeat native head approach")
+-        a.set_box_mode(addr,"IDLE")
+-        if not controller.printer_action.get_filament_sensor_state():
+-            result=a.extrude_process(addr,num,4)
+-            if result!=cal.state_ok:
+-                raise error_type("Native head re-approach start failed")
+-            for remaining in range(900,0,-1):
+-                if remaining%10==0:
+-                    result=a.extrude_process(addr,num,5)
+-                    if result!=cal.state_ok:
+-                        if result not in (10,11) and controller.printer_action.get_filament_sensor_state():
+-                            a.set_box_mode(addr,"IDLE")
+-                            break
+-                        raise error_type("Native head re-approach failed: 0x%02x"%result)
+-                if controller.printer_action.get_filament_sensor_state():
+-                    break
+-                controller.reactor.pause(controller.reactor.monotonic()+0.1)
+-            else:
+-                a.set_box_mode(addr,"IDLE")
+-                raise error_type("Native head re-approach timed out")
+-        cal._phase("Post-feed",slot+": retry %d mm"%cal.candidate)
+-        result=_alliance_dxc_gentle_forward(cal, controller, addr, a, cal.candidate, handoff_extrusion)
+-    if result!=cal.state_ok:
+-        raise error_type("CFS forward %d mm rejected: 0x%02x"%(cal.candidate,result))
++        if result!=cal.state_ok:
++            raise error_type("CFS forward %d mm rejected: 0x%02x"%(cal.candidate,result))
++    except error_type:
++        try:
++            a.emergency_stop_box(addr)
++            logging.warning("ALLIANCE CAL RECOVERY R1: %s feeder stop sent; failed handoff not retried",slot)
++        except Exception as stop_error:
++            logging.exception("ALLIANCE CAL RECOVERY R1: %s feeder stop failed",slot)
++            raise error_type("Calibration feeder stop failed; stop printer and inspect CFS-C") from stop_error
++        raise
+     cal._phase("Filling buffer",slot+": native buffer fill")
+     result=a.extrude_process(addr,num,6)
+     if result!=cal.state_ok:
