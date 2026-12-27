@@ -1,0 +1,18 @@
+{
+  "tests/test_staging.py": {
+    "old": "6e89d323b409b281c37a4a99147124b6987111e99e184bc894bb46b6b26abd0d",
+    "new": "dfaa2b04367774d8eddfb56606f708fd44209032760ff2f838496120838c5fa3"
+  },
+  "tests/test_r16.py": {
+    "old": "16079f541448360b6b018fcef051cab33f9ae76f94c692bca173188e83547cce",
+    "new": "fa50534270a676211e7347fb08ab979b27400ea97f056a7c33f4e96f5306e6a4"
+  },
+  "payload/backend/cfsc_calibration.py": {
+    "old": "491c8cedcc7b1c2f3d8a16706b4cd10c996b8b9b78f8ed8a0b1c5d19c06a8635",
+    "new": "6695b603d1b983649ccb127da601eb2acb436d9aae575d3bd22c04c986e4e0a2"
+  },
+  "addons/sick-fish-brand/update-center.py": {
+    "old": "704ff02ef059d8dbf6a4dc58aa5fab2f38aa16a9be6478956618e8ebcda1f6a3",
+    "new": "e79880a0f7810eecc582ee6951a8bfbe7eb79011bc8ecc74c63b6918e7fb73f7"
+  }
+}
