@@ -10,6 +10,12 @@ Sick Fish Barracuda is a ground-up integrated system built specifically around t
 
 The work reflects weeks of iterative hardware testing, failure diagnosis, calibration logs, compatibility checks, exact-baseline updates, and revision-by-revision improvements. Physical results are reported separately from offline validation; a new combined release is not automatically certified by a successful test of one component. The goal is a coherent, maintainable platform that other owners can install and configure for their own machines without copying the test printer's private settings.
 
+## RC5.7.9 — Sick Fish Barracuda / USB R17 (December 26, 2026)
+
+[Latest R17 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.9-setup-beta) · [R17 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc579-r17-tested-rollup/first-setup/r17)
+
+R17 consolidates the approved startup/homing, native bed mesh, touchscreen resume and initialization, end-of-print, direct Z-offset, 40 mm cut length, and Generic PLA tip-forming revisions. The fresh USB image and manual installation ZIP passed reproducible offline build validation for the reviewed 2023 S11 test platform; the combined USB image has not yet been physically flashed, and the latest Generic PLA tail adjustment is still undergoing print validation. Existing installations with these patches already applied do not need to reinstall. Automatic in-place migration to R17 through Update Center is not included in this release.
+
 ## RC5.5 — Sick Fish Barracuda / USB R6 (December 23, 2026)
 
 [RC5.5 downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.5) · [RC5.5 instructions](wiki/RC5.5.md)
