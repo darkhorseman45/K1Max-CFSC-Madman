@@ -1,0 +1,37 @@
+name: R17 verified USB and manual release
+on:
+  push:
+    branches: [rc579-r17-tested-rollup]
+    paths: ['first-setup/r17/**', '.github/workflows/rc579-r17.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc579-r17
+  cancel-in-progress: false
+jobs:
+  usb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify the published R16 G-code release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools zstd python3-jinja2
+          mkdir "$RUNNER_TEMP/r16" "$RUNNER_TEMP/r17"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/RC5.7.8-setup-beta-gcode" --jq .sha)" = a647f7f2695e86dfac370019fa9c8b6f3221c50d
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.8-setup-beta-gcode" > "$RUNNER_TEMP/r16/release.json"
+          gh release download RC5.7.8-setup-beta-gcode --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r16" --pattern Alliance-K1Max-CFSC-Release-RC5.7.8-Setup-Beta-GCode.zip --pattern Alliance-Barracuda-USB-Installer-Development-R16-GCode.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          sudo /usr/bin/python3 first-setup/r17/build-r17.py usb "$RUNNER_TEMP/r16" "$RUNNER_TEMP/r17"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r17"
+          cd "$RUNNER_TEMP/r17"
+          sha256sum -c *.sha256
+      - name: Publish the checksum-verified R17 beta without replacing R16
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view RC5.7.9-setup-beta --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          bash first-setup/r15/publish.sh RC5.7.9-setup-beta prerelease first-setup/r17/README.md "$RUNNER_TEMP/r17" 'Sick Fish Barracuda RC5.7.9 — USB R17'

@@ -1,0 +1,74 @@
+{
+  "FIRST-SETUP.md": {
+    "new": "e69fce8515f33f0edf7bcd4e17b68a5fc24b7ba415e53e186f2f4da8839ed5d6",
+    "old": "763fd46a16e48f54b3a925e474f26b01a8c86087e8dcb1bbabbf5aabbcbabcd0"
+  },
+  "R17-README.md": {
+    "new": "cca7590ec966b943030240887d99376e9a47372ab0796a42db0e07d9c77d624a",
+    "old": null
+  },
+  "addons/sick-fish-brand/update-center.py": {
+    "new": "c89500ab491b65fea89334f992f02a0b3f7f05cc6dc1c0533931680b747ab707",
+    "old": "cd9e560c5e8f959af61160375af474654e244e3f1e49dd91b8ac6e91fbf7951f"
+  },
+  "install-release.py": {
+    "new": "5a744999972de65a4fa009d14d49eca76c2c1b6587beca1e03a1d5b54b35693f",
+    "old": "2d718e65c400d0bb3d9a80c325b7e78fe070b3929e1b00b17b9bff66e476bd14"
+  },
+  "optional/Alliance-Tip-Profiles-R1.py": {
+    "new": "aeff85aac58638a77dcdb0bd413a9b34c0d2b3e3eb52a494ae4a2801cee13a10",
+    "old": "d0f2cc2dc510d4f6717ca7a0994fc8b5e886931bf3d562a76a7ae4e4ba351e1a"
+  },
+  "optional/K1Max-Macro-Pack-v1/SHA256SUMS": {
+    "new": "bff0134d3115fe6d4a8fc24620a7c58c42da902f2e7c2dd0a80a72c11135d0ed",
+    "old": "81fa8fc1f72509cb8e8de01fc03897f15c12a538ade91f2a095218c2150904cb"
+  },
+  "optional/K1Max-Macro-Pack-v1/config/30_paper_offset.cfg": {
+    "new": "439dbea4fbd0a484a841c2078f1d71b5e8cf30890f687431da53f797c68b537e",
+    "old": "1a34c813cb23a18a8ebc2fe4b76231a0b7ae5cddf2c3295203d5311ffeb05398"
+  },
+  "optional/K1Max-Macro-Pack-v1/config/70_wipe_purge.cfg": {
+    "new": "6af368b0c9f039a1dbd2c11b9567df805e8034227c0f7e7a356d5992413973f7",
+    "old": "75f031b2c940f3eeef94a1732ed742b97ad2b3c1e3f3f0cfdfa0512725a6e581"
+  },
+  "optional/K1Max-Macro-Pack-v1/install.py": {
+    "new": "44f84a89c2d8adc1adc33166e03497a8b4fd18e6f5a7b4834a659d2970659403",
+    "old": "4c2960085f37627fbaa64ec86d436454376839e4dd3aa4cb6a5b3447ab5d1d21"
+  },
+  "optional/K1Max-Macro-Pack-v1/self_test.py": {
+    "new": "71aedce5c19ab614376bc1b45b284aeb2b3bcf49a608c5cfc605879631c90646",
+    "old": "5ee92a3f979eb8d9c614df3506c35780bfda8ffafea79d2ee87de54ddf9dc3bd"
+  },
+  "payload/backend/cfsc_calibration.py": {
+    "new": "a3e880f141ed6ae75d34aa713bd762ed55a59a00abcc8e5d57d058b2d435e52e",
+    "old": "5a3d62512b50e57ec2184a0c335fd6ab24b3fe68f555c8d4bf600cc0abdcac3f"
+  },
+  "payload/guppy/setup-wizard.py": {
+    "new": "6fb6c12df8807c088d5d1cf79c81562cf2fd22cf3ffe4bfc8538b30c5d01e8ff",
+    "old": "b8510bb4e41a708514aeab2b0211ce449e8a516b19336d997affb5e5cab8913d"
+  },
+  "runtime/control.py": {
+    "new": "1cc96f64f8087e642964250db572bb74ab4df392aee9c7642084028aa07b8e15",
+    "old": "dcf094c9089b6c578360d691c80d4d17af5b77fe5dcc6d2850a163ee50e85297"
+  },
+  "runtime/end_print_idle.py": {
+    "new": "abca703c590d51cadeac72de710325ef6ce845ab19ede0a25e202b0c49dd12ec",
+    "old": null
+  },
+  "source/r17-screen-overlay.zip": {
+    "new": "b8af27315b44fdde729c18f8b9e96a0c4d8f114ac035b74cdd60f7d4cff22c97",
+    "old": null
+  },
+  "tests/test_r16.py": {
+    "new": "9888636925180c93d6faab284bcb007e65b2ed2e1ce6874a50e773f06b0cd9ba",
+    "old": "3b2da83518efa2d029d17241bbafe4880b56f6340a266bb04a5af72241467dde"
+  },
+  "tests/test_staging.py": {
+    "new": "e1453bb68831325780a5939d08fca98021a777c431d96c2f550012c0e6683715",
+    "old": "d31b75f76cf1bf0e7b298fd4e270f387c260873e24e400b49db533df92b1961f"
+  },
+  "tests/test_wipe_macros.py": {
+    "new": "3660c046bece0abef5f106e02f0b960886b51e2cea5c266c9cff7a4691312f84",
+    "old": "3663b58fbf7a11512889ab0b6be94c52e0e99ee5b4b3c11be6fe351e561aa3ed"
+  }
+}
