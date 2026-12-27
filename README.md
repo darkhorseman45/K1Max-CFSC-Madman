@@ -10,6 +10,14 @@ Sick Fish Barracuda is a ground-up integrated system built specifically around t
 
 The work reflects weeks of iterative hardware testing, failure diagnosis, calibration logs, compatibility checks, exact-baseline updates, and revision-by-revision improvements. Physical results are reported separately from offline validation; a new combined release is not automatically certified by a successful test of one component. The goal is a coherent, maintainable platform that other owners can install and configure for their own machines without copying the test printer's private settings.
 
+## RC5.7.11 — Sick Fish Barracuda / USB R19 (December 27, 2026)
+
+[Latest R19 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.11-setup-beta) · [R19 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5711-r19-calibration-recovery/first-setup/r19)
+
+R19 integrates only DXC Calibration Recovery R1. When the post-switch forward feed command fails, the calibrator sends the existing native feeder-stop command and aborts the failed handoff instead of attempting another feed. All successful calibration behavior, normal print color changes, saved profiles and R18 functionality are unchanged. The owner successfully recalibrated slot A at 3 mm after applying the patch and fully power-cycling the printer/CFS-C; the stop-on-failure path has been checked offline.
+
+**Existing R18/U33 installations:** while idle, unloaded and with heaters off, install [U34](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/U34), then check again and install [U35](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/U35). No saved configuration is rewritten. U35 restarts Klipper only if the calibrator needs updating. Fresh USB R19 installations include U35 directly. The combined USB and new panel transport passed offline validation and have not yet been installed on physical hardware.
+
 ## RC5.7.10 — Sick Fish Barracuda / USB R18 (December 27, 2026)
 
 [Latest R18 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.10-setup-beta) · [R18 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5710-r18-tested-rollup/first-setup/r18)
