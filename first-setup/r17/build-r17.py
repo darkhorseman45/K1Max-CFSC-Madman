@@ -20,11 +20,15 @@ def screen(raw):
 
 def patch_release(src,dst):
     old=files(src);rows=manifest(old);changes={};plan=json.loads((HERE/'changes.json').read_text())
+    mismatches=[n for n,r in plan.items() if (digest(old[ROOT+n]) if ROOT+n in old else None)!=r['old']]
+    need(not mismatches,'R16 baseline differs: '+', '.join(mismatches))
     for n,r in plan.items():
-        k=ROOT+n;need((digest(old[k]) if k in old else None)==r['old'],'R16 baseline differs: '+n)
+        k=ROOT+n
         raw=(HERE/'files'/n).read_bytes();need(digest(raw)==r['new'],'R17 payload differs: '+n)
         if n.endswith('.py'):ast.parse(raw.decode(),filename=n,feature_version=(3,8));compile(raw,n,'exec')
         changes[k]=raw
+    # The published baseline's archival instructions are preserved byte-for-byte.
+    changes[ROOT+'FIRST-SETUP.md']=changes[ROOT+'R17-README.md']+b'\n---\n\n'+old[ROOT+'FIRST-SETUP.md']
     changes[ROOT+SCREEN_PATH]=screen(old[ROOT+SCREEN_PATH]);seen=set();updated=[]
     for row in rows:
         _,n=row.split('  ',1);k=ROOT+n;seen.add(k);updated.append(digest(changes[k])+'  '+n if k in changes else row)
