@@ -1,0 +1,22 @@
+{
+  "optional/Alliance-Tip-Profiles-R1.py": {
+    "old": "aeff85aac58638a77dcdb0bd413a9b34c0d2b3e3eb52a494ae4a2801cee13a10",
+    "new": "354f5308fd012e61b4bfc7ba034a139a300679b446d542c0c29f8dd011c24174"
+  },
+  "payload/backend/cfsc_calibration.py": {
+    "old": "a3e880f141ed6ae75d34aa713bd762ed55a59a00abcc8e5d57d058b2d435e52e",
+    "new": "491c8cedcc7b1c2f3d8a16706b4cd10c996b8b9b78f8ed8a0b1c5d19c06a8635"
+  },
+  "addons/sick-fish-brand/update-center.py": {
+    "old": "c89500ab491b65fea89334f992f02a0b3f7f05cc6dc1c0533931680b747ab707",
+    "new": "704ff02ef059d8dbf6a4dc58aa5fab2f38aa16a9be6478956618e8ebcda1f6a3"
+  },
+  "tests/test_staging.py": {
+    "old": "e1453bb68831325780a5939d08fca98021a777c431d96c2f550012c0e6683715",
+    "new": "6e89d323b409b281c37a4a99147124b6987111e99e184bc894bb46b6b26abd0d"
+  },
+  "tests/test_r16.py": {
+    "old": "9888636925180c93d6faab284bcb007e65b2ed2e1ce6874a50e773f06b0cd9ba",
+    "new": "16079f541448360b6b018fcef051cab33f9ae76f94c692bca173188e83547cce"
+  }
+}
