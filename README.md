@@ -10,6 +10,16 @@ Sick Fish Barracuda is a ground-up integrated system built specifically around t
 
 The work reflects weeks of iterative hardware testing, failure diagnosis, calibration logs, compatibility checks, exact-baseline updates, and revision-by-revision improvements. Physical results are reported separately from offline validation; a new combined release is not automatically certified by a successful test of one component. The goal is a coherent, maintainable platform that other owners can install and configure for their own machines without copying the test printer's private settings.
 
+## RC5.7.10 — Sick Fish Barracuda / USB R18 (December 27, 2026)
+
+[Latest R18 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.10-setup-beta) · [R18 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5710-r18-tested-rollup/first-setup/r18)
+
+R18 includes the owner's tested three-step Generic PLA-Silk formula, Tip Lab-controlled print profiles, the approved native Silk pullback retry and second dry cutter cycle, successful EOF active-file/status clearing without deleting G-code, and permanent Tip Lab save ownership correction. All R17 motion, screen, cutter length, macro, mesh and configuration behavior outside these requested changes is retained. Existing custom Tip Lab profiles are preserved by the panel update.
+
+**Existing R17/U31 installations:** while idle, unloaded and with heaters off, open Update Center, check updates and install [U32](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/U32), the worker-only bridge. Once the screen returns, check updates again and install [U33](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/U33), the R18 backend. Klipper restarts once if required. The panel update is restricted to the reviewed baseline; a fresh R18 USB install includes U33 directly.
+
+The owner tested the backend and formula on his 2023 S11 machine. The complete USB build and panel transaction passed offline validation; the new combined image and panel delivery route have not yet been physically tested.
+
 ## RC5.7.9 — Sick Fish Barracuda / USB R17 (December 26, 2026)
 
 [Latest R17 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.9-setup-beta) · [R17 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc579-r17-tested-rollup/first-setup/r17)
