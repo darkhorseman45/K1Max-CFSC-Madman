@@ -1,0 +1,55 @@
+name: R20 verify and publish existing U36 draft
+on:
+  push:
+    branches: [rc5712-r20-filament-rollup]
+    paths: ['.github/workflows/rc5712-r20-publish-bridge.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the existing draft and publish only U36
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          dir="$RUNNER_TEMP/u36"
+          mkdir "$dir"
+          gh api "repos/$GITHUB_REPOSITORY/releases/501339809" > "$dir/release.json"
+          python3 - "$dir/release.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['id']==501339809 and r['tag_name']=='U36' and r['draft'] and not r['prerelease'] and r['target_commitish']=='d6cf8e01c533129cdae909e2c2bf04e6d24e3594'
+          expected={'K1Max-Guppy-Barracuda-U36.zip':(960345338,3281451,'4f6332da08b167f8a71da25a11100efd64b3ad9eb23c79bba464505de64076a4'),'K1Max-Guppy-Barracuda-U36.zip.sha256':(960345329,96,'30ccc620bb121063501cb25cb31421311cea47199fcff97d22576c5c679d19b4'),'madman-update.json':(960345326,231,'c392d93ed08a2b214d7486508ec49e7a6a6116d131c0b198eb1e67a900f22181')}
+          assert {a['name']:(a['id'],a['size'],a['digest'].removeprefix('sha256:')) for a in r['assets'] if a['state']=='uploaded'}==expected
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/960345338" -H 'Accept: application/octet-stream' > "$dir/K1Max-Guppy-Barracuda-U36.zip"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/960345329" -H 'Accept: application/octet-stream' > "$dir/K1Max-Guppy-Barracuda-U36.zip.sha256"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/960345326" -H 'Accept: application/octet-stream' > "$dir/madman-update.json"
+          (cd "$dir"; sha256sum -c K1Max-Guppy-Barracuda-U36.zip.sha256)
+          python3 - "$dir" <<'PY'
+          import pathlib,json,hashlib,zipfile,sys
+          p=pathlib.Path(sys.argv[1])
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          name='K1Max-Guppy-Barracuda-U36.zip'
+          assert h((p/name).read_bytes())=='4f6332da08b167f8a71da25a11100efd64b3ad9eb23c79bba464505de64076a4'
+          assert h((p/(name+'.sha256')).read_bytes())=='30ccc620bb121063501cb25cb31421311cea47199fcff97d22576c5c679d19b4'
+          assert h((p/'madman-update.json').read_bytes())=='c392d93ed08a2b214d7486508ec49e7a6a6116d131c0b198eb1e67a900f22181'
+          m=json.loads((p/'madman-update.json').read_bytes())
+          assert m==dict(schema=1,kind='incremental',product='K1Max-CFS-C-Madman',base_version='U35',release='U36',asset=name,sha256=h((p/name).read_bytes()))
+          with zipfile.ZipFile(p/name) as z:
+              assert len(z.namelist())==4 and set(z.namelist())=={'update-plan.json','guppyscreen','binary.sha256','update-center.py'}
+              screen=z.read('guppyscreen');sums=z.read('binary.sha256');worker=z.read('update-center.py')
+              assert h(screen)=='ba32967a3eeb63051155cc8612cd0993aec8fb8d8853028f7e27b6fe4b42a11d'
+              assert sums==(h(screen)+'  guppyscreen\n').encode()
+              assert worker==pathlib.Path('first-setup/r20/update-center-u36.py').read_bytes()
+              plan=json.loads(z.read('update-plan.json'))
+              assert plan==dict(schema=1,base_version='U35',release='U36',files={'guppyscreen':dict(old=h(screen),new=h(screen)),'binary.sha256':dict(old=h(sums),new=h(sums)),'update-center.py':dict(old='e79880a0f7810eecc582ee6951a8bfbe7eb79011bc8ecc74c63b6918e7fb73f7',new=h(worker))})
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.12-setup-beta" --jq 'select(.draft == false) | .tag_name' | grep -x RC5.7.12-setup-beta
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/U37" --jq 'select(.draft == false) | .tag_name' | grep -x U37
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/501339809" -F draft=false -F prerelease=false -f make_latest=false > "$dir/published.json"
+          python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));assert r["id"]==501339809 and r["tag_name"]=="U36" and not r["draft"] and not r["prerelease"];print(r["html_url"])' "$dir/published.json"
