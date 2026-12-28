@@ -16,9 +16,19 @@ The work reflects weeks of iterative hardware testing, failure diagnosis, calibr
 
 **Every installation must be configured for its own printer.** Complete the setup wizard and calibrate your CFS-C filament paths, Z offset, wipe/purge geometry and bed mesh on your own machine. The included tip-forming formulas are **starting points**, not universal settings. We strongly encourage owners to use Tip Forming Lab, adjust each material and save the results. Aim for a clean, narrow, pointed tip with very little or no stringing, proper DXC release and smooth return through the cutter. Verify your settings in a supervised multicolor print. Do not force a jam or bypass protective sensor and cutter checks.
 
+## RC5.7.12 — Sick Fish Barracuda / USB R20 (December 28, 2026)
+
+[**Latest R20 release and downloads**](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.12-setup-beta) · [Ready-to-install USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.7.12-setup-beta/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img) · [USB image SHA-256](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.7.12-setup-beta/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img.sha256) · [R20 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/d6cf8e01c533129cdae909e2c2bf04e6d24e3594/first-setup/r20)
+
+R20 consolidates the exact shared Filament Parity and DXC Release R3 routines, while retaining the R19 calibration recovery, previously approved cutter, save permissions, end-of-print, homing, bed mesh, wipe/purge, Z-offset and screen fixes. The two fresh-install Generic PLA and PLA-Silk formulas are starting points, not universal recipes. Existing saved values are preserved. All four slots passed the owner's Tip Lab tests, and the owner tested the backend with multicolor printing; occasional feed/return and cutter path faults were still observed. See the release notes for the exact recipe, setup instructions and validation scope.
+
+**Existing R19/U35 installations:** when idle, unloaded and heaters off, install U36 (compatibility bridge) first, then check again to install U37 (shared filament backend). The exact already-installed backend does not require another Klipper restart; otherwise U37 restarts Klipper once. Existing custom profiles and settings are retained, and unknown revisions are rejected. Fresh R20 USB/manual installations include U37. Earlier supported, unmodified versions follow the existing incremental route through U35 first.
+
+The combined USB image and both update archives passed offline verification, including unchanged native kernel/RTOS payloads, unchanged screen binary and profile-preservation checks. The complete R20 fresh flash and U36/U37 delivery have not been tested on physical hardware. The reviewed test machine is the 2023 K1 Max with CR4CU220812S11 motherboard and CFS-C/DXC, using K1MAX_V1.1.0.27.20260703. Prior releases remain available for recovery.
+
 ## RC5.7.11 — Sick Fish Barracuda / USB R19 (December 27, 2026)
 
-[Latest R19 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.11-setup-beta) · [R19 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5711-r19-calibration-recovery/first-setup/r19)
+[R19 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.11-setup-beta) · [R19 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5711-r19-calibration-recovery/first-setup/r19)
 
 R19 integrates only DXC Calibration Recovery R1. When the post-switch forward feed command fails, the calibrator sends the existing native feeder-stop command and aborts the failed handoff instead of attempting another feed. All successful calibration behavior, normal print color changes, saved profiles and R18 functionality are unchanged. The owner successfully recalibrated slot A at 3 mm after applying the patch and fully power-cycling the printer/CFS-C; the stop-on-failure path has been checked offline.
 
@@ -26,7 +36,7 @@ R19 integrates only DXC Calibration Recovery R1. When the post-switch forward fe
 
 ## RC5.7.10 — Sick Fish Barracuda / USB R18 (December 27, 2026)
 
-[Latest R18 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.10-setup-beta) · [R18 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5710-r18-tested-rollup/first-setup/r18)
+[R18 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.10-setup-beta) · [R18 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5710-r18-tested-rollup/first-setup/r18)
 
 R18 includes the owner's tested three-step Generic PLA-Silk formula, Tip Lab-controlled print profiles, the approved native Silk pullback retry and second dry cutter cycle, successful EOF active-file/status clearing without deleting G-code, and permanent Tip Lab save ownership correction. All R17 motion, screen, cutter length, macro, mesh and configuration behavior outside these requested changes is retained. Existing custom Tip Lab profiles are preserved by the panel update.
 
@@ -38,7 +48,7 @@ The owner tested the backend and formula on his 2023 S11 machine. The complete U
 
 ## RC5.7.9 — Sick Fish Barracuda / USB R17 (December 26, 2026)
 
-[Latest R17 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.9-setup-beta) · [R17 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc579-r17-tested-rollup/first-setup/r17)
+[R17 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.9-setup-beta) · [R17 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc579-r17-tested-rollup/first-setup/r17)
 
 R17 consolidates the approved startup/homing, native bed mesh, touchscreen resume and initialization, end-of-print, direct Z-offset, 40 mm cut length, and Generic PLA tip-forming revisions. The fresh USB image and manual installation ZIP passed reproducible offline build validation for the reviewed 2023 S11 test platform; the combined USB image has not yet been physically flashed, and the latest Generic PLA tail adjustment is still undergoing print validation. Existing installations with these patches already applied do not need to reinstall. Automatic in-place migration to R17 through Update Center is not included in this release.
 
