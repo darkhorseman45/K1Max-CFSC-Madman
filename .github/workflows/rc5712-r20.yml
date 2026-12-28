@@ -1,0 +1,44 @@
+name: R20 verified USB and panel releases
+on:
+  push:
+    branches: [rc5712-r20-filament-rollup]
+    paths: ['first-setup/r20/**', '.github/workflows/rc5712-r20.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc5712-r20
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build R20 from verified published R19 assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools zstd python3-jinja2
+          mkdir "$RUNNER_TEMP/r19" "$RUNNER_TEMP/r20" "$RUNNER_TEMP/panels"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/RC5.7.11-setup-beta" --jq .sha)" = df21d37ca6ec3125433d4c33c32a1ade39174b53
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/RC5.7.11-setup-beta" > "$RUNNER_TEMP/r19/release.json"
+          gh release download RC5.7.11-setup-beta --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/r19" --pattern Alliance-K1Max-CFSC-Release-RC5.7.11-Setup-Beta.zip --pattern Alliance-Barracuda-USB-Installer-Development-R19.zip --pattern CR4CU220812S12_ota_X2000E_V1.1.0.27.20261224.img
+          sudo /usr/bin/python3 first-setup/r20/build-r20.py usb "$RUNNER_TEMP/r19" "$RUNNER_TEMP/r20"
+          /usr/bin/python3 first-setup/r20/build-r20.py panels "$RUNNER_TEMP/r19/Alliance-K1Max-CFSC-Release-RC5.7.11-Setup-Beta.zip" "$RUNNER_TEMP/panels"
+          sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/r20"
+          (cd "$RUNNER_TEMP/r20"; sha256sum -c *.sha256)
+          (cd "$RUNNER_TEMP/panels/U36"; sha256sum -c *.sha256)
+          (cd "$RUNNER_TEMP/panels/U37"; sha256sum -c *.sha256)
+      - name: Publish verified assets (bridge last)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          for tag in RC5.7.12-setup-beta U36 U37; do
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 1; fi
+          done
+          bash first-setup/r15/publish.sh RC5.7.12-setup-beta prerelease first-setup/r20/README.md "$RUNNER_TEMP/r20" 'Sick Fish Barracuda RC5.7.12 — USB R20'
+          bash first-setup/r15/publish.sh U37 stable first-setup/r20/U37.md "$RUNNER_TEMP/panels/U37" 'Sick Fish Barracuda U37 — Shared filament routines R3'
+          bash first-setup/r15/publish.sh U36 stable first-setup/r20/U36.md "$RUNNER_TEMP/panels/U36" 'Sick Fish Barracuda U36 — Update Center bridge'
