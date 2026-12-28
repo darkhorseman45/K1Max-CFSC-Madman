@@ -10,6 +10,12 @@ Sick Fish Barracuda is a ground-up integrated system built specifically around t
 
 The work reflects weeks of iterative hardware testing, failure diagnosis, calibration logs, compatibility checks, exact-baseline updates, and revision-by-revision improvements. Physical results are reported separately from offline validation; a new combined release is not automatically certified by a successful test of one component. The goal is a coherent, maintainable platform that other owners can install and configure for their own machines without copying the test printer's private settings.
 
+## Please read: configure your own machine
+
+**This is an actively maintained GitHub project.** We will continue making changes and improvements as testing and owner reports identify opportunities. If you encounter a problem, please [open a GitHub issue](https://github.com/darkhorseman45/K1Max-CFSC-Madman/issues/new) so we can investigate and fix it. Include your release/Update Center version, motherboard, extruder and hotend, material, relevant Klipper logs and steps to reproduce. Remove private access codes and credentials before posting.
+
+**Every installation must be configured for its own printer.** Complete the setup wizard and calibrate your CFS-C filament paths, Z offset, wipe/purge geometry and bed mesh on your own machine. The included tip-forming formulas are **starting points**, not universal settings. We strongly encourage owners to use Tip Forming Lab, adjust each material and save the results. Aim for a clean, narrow, pointed tip with very little or no stringing, proper DXC release and smooth return through the cutter. Verify your settings in a supervised multicolor print. Do not force a jam or bypass protective sensor and cutter checks.
+
 ## RC5.7.11 — Sick Fish Barracuda / USB R19 (December 27, 2026)
 
 [Latest R19 release and downloads](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/tag/RC5.7.11-setup-beta) · [R19 source and build files](https://github.com/darkhorseman45/K1Max-CFSC-Madman/tree/rc5711-r19-calibration-recovery/first-setup/r19)
