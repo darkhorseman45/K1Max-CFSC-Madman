@@ -7,7 +7,7 @@ See [RC5.5 instructions](wiki/RC5.5.md) for new installs, existing-install migra
 
 ## Choose your route first
 
-- **USB firmware-style R5:** [USB installation instructions](wiki/USB-Installation.md), exact July CR4CU220812S12 K1 Max + CFS-C firmware base only. Existing modified printer hardware test passed; clean-stock first boot remains unverified.
+- **USB firmware-style R5:** [USB installation instructions](wiki/USB-Installation.md), physical CR4CU220812S11 (2023 K1 Max + CFS-C/DXC) on exact July firmware base `K1MAX_V1.1.0.27.20260703` only. The S12 OTA filename prefix is not the physical motherboard revision. Physical S12 boards are unverified. Existing modified printer hardware test passed; clean-stock first boot remains unverified.
 - **Existing exact U23/U24:** [U25 branding-only migration](wiki/Sick-Fish-Barracuda-U25.md). No reflash or Klipper restart.
 - **New manual RC5.4:** follow the passive/permanent guides; the current fresh installer includes U26 (no updater bootstrap required), U23 backup, and earlier mandatory stages. Keep all individual hardware settings. Instructions below for earlier releases are historical migrations, not instructions to downgrade U26.
 
