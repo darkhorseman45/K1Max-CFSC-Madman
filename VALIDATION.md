@@ -10,7 +10,9 @@
 
 
 ## Owner field verification
-- Printer: **Creality K1 Max S11, 2023 model**, CFS-C, DXC extruder. The owner confirms both passive and permanent root startup methods worked.
+
+**Motherboard compatibility:** Physical **CR4CU220812S11** (2023 K1 Max with native CFS-C and DXC) is the owner-tested hardware. The `CR4CU220812S12` prefix in the native OTA image filename is the firmware package identifier, not proof of a physical S12 board. The reviewed firmware base is `K1MAX_V1.1.0.27.20260703`. Physical S12 boards and other revisions have not been validated by this project; do not assume compatibility. Check the PCB marking and release-specific validation before installing.
+- Printer: **Creality K1 Max, 2023 model, physical CR4CU220812S11 motherboard**, CFS-C, DXC extruder. The owner confirms both passive and permanent root startup methods worked.
 - The owner reported all print tests completed without Klipper errors after setting `vm.watermark_boost_factor=0` and rewriting the unchanged `min_free_kbytes` base. Camera capture was off. The kernel had killed Klipper during earlier memory-pressure events.
 - A cutter issue remained the exception; native double-cut was requested to clear the path following rewind. Previous latch-based V1–V6 guards were removed and are not required. The RC5 stage-7 override is 4 mm, not 6 mm; only the existing precautionary seventh stage uses the default override. One cutter RIGHT readback is performed before native feeding.
 - U17 UI, Fluidd header link, camera demand start/stop, calibration, load/unload, saved offset, Tip Lab and other existing features were reported in use. Configurations remain printer-specific.
@@ -48,7 +50,7 @@ See [disclaimer](DISCLAIMER.md), [test results](TEST-RESULTS.txt) and component 
 ## RC5.4 / U25 / USB R5 owner field verification — December 22, 2026
 
 - Owner verified the U25 local branding migration after correcting the update directory to root:root, mode 0700. Original deranged barracuda splash and new labels worked on his physical printer.
-- R5 native detection, validated image, update, and boot on the existing customized 2023 K1 Max with board CR4CU220812S12 passed. Exact media was automatically archived to a numbered .installed file. An older unrelated .old.img caused another prompt; after removing its .img extension and rebooting with the stick connected, the owner confirmed no update prompt and direct Sick Fish startup.
+- R5 native detection, validated image, update, and boot on the existing customized 2023 K1 Max with physical motherboard CR4CU220812S11 passed. The S12 prefix belongs to the native OTA package identifier; it does not establish physical S12 compatibility. Exact media was automatically archived to a numbered .installed file. An older unrelated .old.img caused another prompt; after removing its .img extension and rebooting with the stick connected, the owner confirmed no update prompt and direct Sick Fish startup.
 - R5 USB suite: 12 offline tests passed, including seeded activation, exact-image comparison, preserved archives, delayed mount, and bounded absent-mount wait. U25 core staging and branding tests passed previously. The original tested R5 kit serves as the baseline for the U26-only refresh; current wiki supersedes its development-era notes.
 - No clean-stock physical first boot, physical restore, or additional hardware compatibility has been established. This is a public release candidate, not a vendor firmware or guarantee. Existing settings and validated native routines are retained.
 
