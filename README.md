@@ -4,6 +4,14 @@
 
 This entire project is based on the owner's **2023 Creality K1 Max (S11 test system)**, using its owner-confirmed physical motherboard **`CR4CU220812S11`**, with the CFS-C system and DXC extruder. All physical testing and hardware compatibility statements refer to that test platform and its reviewed firmware configurations. Other production years, motherboard revisions or replacement boards, and other K1-series models have not been validated by this project. Do not assume compatibility from the K1 Max model name alone; verify your motherboard and the release-specific firmware requirements before installing.
 
+| Hardware / firmware | Compatibility status |
+|---|---|
+| Physical motherboard `CR4CU220812S11` (2023 K1 Max, native CFS-C, DXC) | Owner-tested platform; release-specific validation applies. |
+| Physical motherboard `CR4CU220812S12` and other board revisions | Not physically validated by this project. |
+| Firmware base `K1MAX_V1.1.0.27.20260703` | Reviewed native CFS-C base on the owner's S11 printer. |
+
+**Important:** The released USB image names retain the native OTA prefix `CR4CU220812S12`. This is the firmware package identifier, not the physical motherboard revision. The older documentation incorrectly identified the owner's PCB as S12. The physical S11 PCB marking is authoritative; do not rename the published image or infer S12-board support from its filename. See [USB installation and compatibility](wiki/USB-Installation.md#1-read-before-starting).
+
 ## Why this project exists
 
 Sick Fish Barracuda is a ground-up integrated system built specifically around the reviewed K1 Max/CFS-C platform — not a loose set of cosmetic tweaks or unrelated macros. The project combines a purpose-designed touchscreen workflow, native CFS-C and DXC integration, measured calibration, boot provisioning, Fluidd mirror and camera integration, configuration tooling, update delivery, backup and recovery documentation, and a reproducible USB/manual installation pipeline. It deliberately retains Creality's native controller, firmware kernel/RTOS and supported hardware interfaces, as well as upstream GuppyScreen and Fluidd foundations. Those components have not been rewritten from scratch.
@@ -94,7 +102,7 @@ A single, checksum-verified distribution of the Sick Fish Barracuda U26 touchscr
 **Old hardware never dies. The Madman just modifies it. STOCK SUCKS!**
 
 - **[Download the ready-to-install R5 USB image](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img)** · [SHA-256 checksum](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/download/RC5.4/CR4CU220812S12_ota_X2000E_V1.1.0.27.20261222.img.sha256) · [Full RC5.4 release](https://github.com/darkhorseman45/K1Max-CFSC-Madman/releases/latest). No PC builder required.
-- [Complete USB installation instructions](wiki/USB-Installation.md): compatible July S12 CFS-C only; copy the verified ready-made image to a FAT32 USB stick, then use the native touchscreen. The optional builder remains available.
+- [Complete USB installation instructions](wiki/USB-Installation.md): reviewed July CFS-C firmware base on the physical S11 test board only; copy the verified ready-made image to a FAT32 USB stick, then use the native touchscreen. The optional builder remains available.
 - [U25 branding-only migration](wiki/Sick-Fish-Barracuda-U25.md) for an existing reviewed U23/U24 installation; no firmware flash required.
 - The owner verified R5 native update, automatic image archival, automatic Sick Fish startup, startup artwork, and no repeat prompt after removing an unrelated old .img. Fresh-stock automatic provisioning has offline tests but still requires physical clean-stock validation.
 - Retains all earlier panels, encrypted System Backup, Update Center, native CFS-C, print configuration, calibration, and passive/permanent startup choices. The July stock stage-7 feed remains native 2 mm until the owner calibrates it. No owner's Z offset or purge profile is imposed.
